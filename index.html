@@ -1,0 +1,1795 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#263b30">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="color-scheme" content="light">
+  <title>Salvia Beauty | Müşteri &amp; Randevu Yönetimi</title>
+  <style>
+    :root {
+      --green: #263b30;
+      --green-2: #3e6650;
+      --green-3: #e8efe7;
+      --cream: #f7f5ef;
+      --paper: #fffefa;
+      --ink: #25342a;
+      --muted: #78847a;
+      --line: #e8e9e1;
+      --red: #a64e49;
+      --red-bg: #f8ecea;
+      --blue: #54738b;
+      --blue-bg: #edf3f7;
+      --amber: #94723d;
+      --amber-bg: #f7f0e2;
+      --shadow: 0 12px 35px rgba(34, 52, 39, .08);
+    }
+
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: var(--cream);
+      color: var(--ink);
+      font: 14px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    body.modal-open { overflow: hidden; }
+    button, input, select, textarea { font: inherit; }
+    button, a { -webkit-tap-highlight-color: rgba(85, 116, 100, .18); touch-action: manipulation; }
+    button { cursor: pointer; }
+    button:disabled { opacity: .6; cursor: not-allowed; }
+    .hidden { display: none !important; }
+    .muted, .subtle { color: var(--muted); }
+    .eyebrow {
+      color: #a9b5aa;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+    }
+
+    /* Şifre ekranı */
+    .login-screen {
+      position: fixed;
+      z-index: 100;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background:
+        radial-gradient(ellipse at 75% 20%, rgba(116, 147, 120, .25), transparent 38%),
+        var(--green);
+    }
+    .login-card {
+      width: min(100%, 390px);
+      padding: 34px;
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 22px;
+      background: var(--paper);
+      box-shadow: 0 25px 80px rgba(0,0,0,.24);
+    }
+    .login-card h1 { margin: 8px 0 4px; font-size: 25px; }
+    .login-card p { margin: 0 0 23px; color: var(--muted); }
+    .login-brand { color: var(--green-2); font-weight: 900; letter-spacing: 2px; }
+    .login-error { min-height: 21px; margin-top: 9px; color: var(--red); font-size: 12px; }
+
+    /* Ana düzen */
+    .app { display: grid; grid-template-columns: 248px minmax(0, 1fr); min-height: 100vh; }
+    .sidebar {
+      position: sticky;
+      top: 0;
+      align-self: start;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 28px 17px 18px;
+      color: #f7f8f3;
+      background: var(--green);
+    }
+    .brand { padding: 0 10px 24px; }
+    .brand strong { display: block; font-size: 19px; letter-spacing: 1.7px; }
+    .brand span { color: #b7c5b8; font-size: 11px; }
+    .side-nav { display: grid; gap: 5px; }
+    .nav-link {
+      min-height: 42px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 11px;
+      border: 0;
+      border-radius: 10px;
+      color: #d3ddd3;
+      background: transparent;
+      text-align: left;
+    }
+    .nav-link:hover, .nav-link.active { color: white; background: rgba(255,255,255,.12); }
+    .nav-link .count {
+      min-width: 22px;
+      margin-left: auto;
+      padding: 1px 6px;
+      border-radius: 99px;
+      color: #eaf0e9;
+      background: rgba(255,255,255,.13);
+      text-align: center;
+      font-size: 11px;
+    }
+    .sidebar-footer { margin-top: auto; padding: 15px 9px 0; border-top: 1px solid rgba(255,255,255,.13); }
+    .sidebar-footer p { margin: 7px 0 12px; color: #b7c5b8; font-size: 11px; }
+    .sidebar-footer button { padding: 6px 0; border: 0; color: #edf2eb; background: transparent; font-size: 11px; }
+    .main { min-width: 0; padding: 30px clamp(16px, 3vw, 42px) 50px; }
+    .page-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; margin-bottom: 23px; }
+    .page-head h1 { margin: 3px 0 2px; font-size: clamp(24px, 3vw, 31px); letter-spacing: -.7px; }
+    .page-head p { margin: 0; color: var(--muted); }
+    .top-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    /* Bileşenler */
+    .btn {
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 14px;
+      border: 1px solid #dfe4dc;
+      border-radius: 9px;
+      color: var(--ink);
+      background: var(--paper);
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .btn:hover { border-color: #b9c9b9; }
+    .btn.primary { border-color: var(--green); color: white; background: var(--green); }
+    .btn.primary:hover { background: #355643; }
+    .btn.soft { border-color: #dbe5db; color: var(--green-2); background: var(--green-3); }
+    .btn.danger { color: var(--red); border-color: #ecd6d3; background: var(--red-bg); }
+    .stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-bottom: 20px; }
+    .stat {
+      min-width: 0;
+      padding: 15px 16px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: var(--paper);
+      box-shadow: 0 3px 12px rgba(30, 45, 33, .025);
+    }
+    .stat[data-go] { cursor: pointer; transition: border-color .15s, transform .15s; }
+    .stat[data-go]:hover { border-color: #c4d2c4; }
+    .stat[data-go]:active { transform: scale(.99); }
+    .stat[data-go]:focus-visible { outline: 3px solid #9ab9a3; outline-offset: 2px; }
+    .stat-label { display: block; color: var(--muted); font-size: 11px; font-weight: 700; }
+    .stat strong { display: block; margin: 2px 0 0; color: var(--green); font-size: 28px; line-height: 1.2; }
+    .stat small { color: #9aa39a; font-size: 10px; }
+    .stat.red strong { color: var(--red); }
+    .stat.blue strong { color: var(--blue); }
+    .stat.amber strong { color: var(--amber); }
+    .content-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(300px, .8fr); gap: 16px; align-items: start; }
+    .panel {
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: var(--paper);
+      box-shadow: var(--shadow);
+    }
+    .panel + .panel { margin-top: 16px; }
+    .panel-head, .customer-head { padding: 19px 20px 15px; border-bottom: 1px solid #eff0ea; }
+    .panel-title { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .panel-title h2, .post-head h2 { margin: 0; font-size: 16px; }
+    .source-tag {
+      padding: 4px 8px;
+      border-radius: 99px;
+      color: #617762;
+      background: #edf2e9;
+      font-size: 10px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .add-form { padding: 16px 20px 19px; }
+    textarea, input, select {
+      width: 100%;
+      min-width: 0;
+      border: 1px solid #dfe4dc;
+      border-radius: 9px;
+      color: var(--ink);
+      background: #fff;
+      outline: none;
+    }
+    input, select { min-height: 42px; padding: 9px 11px; }
+    textarea { min-height: 115px; padding: 11px; resize: vertical; }
+    textarea:focus, input:focus, select:focus { border-color: #8eaa91; box-shadow: 0 0 0 3px rgba(95, 137, 101, .12); }
+    .form-bottom { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 10px; }
+    .help { color: var(--muted); font-size: 11px; }
+    .wa-intake { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 15px 20px 0; }
+    .wa-label { color: var(--green-2); font-size: 11px; font-weight: 800; }
+    .wa-intake p { margin: 4px 0 0; color: var(--muted); font-size: 11px; }
+    .wa-intake-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+    .wa-muted { margin: 12px 20px 0; color: #937647; font-size: 11px; }
+    .local-db-state { margin: 0 0 16px; padding: 10px 13px; border: 1px solid #dce8dc; border-radius: 9px; color: #466c4f; background: #eff5ed; font-size: 12px; }
+    .local-db-state.warning { border-color: #eadfbd; color: #806b37; background: #faf5e8; }
+    .local-db-state.error { border-color: #edd4d0; color: #994a44; background: #fcf0ee; }
+    .search { max-width: 330px; margin-top: 12px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .filters input { flex: 1 1 180px; }
+    .filters select { flex: 0 1 190px; }
+    .table-wrap { width: 100%; overflow-x: auto; }
+    .data-table { width: 100%; border-collapse: collapse; text-align: left; }
+    .data-table th { padding: 11px 12px; color: #879287; background: #fbfbf7; font-size: 9px; letter-spacing: .7px; text-transform: uppercase; }
+    .data-table td { padding: 12px; border-top: 1px solid #eff1eb; vertical-align: middle; }
+    .data-table th:first-child, .data-table td:first-child { padding-left: 20px; }
+    .phone { color: var(--green); font-weight: 800; white-space: nowrap; }
+    .mini { margin-top: 3px; color: #899389; font-size: 10px; }
+    .truncate-note { max-width: 225px; color: #667268; font-size: 11px; overflow-wrap: anywhere; }
+    .pill { display: inline-block; padding: 4px 8px; border-radius: 99px; color: #63715f; background: #edf2e9; font-size: 10px; font-weight: 800; }
+    .pill.missed, .pill.not_purchased { color: var(--red); background: var(--red-bg); }
+    .pill.booked { color: var(--blue); background: var(--blue-bg); }
+    .pill.purchased { color: #407349; background: #e9f3e8; }
+    .row-actions, .result-actions { display: flex; flex-wrap: wrap; gap: 5px; min-width: 150px; }
+    .action {
+      min-height: 32px;
+      padding: 6px 8px;
+      border: 1px solid #e4e8e1;
+      border-radius: 7px;
+      color: #59695c;
+      background: white;
+      text-decoration: none;
+      font-size: 10px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .action:hover { border-color: #b9c9b9; }
+    .action.green { color: #47764e; background: #eff5ed; }
+    .action.red { color: #a0524c; background: #fcf0ee; }
+    .action.blue { color: #4e6f88; background: #eef4f7; }
+    .action.selected-green { border-color: #8eb193; color: #356c40; background: #e5f1e4; }
+    .action.selected-red { border-color: #d9a09a; color: #983d37; background: #fae9e6; }
+    .empty { padding: 34px 16px; color: var(--muted); text-align: center; }
+    .empty strong { display: block; margin-bottom: 4px; color: var(--ink); }
+    .privacy-banner { margin-top: 16px; padding: 13px 15px; border: 1px solid #e7e4d7; border-radius: 11px; color: #737566; background: #fbf8ee; font-size: 11px; }
+
+    /* Takvim */
+    .calendar { position: sticky; top: 16px; }
+    .calendar-head { display: flex; justify-content: space-between; align-items: center; padding: 17px 18px 12px; }
+    .calendar-head h2 { margin: 0; font-size: 15px; }
+    .cal-nav { display: flex; gap: 5px; }
+    .cal-nav button { width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 8px; color: var(--green); background: white; }
+    .cal-nav button.today { width: auto; padding: 0 9px; font-size: 10px; }
+    .week-label { padding: 0 18px 10px; color: var(--muted); font-size: 11px; }
+    .week-strip { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; padding: 0 14px 14px; }
+    .day { position: relative; min-width: 0; min-height: 66px; padding: 6px 2px; border: 1px solid #edf0e9; border-radius: 9px; color: var(--ink); background: #fff; font: inherit; }
+    .day small { display: block; color: #89948a; font-size: 9px; }
+    .day b { display: block; margin-top: 3px; font-size: 15px; }
+    .day.today { border-color: #aac3aa; background: #f0f5ee; }
+    .day.selected { border-color: var(--green-2); color: white; background: var(--green-2); }
+    .day.selected small { color: #e2ebe2; }
+    .day i { position: absolute; bottom: 5px; left: 50%; width: 4px; height: 4px; border-radius: 50%; background: #7c9b76; transform: translateX(-50%); }
+    .day.selected i { background: white; }
+    .appointment-list { padding: 0 17px 17px; }
+    .day-header { margin: 9px 0 6px; color: #879287; font-size: 10px; font-weight: 800; }
+    .appointment { display: grid; grid-template-columns: 45px minmax(0,1fr); gap: 2px 8px; padding: 10px 0; border-top: 1px solid #eff1eb; }
+    .appt-time { grid-row: span 2; color: var(--green-2); font-size: 12px; font-weight: 800; }
+    .appt-name { font-size: 12px; font-weight: 800; overflow-wrap: anywhere; }
+    .appt-note { color: var(--muted); font-size: 10px; }
+    .appt-links { display: flex; flex-wrap: wrap; grid-column: 2; gap: 4px 10px; margin-top: 4px; }
+    .appt-links button, .appt-links a { padding: 3px 0; border: 0; color: var(--green-2); background: none; text-decoration: none; font-size: 10px; }
+    .week-empty { padding: 16px 3px; color: var(--muted); font-size: 11px; text-align: center; }
+
+    /* Post-Procedure */
+    .post-view { display: grid; gap: 16px; }
+    .post-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .post-kpi { padding: 16px; border: 1px solid var(--line); border-radius: 13px; background: var(--paper); }
+    .post-kpi span { display: block; color: var(--muted); font-size: 11px; }
+    .post-kpi strong { display: block; color: var(--green); font-size: 25px; }
+    .post-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 18px 20px; border-bottom: 1px solid #eff0ea; }
+    .analytics-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .analytics-empty { padding: 20px; color: var(--muted); font-size: 11px; }
+    .insights-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+    .insights-table th, .insights-table td { padding: 9px 11px; border-top: 1px solid #eff1eb; text-align: left; }
+    .insights-table th { color: #879287; font-size: 9px; text-transform: uppercase; }
+    .insights-table .num { text-align: right; }
+    .conversion { font-weight: 800; }
+    .rate-track { display: block; height: 4px; margin-top: 4px; border-radius: 4px; background: #eef0e9; }
+    .rate-track i { display: block; height: 100%; border-radius: inherit; background: #76a17b; }
+
+    /* Modal ve bildirimler */
+    .overlay {
+      position: fixed;
+      z-index: 60;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      overflow-y: auto;
+      padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom));
+      background: rgba(23, 36, 27, .58);
+    }
+    .modal {
+      width: min(100%, 560px);
+      max-height: calc(100vh - 24px);
+      max-height: calc(100dvh - 24px);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 16px;
+      background: var(--paper);
+      box-shadow: 0 24px 80px rgba(0,0,0,.25);
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 15px; padding: 20px 22px 15px; border-bottom: 1px solid #eff0ea; }
+    .modal-head h2 { margin: 0; font-size: 21px; }
+    .modal-head p { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
+    .close { width: 36px; height: 36px; flex: 0 0 auto; border: 1px solid var(--line); border-radius: 9px; color: var(--muted); background: white; font-size: 22px; }
+    .modal-body { display: grid; gap: 13px; padding: 18px 22px; }
+    .field { display: grid; gap: 5px; }
+    .field label { color: #657367; font-size: 11px; font-weight: 800; }
+    .field textarea { min-height: 85px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .modal-footer { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; padding: 14px 22px 20px; border-top: 1px solid #eff0ea; }
+    .modal-footer .delete { margin-right: auto; }
+    .choice-buttons { display: flex; gap: 8px; }
+    .choice-btn { flex: 1; min-height: 42px; border: 1px solid #e2e6df; border-radius: 9px; color: var(--ink); background: white; font-weight: 700; }
+    .choice-btn.active-purchased { border-color: #8eb193; color: #356c40; background: #e5f1e4; }
+    .choice-btn.active-not_purchased { border-color: #d9a09a; color: #983d37; background: #fae9e6; }
+    .choice-btn.active-pending { border-color: #bbc5b9; color: #59695c; background: #f0f2ed; }
+    .notice {
+      position: fixed;
+      z-index: 90;
+      right: 20px;
+      bottom: max(18px, env(safe-area-inset-bottom));
+      max-width: min(430px, calc(100vw - 24px));
+      padding: 12px 16px;
+      border-radius: 10px;
+      color: white;
+      background: #263b30;
+      box-shadow: 0 8px 25px rgba(0,0,0,.18);
+      font-size: 12px;
+    }
+
+    @media (pointer: coarse) {
+      .btn { min-height: 44px; padding: 11px 15px; }
+      .action { min-height: 40px; padding: 9px 11px; font-size: 11px; }
+      .nav-link { min-height: 44px; }
+      .cal-nav button { width: 42px; height: 42px; }
+      .day { min-height: 62px; }
+      .close { width: 42px; height: 42px; }
+      input, select, textarea { font-size: 16px; }
+    }
+    @media (min-width: 801px) and (max-width: 1080px) {
+      .app { grid-template-columns: 205px minmax(0,1fr); }
+      .sidebar { padding-right: 12px; padding-left: 12px; }
+      .content-grid { grid-template-columns: minmax(0,1.2fr) minmax(270px,.8fr); }
+      .main { padding-right: 20px; padding-left: 20px; }
+      .stats { gap: 8px; }
+      .stat { padding: 13px 11px; }
+    }
+    @media (max-width: 800px) {
+      .app { display: block; }
+      .sidebar {
+        position: sticky;
+        z-index: 30;
+        top: 0;
+        width: 100%;
+        height: auto;
+        padding: 10px 12px 8px;
+        box-shadow: 0 6px 18px rgba(20,35,26,.16);
+      }
+      .brand { padding: 0 3px 8px; }
+      .brand strong { display: inline; font-size: 15px; }
+      .brand span { margin-left: 8px; }
+      .side-nav { display: flex; overflow-x: auto; gap: 5px; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
+      .nav-link { min-height: 40px; flex: 0 0 auto; padding: 7px 10px; font-size: 11px; }
+      .nav-link .count { min-width: 18px; }
+      .sidebar-footer { display: none; }
+      .main { padding: 20px 14px 35px; }
+      .content-grid { grid-template-columns: 1fr; }
+      .calendar { position: static; }
+      .stats { grid-template-columns: repeat(3, minmax(0,1fr)); }
+      .top-actions .btn { flex: 1 1 auto; }
+      .page-head { flex-direction: column; }
+      .search { max-width: none; }
+      .notice { right: 12px; left: 12px; max-width: none; }
+    }
+    @media (max-width: 700px) {
+      .data-table { min-width: 0; }
+      .data-table thead { display: none; }
+      .data-table, .data-table tbody, .data-table tr, .data-table td { display: block; width: 100%; }
+      .data-table tbody tr { padding: 11px 15px; border-top: 1px solid #eef1ec; }
+      .data-table td { padding: 5px 0; border: 0; }
+      .data-table th:first-child, .data-table td:first-child { padding-left: 0; }
+      .data-table td[data-label]::before {
+        display: block;
+        margin-bottom: 3px;
+        color: #a0aba2;
+        content: attr(data-label);
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: .7px;
+        text-transform: uppercase;
+      }
+      .data-table td:first-child::before { display: none; }
+      .truncate-note { max-width: none; }
+      .row-actions, .result-actions { min-width: 0; }
+      .analytics-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .main { padding-right: 11px; padding-left: 11px; }
+      .stats { gap: 7px; }
+      .stat { padding: 12px 9px; }
+      .stat strong { font-size: 23px; }
+      .stat-label { font-size: 10px; }
+      .post-kpis { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+      .panel-head, .customer-head { padding-right: 15px; padding-left: 15px; }
+      .add-form { padding-right: 15px; padding-left: 15px; }
+      .wa-intake { padding-right: 15px; padding-left: 15px; }
+      .wa-intake-actions, .wa-intake-actions .btn { width: 100%; }
+      .form-bottom { align-items: stretch; flex-direction: column; }
+      .modal-head { padding: 17px 15px 13px; }
+      .modal-body { padding: 15px; }
+      .modal-footer { padding: 12px 15px 16px; }
+      .modal-footer .btn { flex: 1 1 auto; }
+      .modal-footer .delete { flex-basis: 100%; margin-right: 0; }
+      .form-row { grid-template-columns: 1fr; gap: 10px; }
+      .choice-buttons { flex-direction: column; }
+      .calendar-head { padding-right: 12px; padding-left: 12px; }
+      .week-strip { gap: 3px; padding-right: 9px; padding-left: 9px; }
+    }
+  </style>
+</head>
+<body>
+  <section class="login-screen" id="loginScreen" aria-label="Şifre girişi">
+    <form class="login-card" id="loginForm">
+      <div class="login-brand">SALVIA BEAUTY</div>
+      <h1>Hoş geldiniz</h1>
+      <p>Paneli açmak için şifrenizi girin.</p>
+      <div class="field">
+        <label for="passwordInput">Panel şifresi</label>
+        <input id="passwordInput" type="password" autocomplete="current-password" required>
+      </div>
+      <button class="btn primary" style="width:100%;margin-top:13px" type="submit">Panele gir</button>
+      <div class="login-error" id="loginError" role="status" aria-live="polite"></div>
+    </form>
+  </section>
+
+  <div class="app hidden" id="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <strong>SALVIA BEAUTY</strong>
+        <span>Müşteri &amp; randevu takibi</span>
+      </div>
+      <nav class="side-nav" aria-label="Ana menü">
+        <button class="nav-link active" data-nav="dashboard">⌂ Genel Bakış</button>
+        <button class="nav-link" data-nav="new">＋ Aranacaklar <span class="count" id="navNew">0</span></button>
+        <button class="nav-link" data-nav="missed">× Cevapsız <span class="count" id="navMissed">0</span></button>
+        <button class="nav-link" data-nav="contacted">✓ Görüşülenler</button>
+        <button class="nav-link" data-nav="booked">▣ Randevular <span class="count" id="navBooked">0</span></button>
+        <button class="nav-link" data-nav="history">◷ Tüm Kayıtlar <span class="count" id="navHistory">0</span></button>
+        <button class="nav-link" data-nav="post">✧ Post-Procedure <span class="count" id="navPost">0</span></button>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="eyebrow">Yerel kayıt</div>
+        <p>Veriler bu tarayıcıda tutulur. Buluta gönderilmez; düzenli yedek alın.</p>
+        <button type="button" id="backupBtn">↓ JSON yedek indir</button><br>
+        <button type="button" id="restoreBtn">↑ JSON / CSV içe aktar</button><br>
+        <button type="button" id="logoutBtn">⏻ Oturumu kapat</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="page-head">
+        <div>
+          <div class="eyebrow">Müşteri yönetimi</div>
+          <h1 id="pageTitle">Müşteri Takip Paneli</h1>
+          <p id="pageSubtitle">Yeni gelen talepleri, görüşmeleri ve randevuları takip edin.</p>
+        </div>
+        <div class="top-actions">
+          <button type="button" class="btn" id="exportBtn">↓ CSV dışa aktar</button>
+          <button type="button" class="btn" id="backupTopBtn">↓ JSON yedek</button>
+          <button type="button" class="btn" id="restoreTopBtn">↑ İçe aktar</button>
+        </div>
+      </div>
+
+      <div class="local-db-state" id="localDbState" role="status" aria-live="polite">◷ Yerel veritabanı hazırlanıyor; panel bu sırada kullanılabilir.</div>
+
+      <section class="stats" aria-label="Genel istatistikler">
+        <div class="stat" data-go="history" role="button" tabindex="0"><span class="stat-label">Toplam Müşteri</span><strong id="sAll">0</strong><small>Tüm kayıtlar</small></div>
+        <div class="stat" data-go="new" role="button" tabindex="0"><span class="stat-label">Aranacak Numara</span><strong id="sNew">0</strong><small>İşlem bekleyenler</small></div>
+        <div class="stat red" data-go="missed" role="button" tabindex="0"><span class="stat-label">Cevapsız Arama</span><strong id="sMissed">0</strong><small>Tekrar aranacak</small></div>
+        <div class="stat blue" data-go="booked" role="button" tabindex="0"><span class="stat-label">Aktif Randevu</span><strong id="sBooked">0</strong><small>Henüz gelmeyenler</small></div>
+        <div class="stat amber" data-go="post" role="button" tabindex="0"><span class="stat-label">İşlem Alan</span><strong id="sSold">0</strong><small>Görüşme sonrası satış</small></div>
+      </section>
+
+      <section id="crmView" class="content-grid">
+        <div>
+          <section class="panel" id="intakePanel">
+            <div class="panel-head">
+              <div class="panel-title">
+                <h2>Yeni Müşteri Numaraları Ekle</h2>
+                <span class="source-tag">Instagram / WhatsApp</span>
+              </div>
+            </div>
+            <div class="wa-intake">
+              <div>
+                <span class="wa-label">◉ Salvia Beauty WhatsApp · +90 530 086 12 06</span>
+                <p>Mesajlar otomatik okunmaz. WhatsApp'tan numaraları veya mesaj metnini kopyalayıp buraya aktarabilirsiniz.</p>
+              </div>
+              <div class="wa-intake-actions">
+                <button type="button" class="btn soft" id="waClipboardBtn">⎘ Panodan ekle</button>
+                <a class="btn" href="https://web.whatsapp.com/" target="_blank" rel="noopener noreferrer">WhatsApp Web ↗</a>
+              </div>
+            </div>
+            <div class="wa-muted">Otomatik mesaj aktarımı: devre dışı · Online depolama: yok</div>
+            <div class="add-form">
+              <textarea id="bulkInput" inputmode="tel" aria-label="Telefon numaralarını veya mesaj metnini girin" placeholder="Numaraları alt alta, virgülle veya noktalı virgülle yapıştırın...&#10;0555 123 45 67&#10;+90 532 123 45 67"></textarea>
+              <div class="form-bottom">
+                <span class="help">Satır, virgül veya noktalı virgül kullanabilirsiniz. Ctrl+Enter ile ekleyin; tekrar numaralar atlanır.</span>
+                <button class="btn primary" id="addBtn" type="button">＋ Numaraları Ekle</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel" style="margin-top:16px">
+            <div class="customer-head">
+              <div class="panel-title">
+                <h2 id="customerTitle">Yeni Gelen Müşteriler</h2>
+                <span class="subtle" id="filterLabel">Aranmayı bekliyor</span>
+              </div>
+              <input class="search" id="searchInput" type="search" autocomplete="off" placeholder="Telefon, isim, not veya ilçe ara..." aria-label="Müşteri listesinde ara">
+            </div>
+            <div class="table-wrap">
+              <table class="data-table" aria-label="Müşteri listesi">
+                <thead><tr><th>Müşteri</th><th>Durum</th><th>Not / Randevu</th><th>İşlemler</th></tr></thead>
+                <tbody id="customerRows"></tbody>
+              </table>
+              <div class="empty hidden" id="listEmpty"><strong id="emptyTitle">Henüz kayıt yok</strong><span id="emptyHelp"></span></div>
+            </div>
+          </section>
+        </div>
+
+        <section class="panel calendar">
+          <div class="calendar-head">
+            <h2>Randevu Takvimi</h2>
+            <div class="cal-nav">
+              <button type="button" id="prevWeek" aria-label="Önceki hafta">‹</button>
+              <button type="button" class="today" id="todayWeek">Bugün</button>
+              <button type="button" id="nextWeek" aria-label="Sonraki hafta">›</button>
+            </div>
+          </div>
+          <div class="week-label" id="weekLabel"></div>
+          <div class="week-strip" id="weekStrip"></div>
+          <div class="appointment-list" id="appointmentList"></div>
+          <div style="padding:0 17px 17px">
+            <button type="button" class="btn primary" id="newAppointmentBtn" style="width:100%">＋ Randevu oluştur</button>
+          </div>
+        </section>
+      </section>
+
+      <section id="postView" class="post-view hidden">
+        <div class="post-kpis">
+          <div class="post-kpi"><span>Görüşmeye Gelen</span><strong id="pVisited">0</strong></div>
+          <div class="post-kpi"><span>İşlem Aldı</span><strong id="pPurchased">0</strong></div>
+          <div class="post-kpi"><span>İşlem Almadı</span><strong id="pNotPurchased">0</strong></div>
+          <div class="post-kpi"><span>Dönüşüm Oranı</span><strong id="pConversion">—</strong></div>
+        </div>
+        <section class="panel">
+          <div class="post-head">
+            <div><h2>Görüşmeye Gelen Müşteriler</h2><span class="subtle" style="font-size:11px">Yalnızca geliş kaydı oluşturulan müşteriler görünür.</span></div>
+            <div class="filters" style="margin-top:0">
+              <input id="postSearch" placeholder="Müşteri, ilçe veya mahalle ara..." aria-label="Post-Procedure müşterisi ara">
+              <select id="postOutcomeFilter" aria-label="İşlem sonucu filtrele">
+                <option value="all">Tüm sonuçlar</option><option value="pending">Sonuç bekleyen</option>
+                <option value="purchased">İşlem aldı</option><option value="not_purchased">İşlem almadı</option>
+              </select>
+              <select id="districtFilter" aria-label="İlçeye göre filtrele"><option value="">Tüm ilçeler</option></select>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" aria-label="Görüşmeye gelen müşterilerin sonuçları">
+              <thead><tr><th>Müşteri</th><th>Geliş Tarihi</th><th>İşlem Sonucu</th><th>Yaş / Cinsiyet</th><th>İlçe / Mahalle</th><th>İşlemler</th></tr></thead>
+              <tbody id="postRows"></tbody>
+            </table>
+            <div class="empty hidden" id="postEmpty"><strong>Henüz görüşmeye gelen müşteri kaydedilmedi</strong>Randevular bölümünden “Geldi” seçeneğine basın.</div>
+          </div>
+        </section>
+        <div class="analytics-grid">
+          <section class="panel"><div class="panel-head"><h2>İlçeye Göre Sonuçlar</h2></div><div id="districtStats"></div></section>
+          <section class="panel"><div class="panel-head"><h2>Mahalleye Göre Sonuçlar</h2></div><div id="neighborhoodStats"></div></section>
+        </div>
+      </section>
+
+      <div class="privacy-banner">🔒 Veriler bu tarayıcının yerel veritabanında (IndexedDB ve LocalStorage yedeği) tutulur; buluta gönderilmez. Tarayıcı verileri silinirse kayıtlar kaybolabilir. Düzenli JSON yedeği alın ve kişisel verilere yalnızca yetkililerin erişmesini sağlayın.</div>
+    </main>
+  </div>
+
+  <div class="overlay hidden" id="customerOverlay" role="dialog" aria-modal="true" aria-labelledby="customerModalTitle">
+    <form class="modal" id="customerForm">
+      <div class="modal-head">
+        <div><h2 id="customerModalTitle">Müşteri Detayı</h2><p id="customerModalPhone"></p></div>
+        <button class="close" type="button" data-close="customerOverlay" aria-label="Kapat">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="field"><label for="cName">Ad Soyad</label><input id="cName" autocomplete="name"></div>
+        <div class="field"><label for="cStatus">Durum</label><select id="cStatus"><option value="new">Aranacak</option><option value="missed">Cevapsız</option><option value="contacted">Görüşüldü</option><option value="booked">Randevulu</option></select></div>
+        <div class="field"><label for="cNote">Görüşme Notu</label><textarea id="cNote"></textarea></div>
+        <div id="appointmentFields" class="hidden">
+          <div class="form-row">
+            <div class="field"><label for="cDate">Randevu Tarihi</label><input id="cDate" type="date"></div>
+            <div class="field"><label for="cTime">Randevu Saati</label><input id="cTime" type="time"></div>
+          </div>
+          <div class="field" style="margin-top:12px"><label for="cService">Hizmet</label><input id="cService" placeholder="Örn. Cilt bakımı"></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn danger delete" type="button" id="deleteCustomer">Kaydı sil</button>
+        <button class="btn" type="button" data-close="customerOverlay">Vazgeç</button>
+        <button class="btn primary" type="submit">Kaydet</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="overlay hidden" id="postOverlay" role="dialog" aria-modal="true" aria-labelledby="postModalTitle">
+    <form class="modal" id="postForm">
+      <div class="modal-head">
+        <div><h2 id="postModalTitle">Post-Procedure Detayı</h2><p id="postModalPhone"></p></div>
+        <button class="close" type="button" data-close="postOverlay" aria-label="Kapat">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="field"><label for="postVisitDate">Geliş Tarihi</label><input id="postVisitDate" type="date" required></div>
+        <div class="field">
+          <label>İşlem Sonucu</label>
+          <div class="choice-buttons">
+            <button class="choice-btn" type="button" data-outcome="pending">Sonuç bekliyor</button>
+            <button class="choice-btn" type="button" data-outcome="purchased">✓ İşlem aldı</button>
+            <button class="choice-btn" type="button" data-outcome="not_purchased">× İşlem almadı</button>
+          </div>
+        </div>
+        <div id="postDetails" class="hidden">
+          <div class="form-row">
+            <div class="field"><label for="postAge">Yaş</label><input id="postAge" type="number" min="1" max="110" inputmode="numeric"></div>
+            <div class="field"><label for="postGender">Cinsiyet</label><select id="postGender"><option value="">Belirtilmedi</option><option value="Kadın">Kadın</option><option value="Erkek">Erkek</option><option value="Belirtmek istemiyor">Belirtmek istemiyor</option></select></div>
+          </div>
+          <div class="form-row" style="margin-top:12px">
+            <div class="field"><label for="postDistrict">İlçe</label><input id="postDistrict"></div>
+            <div class="field"><label for="postNeighborhood">Mahalle</label><input id="postNeighborhood"></div>
+          </div>
+          <div class="field" style="margin-top:12px"><label for="postService">Hizmet</label><input id="postService"></div>
+          <div class="field" style="margin-top:12px"><label for="postNote">Ziyaret Notu</label><textarea id="postNote"></textarea></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn danger delete" type="button" id="removeVisit">Geliş kaydını kaldır</button>
+        <button class="btn" type="button" data-close="postOverlay">Vazgeç</button>
+        <button class="btn primary" type="submit">Kaydet</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="overlay hidden" id="chooseOverlay" role="dialog" aria-modal="true" aria-labelledby="chooseTitle">
+    <div class="modal">
+      <div class="modal-head"><div><h2 id="chooseTitle">Müşteri Seçin</h2><p id="chooseDescription">İşlem yapmak istediğiniz müşteriyi seçin.</p></div><button class="close" type="button" data-close="chooseOverlay" aria-label="Kapat">×</button></div>
+      <div class="modal-body"><div class="field"><label for="chooseCustomer">Müşteri / telefon numarası</label><select id="chooseCustomer"></select></div></div>
+      <div class="modal-footer"><button class="btn" type="button" data-close="chooseOverlay">Vazgeç</button><button class="btn primary" type="button" id="chooseConfirm">Devam Et</button></div>
+    </div>
+  </div>
+
+  <div class="overlay hidden" id="confirmOverlay" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmText">
+    <div class="modal">
+      <div class="modal-head"><div><h2 id="confirmTitle">Onay</h2><p id="confirmText"></p></div><button class="close" type="button" data-close="confirmOverlay" aria-label="Kapat">×</button></div>
+      <div class="modal-footer"><button class="btn" id="confirmCancel" type="button">Vazgeç</button><button class="btn primary" id="confirmOk" type="button">Onayla</button></div>
+    </div>
+  </div>
+
+  <input type="file" id="restoreFile" accept=".json,.csv,application/json,text/csv" class="hidden" aria-label="Yedek dosyası seç">
+  <div class="notice hidden" role="status" aria-live="polite" id="toast"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* Şifreyi buradan değiştirin. Bu, tarayıcı tarafında basit bir ekran kilididir. */
+      const APP_PASSWORD = 'salvia1921';
+      const SESSION_KEY = 'salvia_beauty_unlocked_v1';
+      const STORAGE_KEY = 'salvia_beauty_customers_v1';
+      const STORAGE_TIME_KEY = 'salvia_beauty_saved_at_v1';
+      const DB_NAME = 'salvia_beauty_offline_v1';
+      const DB_VERSION = 1;
+      const DB_STORE = 'customers';
+      const META_STORE = 'meta';
+
+      const $ = id => document.getElementById(id);
+      const fmtDate = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
+      const fmtShort = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'short' });
+      const weekdays = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'];
+      const statusNames = { new: 'Aranacak', missed: 'Cevapsız', contacted: 'Görüşüldü', booked: 'Randevulu' };
+      const outcomeNames = { pending: 'Sonuç bekliyor', purchased: 'İşlem aldı', not_purchased: 'İşlem almadı' };
+
+      let customers = [];
+      let currentView = 'dashboard';
+      let selectedId = null;
+      let selectedPostId = null;
+      let chosenAction = 'appointment';
+      let selectedOutcome = 'pending';
+      let weekStart = monday(new Date());
+      let selectedDay = null;
+      let db = null;
+      let dbReady = false;
+      let saveQueue = Promise.resolve();
+      let confirmResolve = null;
+
+      function nowIso() { return new Date().toISOString(); }
+      function dateKey(d) {
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
+      function parseKey(s) {
+        const parts = String(s || '').split('-').map(Number);
+        return new Date(parts[0] || new Date().getFullYear(), (parts[1] || 1) - 1, parts[2] || 1);
+      }
+      function monday(d) {
+        const x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+        x.setDate(x.getDate() - (x.getDay() + 6) % 7);
+        return x;
+      }
+      function addDays(d, n) { const x = new Date(d); x.setDate(x.getDate() + n); return x; }
+      function isDateKey(s) { return /^\d{4}-\d{2}-\d{2}$/.test(String(s || '')); }
+      function readableDate(s) { return isDateKey(s) ? fmtDate.format(parseKey(s)) : '—'; }
+      function makeId() {
+        try {
+          if (window.crypto && typeof window.crypto.randomUUID === 'function') return window.crypto.randomUUID();
+        } catch (_) {}
+        return Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+      }
+      function escapeHtml(s) {
+        return String(s ?? '').replace(/[&<>"']/g, ch => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        })[ch]);
+      }
+      function normalizePhone(raw) {
+        let s = String(raw || '').trim().replace(/[^\d+]/g, '');
+        if (!s) return null;
+        if (s.startsWith('00')) s = '+' + s.slice(2);
+        const international = s.startsWith('+');
+        let digits = s.replace(/\D/g, '');
+        if (digits.startsWith('90') && digits.length === 12) digits = digits.slice(2);
+        else if (international && !digits.startsWith('90')) {
+          return digits.length >= 10 && digits.length <= 15 ? '+' + digits : null;
+        }
+        if (digits.length === 10 && /^[2-5]/.test(digits)) digits = '0' + digits;
+        if (digits.length === 11 && /^0[2-5]/.test(digits)) return '+90' + digits.slice(1);
+        return null;
+      }
+      function prettyPhone(phone) {
+        if (typeof phone === 'string' && phone.startsWith('+90') && phone.length === 13) {
+          return `0${phone.slice(3, 6)} ${phone.slice(6, 9)} ${phone.slice(9, 11)} ${phone.slice(11)}`;
+        }
+        return phone || '';
+      }
+      function extractPhones(text) {
+        const found = [];
+        let invalid = 0;
+        const source = String(text || '');
+        const candidatePattern = /(?:\+|00)?\d[\d\s()./-]{6,}\d/g;
+        const candidates = source.match(candidatePattern) || [];
+        for (const candidate of candidates) {
+          const digits = candidate.replace(/\D/g, '');
+          if (digits.length < 9) continue;
+          const normalized = normalizePhone(candidate);
+          if (normalized) found.push(normalized);
+          else invalid++;
+        }
+        if (!candidates.length && /\d/.test(source)) invalid = source.split(/[\n,;]+/).filter(line => /\d/.test(line)).length;
+        return { found, invalid };
+      }
+      function cleanCustomer(input) {
+        if (!input || typeof input !== 'object') return null;
+        const phone = normalizePhone(input.phone);
+        if (!phone) return null;
+        const status = Object.hasOwn(statusNames, input.status) ? input.status : 'new';
+        const rawVisit = input.visit && typeof input.visit === 'object' && input.visit.arrived ? input.visit : null;
+        const visit = rawVisit ? {
+          arrived: true,
+          date: isDateKey(rawVisit.date) ? rawVisit.date : dateKey(new Date()),
+          outcome: Object.hasOwn(outcomeNames, rawVisit.outcome) ? rawVisit.outcome : 'pending',
+          gender: String(rawVisit.gender || ''),
+          age: rawVisit.age == null ? '' : String(rawVisit.age),
+          district: String(rawVisit.district || ''),
+          neighborhood: String(rawVisit.neighborhood || ''),
+          service: String(rawVisit.service || ''),
+          note: String(rawVisit.note || '')
+        } : null;
+        let appointment = null;
+        if (input.appointment && typeof input.appointment === 'object' &&
+            isDateKey(input.appointment.date) && /^\d{2}:\d{2}/.test(String(input.appointment.time || ''))) {
+          appointment = {
+            date: input.appointment.date,
+            time: String(input.appointment.time).slice(0, 5),
+            service: String(input.appointment.service || '')
+          };
+        }
+        return {
+          id: String(input.id || makeId()), phone, name: String(input.name || ''), status,
+          note: String(input.note || ''), appointment,
+          createdAt: typeof input.createdAt === 'string' ? input.createdAt : nowIso(),
+          updatedAt: typeof input.updatedAt === 'string' ? input.updatedAt : nowIso(),
+          everCalled: typeof input.everCalled === 'boolean' ? input.everCalled : status !== 'new',
+          lastCallAt: input.lastCallAt || null,
+          lastCallResult: input.lastCallResult || null,
+          callCount: Number(input.callCount) || 0,
+          noShow: !!input.noShow,
+          visit,
+          source: String(input.source || 'Manuel').slice(0, 40)
+        };
+      }
+      function uniqueCustomers(list) {
+        const seen = new Set();
+        return (Array.isArray(list) ? list : []).map(cleanCustomer).filter(c => {
+          if (!c || seen.has(c.phone)) return false;
+          seen.add(c.phone);
+          return true;
+        });
+      }
+      function hasVisit(c) { return !!(c && c.visit && c.visit.arrived); }
+      function getOutcome(c) {
+        return c && c.visit && Object.hasOwn(outcomeNames, c.visit.outcome) ? c.visit.outcome : 'pending';
+      }
+      function isBooked(c) { return c.status === 'booked' && c.appointment && c.appointment.date && c.appointment.time; }
+      function activeAppointment(c) { return isBooked(c) && !hasVisit(c) && !c.noShow; }
+      function getCustomer(id) { return customers.find(c => c.id === id); }
+
+      function notify(message) {
+        const toast = $('toast');
+        toast.textContent = message;
+        toast.classList.remove('hidden');
+        clearTimeout(notify.timer);
+        notify.timer = setTimeout(() => toast.classList.add('hidden'), 4200);
+      }
+      function setDbState(message, level) {
+        const state = $('localDbState');
+        state.textContent = message;
+        state.className = 'local-db-state' + (level ? ' ' + level : '');
+      }
+      function readLocal() {
+        try {
+          return {
+            records: JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'),
+            savedAt: localStorage.getItem(STORAGE_TIME_KEY) || ''
+          };
+        } catch (error) {
+          console.warn('LocalStorage okunamadı:', error);
+          return { records: [], savedAt: '' };
+        }
+      }
+      function openDatabase() {
+        return new Promise((resolve, reject) => {
+          if (!window.indexedDB) { reject(new Error('Bu tarayıcı IndexedDB desteklemiyor.')); return; }
+          const request = indexedDB.open(DB_NAME, DB_VERSION);
+          request.onupgradeneeded = () => {
+            const database = request.result;
+            if (!database.objectStoreNames.contains(DB_STORE)) {
+              const store = database.createObjectStore(DB_STORE, { keyPath: 'id' });
+              store.createIndex('phone', 'phone', { unique: true });
+            }
+            if (!database.objectStoreNames.contains(META_STORE)) database.createObjectStore(META_STORE, { keyPath: 'key' });
+          };
+          request.onsuccess = () => {
+            db = request.result;
+            db.onversionchange = () => { db.close(); db = null; dbReady = false; };
+            dbReady = true;
+            resolve();
+          };
+          request.onerror = () => reject(request.error || new Error('IndexedDB açılamadı.'));
+          request.onblocked = () => reject(new Error('Veritabanı başka bir sekmede açık.'));
+        });
+      }
+      function readDatabase() {
+        return new Promise((resolve, reject) => {
+          if (!db) { reject(new Error('IndexedDB henüz hazır değil.')); return; }
+          const tx = db.transaction([DB_STORE, META_STORE], 'readonly');
+          const listRequest = tx.objectStore(DB_STORE).getAll();
+          const timeRequest = tx.objectStore(META_STORE).get('saved_at');
+          tx.oncomplete = () => resolve({
+            records: listRequest.result || [],
+            savedAt: timeRequest.result ? timeRequest.result.value || '' : ''
+          });
+          tx.onerror = () => reject(tx.error || new Error('IndexedDB okunamadı.'));
+          tx.onabort = () => reject(tx.error || new Error('IndexedDB okuma işlemi iptal edildi.'));
+        });
+      }
+      function writeDatabase(snapshot, savedAt) {
+        return new Promise((resolve, reject) => {
+          if (!db) { reject(new Error('IndexedDB bağlantısı kullanılamıyor.')); return; }
+          let tx;
+          try {
+            tx = db.transaction([DB_STORE, META_STORE], 'readwrite');
+            const store = tx.objectStore(DB_STORE);
+            store.clear();
+            snapshot.forEach(c => store.put(c));
+            tx.objectStore(META_STORE).put({ key: 'saved_at', value: savedAt });
+          } catch (error) { reject(error); return; }
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error || new Error('IndexedDB yazma hatası.'));
+          tx.onabort = () => reject(tx.error || new Error('IndexedDB yazma işlemi iptal edildi.'));
+        });
+      }
+
+      async function persist() {
+        const snapshot = JSON.parse(JSON.stringify(customers));
+        const savedAt = nowIso();
+        let localOk = false;
+        let indexedOk = false;
+        let localError = null;
+        let indexedError = null;
+
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(snapshot));
+          localStorage.setItem(STORAGE_TIME_KEY, savedAt);
+          localOk = true;
+        } catch (error) { localError = error; }
+
+        if (dbReady && db) {
+          const job = saveQueue.then(() => writeDatabase(snapshot, savedAt));
+          saveQueue = job.catch(() => {});
+          try { await job; indexedOk = true; }
+          catch (error) { indexedError = error; }
+        }
+
+        if (localOk && indexedOk) {
+          setDbState('✓ Veriler bu cihazda IndexedDB ve LocalStorage ile otomatik kaydediliyor.');
+          return true;
+        }
+        if (localOk || indexedOk) {
+          const failed = localOk ? 'IndexedDB' : 'LocalStorage';
+          const error = localOk ? indexedError : localError;
+          setDbState(`⚠ Kayıt kısmen tamamlandı; ${failed} yazılamadı. JSON yedeği alın.${error && error.message ? ' ' + error.message : ''}`, 'warning');
+          notify(`Veriler yalnızca ${localOk ? 'LocalStorage' : 'IndexedDB'} alanına kaydedildi. Yedek alın.`);
+          return true;
+        }
+        const reason = (localError && localError.message) || (indexedError && indexedError.message) || 'Tarayıcı depolama alanı kullanılamıyor.';
+        setDbState('⚠ Değişiklikler kalıcı depolamaya yazılamadı. JSON yedeği alın.', 'error');
+        notify('Kaydetme hatası: ' + reason);
+        console.error('Salvia kayıt hatası:', localError, indexedError);
+        return false;
+      }
+
+      async function initStorage() {
+        const local = readLocal();
+        try {
+          await openDatabase();
+          const indexed = await readDatabase();
+          const useLocal = !!(local.savedAt && local.savedAt > (indexed.savedAt || ''));
+          const source = useLocal ? local.records : (indexed.records.length ? indexed.records : local.records);
+          customers = uniqueCustomers(source);
+          setDbState('✓ Yerel veritabanı hazır. Panel kullanıma açık.');
+          if (customers.length) await persist();
+          render();
+        } catch (error) {
+          console.warn('IndexedDB kullanılamıyor:', error);
+          customers = uniqueCustomers(local.records);
+          setDbState(local.records.length || local.savedAt
+            ? '⚠ IndexedDB açılamadı; LocalStorage kayıtları kullanılıyor. JSON yedeği alın.'
+            : '⚠ IndexedDB açılamadı. Kayıtlar için LocalStorage kullanılacak; düzenli JSON yedeği alın.',
+            'warning');
+          render();
+        }
+      }
+
+      function counts() {
+        return {
+          all: customers.length,
+          new: customers.filter(c => c.status === 'new').length,
+          missed: customers.filter(c => c.status === 'missed').length,
+          booked: customers.filter(activeAppointment).length,
+          sold: customers.filter(c => hasVisit(c) && getOutcome(c) === 'purchased').length,
+          visited: customers.filter(hasVisit).length
+        };
+      }
+      function setView(view) {
+        const allowed = ['dashboard', 'new', 'missed', 'contacted', 'booked', 'history', 'post'];
+        if (!allowed.includes(view)) return;
+        currentView = view;
+        $('searchInput').value = '';
+        render();
+        if (window.innerWidth <= 800) window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      function matchesQuery(text, query) {
+        if (!query) return true;
+        const normalized = String(text || '').toLocaleLowerCase('tr-TR');
+        if (normalized.includes(query)) return true;
+        const digits = query.replace(/\D/g, '');
+        return digits.length >= 2 && String(text || '').replace(/\D/g, '').includes(digits);
+      }
+      function visibleCustomers() {
+        const query = $('searchInput').value.trim().toLocaleLowerCase('tr-TR');
+        return customers.filter(c => {
+          const byView = currentView === 'history' ||
+            (currentView === 'dashboard' && c.status === 'new') ||
+            (currentView === 'new' && c.status === 'new') ||
+            c.status === currentView;
+          if (!byView) return false;
+          const haystack = [
+            c.name, c.phone, prettyPhone(c.phone), c.note, c.source,
+            c.appointment && c.appointment.service,
+            c.visit && c.visit.district, c.visit && c.visit.neighborhood,
+            c.visit && c.visit.note
+          ].join(' ');
+          return matchesQuery(haystack, query);
+        }).sort((a, b) => {
+          if (currentView === 'booked') {
+            const ak = a.appointment ? a.appointment.date + a.appointment.time : '';
+            const bk = b.appointment ? b.appointment.date + b.appointment.time : '';
+            return ak.localeCompare(bk);
+          }
+          return String(b.createdAt).localeCompare(String(a.createdAt));
+        });
+      }
+      function statusLabel(c) {
+        if (c.status === 'booked' && c.noShow) return ['Randevuya gelmedi', 'missed'];
+        if (c.status === 'booked') return ['Randevu oluşturuldu', 'booked'];
+        if (c.status === 'contacted') return ['Arandı · Görüşüldü', 'contacted'];
+        if (c.status === 'missed') return ['Arandı · Açmadı', 'missed'];
+        return [c.everCalled ? 'Yeniden aranacak' : 'Aranmadı', c.everCalled ? 'contacted' : 'new'];
+      }
+      function rowActions(c) {
+        const id = escapeHtml(c.id);
+        const call = `<a class="action" href="tel:${escapeHtml(c.phone)}">☎ Ara</a><a class="action" href="https://wa.me/${c.phone.replace(/\D/g, '')}" target="_blank" rel="noopener noreferrer">◉ WP</a>`;
+        if (c.status === 'new') {
+          return `${call}<button type="button" class="action red" data-action="missed" data-id="${id}">× Açmadı</button><button type="button" class="action green" data-action="contacted" data-id="${id}">✓ Açtı</button><button type="button" class="action" data-action="edit" data-id="${id}">✎ Detay</button>`;
+        }
+        if (c.status === 'missed') {
+          return `${call}<button type="button" class="action green" data-action="contacted" data-id="${id}">✓ Açtı</button><button type="button" class="action" data-action="retry" data-id="${id}">↻ Sıraya al</button><button type="button" class="action" data-action="edit" data-id="${id}">✎ Detay</button>`;
+        }
+        if (c.status === 'contacted') {
+          return `${call}<button type="button" class="action blue" data-action="book" data-id="${id}">＋ Randevu</button>${hasVisit(c) ? `<button type="button" class="action green" data-action="post" data-id="${id}">✧ Ziyaret</button>` : `<button type="button" class="action green" data-action="arrived" data-id="${id}">✓ Geldi</button>`}<button type="button" class="action" data-action="edit" data-id="${id}">✎ Detay</button>`;
+        }
+        return `${call}${hasVisit(c) ? `<button type="button" class="action green" data-action="post" data-id="${id}">✧ Ziyaret</button>` : `<button type="button" class="action green" data-action="arrived" data-id="${id}">✓ Geldi</button><button type="button" class="action red" data-action="noShow" data-id="${id}">× Gelmedi</button>`}<button type="button" class="action" data-action="edit" data-id="${id}">✎ Düzenle</button>`;
+      }
+      function renderTable() {
+        const labels = {
+          dashboard: ['Yeni Gelen Müşteriler', 'Yalnızca aranacak numaralar', 'Bekleyen numara yok. Yukarıdan numara ekleyebilirsiniz.'],
+          new: ['Aranacak Numaralar', 'Aranmayı bekleyenler', 'Aranacak müşteri bulunamadı.'],
+          missed: ['Cevapsız Aramalar', 'Açmayanlar', 'Henüz cevapsız arama yok.'],
+          contacted: ['Görüşülen Müşteriler', 'Açanlar', 'Henüz görüşülen müşteri yok.'],
+          booked: ['Randevulu Müşteriler', 'Randevu kayıtları', 'Henüz randevu oluşturulmadı.'],
+          history: ['Tüm Kayıtlar', 'Bütün kayıtlar', 'Henüz kayıt yok.']
+        };
+        if (currentView === 'post') return;
+        const [title, subtitle, emptyText] = labels[currentView];
+        const list = visibleCustomers();
+        $('customerTitle').textContent = `${title} (${list.length})`;
+        $('filterLabel').textContent = subtitle;
+        $('emptyHelp').textContent = $('searchInput').value.trim() ? 'Aramanızla eşleşen kayıt bulunamadı.' : emptyText;
+        $('listEmpty').classList.toggle('hidden', list.length > 0);
+        $('customerRows').innerHTML = list.map(c => {
+          const [label, cls] = statusLabel(c);
+          const appointment = isBooked(c)
+            ? `<div class="mini">📅 ${escapeHtml(readableDate(c.appointment.date))} · ${escapeHtml(c.appointment.time)}${c.appointment.service ? ' · ' + escapeHtml(c.appointment.service) : ''}</div>` : '';
+          const visit = hasVisit(c) ? `<div class="mini">✧ Post-Procedure: ${escapeHtml(outcomeNames[getOutcome(c)])}</div>` : '';
+          const note = c.note || 'Henüz not eklenmedi';
+          return `<tr>
+            <td data-label="Müşteri"><div class="phone">${escapeHtml(prettyPhone(c.phone))}</div><div class="mini">${escapeHtml(c.name || c.source || 'Instagram / WhatsApp')}</div></td>
+            <td data-label="Durum"><span class="pill ${cls}">${escapeHtml(label)}</span>${visit}${c.noShow ? '<div class="mini">Randevuya gelmedi</div>' : ''}</td>
+            <td data-label="Not / Randevu"><div class="truncate-note">${escapeHtml(note.length > 82 ? note.slice(0, 82) + '…' : note)}</div>${appointment}</td>
+            <td data-label="İşlemler"><div class="row-actions">${rowActions(c)}</div></td>
+          </tr>`;
+        }).join('');
+      }
+      function updateHeader() {
+        const titles = {
+          dashboard: ['Müşteri Takip Paneli', 'Yeni gelen talepleri, görüşmeleri ve randevuları takip edin.'],
+          new: ['Aranacak Numaralar', 'Aranmamış veya yeniden aranmak üzere sıraya alınmış müşteriler.'],
+          missed: ['Cevapsız Aramalar', 'Telefonu açmayan müşterileri tekrar arayın veya sıraya alın.'],
+          contacted: ['Görüşülen Müşteriler', 'Görüşme notlarını, randevuları ve ziyaret kayıtlarını yönetin.'],
+          booked: ['Randevular', 'Randevu oluşturulan müşterileri ve salona geliş durumlarını yönetin.'],
+          history: ['Tüm Kayıtlar', 'Eklediğiniz tüm numaralar ve son durumları burada kalır.'],
+          post: ['Post-Procedure', 'Görüşmeye gelen müşterilerin işlem sonuçlarını takip edin.']
+        };
+        $('pageTitle').textContent = titles[currentView][0];
+        $('pageSubtitle').textContent = titles[currentView][1];
+      }
+      function render() {
+        const c = counts();
+        $('sAll').textContent = c.all;
+        $('sNew').textContent = c.new;
+        $('sMissed').textContent = c.missed;
+        $('sBooked').textContent = c.booked;
+        $('sSold').textContent = c.sold;
+        $('navNew').textContent = c.new;
+        $('navMissed').textContent = c.missed;
+        $('navBooked').textContent = c.booked;
+        $('navHistory').textContent = c.all;
+        $('navPost').textContent = c.visited;
+        document.querySelectorAll('[data-nav]').forEach(button => {
+          const active = button.dataset.nav === currentView;
+          button.classList.toggle('active', active);
+          if (active) button.setAttribute('aria-current', 'page');
+          else button.removeAttribute('aria-current');
+        });
+        document.querySelectorAll('[data-go]').forEach(card => {
+          card.setAttribute('aria-label', `Göster: ${card.querySelector('.stat-label').textContent}`);
+        });
+        updateHeader();
+        $('crmView').classList.toggle('hidden', currentView === 'post');
+        $('postView').classList.toggle('hidden', currentView !== 'post');
+        $('intakePanel').classList.toggle('hidden', currentView !== 'dashboard' && currentView !== 'new');
+        if (currentView === 'post') renderPost();
+        else { renderTable(); renderCalendar(); }
+      }
+
+      function renderCalendar() {
+        const end = addDays(weekStart, 6);
+        const startKey = dateKey(weekStart);
+        const endKey = dateKey(end);
+        const today = dateKey(new Date());
+        $('weekLabel').textContent = `${fmtShort.format(weekStart)} – ${fmtShort.format(end)}`;
+        if (selectedDay && (selectedDay < startKey || selectedDay > endKey)) selectedDay = null;
+        const active = customers.filter(activeAppointment);
+        $('weekStrip').innerHTML = Array.from({ length: 7 }, (_, index) => {
+          const d = addDays(weekStart, index);
+          const key = dateKey(d);
+          const count = active.filter(c => c.appointment.date === key).length;
+          return `<button type="button" class="day ${key === today ? 'today' : ''} ${key === selectedDay ? 'selected' : ''}" data-date="${key}" aria-pressed="${key === selectedDay}" aria-label="${escapeHtml(readableDate(key))}${count ? ` · ${count} randevu` : ''}"><small>${weekdays[index]}</small><b>${d.getDate()}</b>${count ? '<i></i>' : ''}</button>`;
+        }).join('');
+        let items = active.filter(c => c.appointment.date >= startKey && c.appointment.date <= endKey);
+        if (selectedDay) items = items.filter(c => c.appointment.date === selectedDay);
+        items.sort((a, b) => (a.appointment.date + a.appointment.time).localeCompare(b.appointment.date + b.appointment.time));
+        $('appointmentList').innerHTML = items.length ? items.map((c, index) => {
+          const prev = items[index - 1];
+          const header = !prev || prev.appointment.date !== c.appointment.date
+            ? `<div class="day-header">${escapeHtml(readableDate(c.appointment.date))}</div>` : '';
+          return `${header}<div class="appointment">
+            <div class="appt-time">${escapeHtml(c.appointment.time)}</div>
+            <div class="appt-name">${escapeHtml(c.name || prettyPhone(c.phone))}</div>
+            <div class="appt-note">${escapeHtml(c.appointment.service || 'Güzellik randevusu')}<br>${escapeHtml(prettyPhone(c.phone))}</div>
+            <div class="appt-links">
+              <button type="button" data-cal-action="edit" data-id="${escapeHtml(c.id)}">Düzenle</button>
+              <button type="button" data-cal-action="arrived" data-id="${escapeHtml(c.id)}">Geldi ✓</button>
+              <button type="button" data-cal-action="noShow" data-id="${escapeHtml(c.id)}">Gelmedi</button>
+              <a href="tel:${escapeHtml(c.phone)}">Ara</a>
+              <a href="https://wa.me/${c.phone.replace(/\D/g, '')}" target="_blank" rel="noopener noreferrer">WP</a>
+            </div>
+          </div>`;
+        }).join('') : '<div class="week-empty">Bu tarih aralığında aktif randevu bulunmuyor.</div>';
+      }
+
+      function postVisitors() { return customers.filter(hasVisit); }
+      function renderPost() {
+        const visitors = postVisitors();
+        const purchased = visitors.filter(c => getOutcome(c) === 'purchased').length;
+        const notPurchased = visitors.filter(c => getOutcome(c) === 'not_purchased').length;
+        $('pVisited').textContent = visitors.length;
+        $('pPurchased').textContent = purchased;
+        $('pNotPurchased').textContent = notPurchased;
+        $('pConversion').textContent = purchased + notPurchased
+          ? `${Math.round(purchased / (purchased + notPurchased) * 100)}%` : '—';
+
+        const previousDistrict = $('districtFilter').value;
+        const districts = [...new Set(visitors.map(c => String(c.visit.district || '').trim()).filter(Boolean))]
+          .sort((a, b) => a.localeCompare(b, 'tr'));
+        $('districtFilter').innerHTML = '<option value="">Tüm ilçeler</option>' +
+          districts.map(d => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`).join('');
+        $('districtFilter').value = districts.includes(previousDistrict) ? previousDistrict : '';
+
+        const query = $('postSearch').value.trim().toLocaleLowerCase('tr-TR');
+        const outcomeFilter = $('postOutcomeFilter').value;
+        const districtFilter = $('districtFilter').value;
+        const items = visitors.filter(c => {
+          if (outcomeFilter !== 'all' && getOutcome(c) !== outcomeFilter) return false;
+          if (districtFilter && c.visit.district !== districtFilter) return false;
+          const haystack = [c.name, c.phone, prettyPhone(c.phone), c.visit.district, c.visit.neighborhood, c.visit.service, c.visit.note].join(' ');
+          return matchesQuery(haystack, query);
+        }).sort((a, b) => String(b.visit.date).localeCompare(String(a.visit.date)) || String(b.updatedAt).localeCompare(String(a.updatedAt)));
+        $('postEmpty').classList.toggle('hidden', items.length > 0);
+        $('postRows').innerHTML = items.map(c => {
+          const v = c.visit;
+          const result = getOutcome(c);
+          const id = escapeHtml(c.id);
+          return `<tr>
+            <td data-label="Müşteri"><div class="phone">${escapeHtml(prettyPhone(c.phone))}</div><div class="mini">${escapeHtml(c.name || 'İsim girilmedi')}</div></td>
+            <td data-label="Geliş Tarihi">${escapeHtml(readableDate(v.date))}</td>
+            <td data-label="Sonuç"><span class="pill ${result}">${escapeHtml(outcomeNames[result])}</span></td>
+            <td data-label="Yaş / Cinsiyet">${escapeHtml(v.age || '—')} ${v.age ? 'yaş' : ''}<div class="mini">${escapeHtml(v.gender || 'Cinsiyet belirtilmedi')}</div></td>
+            <td data-label="İlçe / Mahalle">${escapeHtml(v.district || '—')}<div class="mini">${escapeHtml(v.neighborhood || 'Mahalle belirtilmedi')}</div></td>
+            <td data-label="İşlemler"><div class="result-actions">
+              <button type="button" class="action ${result === 'purchased' ? 'selected-green' : 'green'}" data-post-action="purchased" data-id="${id}">✓ Aldı</button>
+              <button type="button" class="action ${result === 'not_purchased' ? 'selected-red' : 'red'}" data-post-action="not_purchased" data-id="${id}">× Almadı</button>
+              <button type="button" class="action" data-post-action="edit" data-id="${id}">✎ Detay</button>
+            </div></td>
+          </tr>`;
+        }).join('');
+        const districtRows = groupVisitors(visitors, 'district');
+        const neighborhoodRows = groupVisitors(
+          districtFilter ? visitors.filter(c => c.visit.district === districtFilter) : visitors,
+          'neighborhood'
+        );
+        $('districtStats').innerHTML = statsHtml(districtRows, 'district');
+        $('neighborhoodStats').innerHTML = statsHtml(neighborhoodRows, 'neighborhood');
+      }
+      function groupVisitors(list, mode) {
+        const groups = new Map();
+        list.forEach(c => {
+          const district = String(c.visit.district || '').trim() || 'Belirtilmedi';
+          const neighborhood = String(c.visit.neighborhood || '').trim() || 'Belirtilmedi';
+          const key = mode === 'district' ? district.toLocaleLowerCase('tr-TR') : `${district.toLocaleLowerCase('tr-TR')}|${neighborhood.toLocaleLowerCase('tr-TR')}`;
+          const label = mode === 'district' ? district : neighborhood;
+          if (!groups.has(key)) groups.set(key, { label, district, total: 0, sold: 0, notSold: 0 });
+          const group = groups.get(key);
+          group.total++;
+          if (getOutcome(c) === 'purchased') group.sold++;
+          if (getOutcome(c) === 'not_purchased') group.notSold++;
+        });
+        return [...groups.values()].sort((a, b) => (b.sold + b.notSold) - (a.sold + a.notSold) || b.total - a.total || a.label.localeCompare(b.label, 'tr'));
+      }
+      function statsHtml(rows, mode) {
+        if (!rows.length) return '<div class="analytics-empty">Henüz analiz edilecek ziyaret kaydı yok.</div>';
+        return `<div class="table-wrap"><table class="insights-table"><thead><tr><th>${mode === 'district' ? 'İlçe' : 'Mahalle'}</th><th class="num">Gelen</th><th class="num">Aldı</th><th class="num">Almadı</th><th>Dönüşüm</th></tr></thead><tbody>${rows.map(group => {
+          const decided = group.sold + group.notSold;
+          const rate = decided ? Math.round(group.sold / decided * 100) : null;
+          const label = mode === 'district' ? escapeHtml(group.label) : `${escapeHtml(group.label)}<div class="mini">${escapeHtml(group.district)}</div>`;
+          return `<tr><td>${label}</td><td class="num">${group.total}</td><td class="num" style="color:#3a8051;font-weight:700">${group.sold}</td><td class="num" style="color:#bb6660;font-weight:700">${group.notSold}</td><td><span class="conversion">${rate === null ? '—' : rate + '%'}</span>${rate === null ? '' : `<span class="rate-track"><i style="width:${rate}%"></i></span>`}</td></tr>`;
+        }).join('')}</tbody></table></div>`;
+      }
+
+      function showOverlay(id) {
+        $(id).classList.remove('hidden');
+        document.body.classList.add('modal-open');
+      }
+      function syncBodyLock() {
+        document.body.classList.toggle('modal-open', !!document.querySelector('.overlay:not(.hidden)'));
+      }
+      function hideOverlay(id) {
+        if (id === 'confirmOverlay') { finishConfirm(false); return; }
+        $(id).classList.add('hidden');
+        if (id === 'customerOverlay') selectedId = null;
+        if (id === 'postOverlay') selectedPostId = null;
+        syncBodyLock();
+      }
+      function askConfirm(message, label) {
+        return new Promise(resolve => {
+          if (confirmResolve) confirmResolve(false);
+          confirmResolve = resolve;
+          $('confirmText').textContent = message;
+          $('confirmOk').textContent = label || 'Onayla';
+          showOverlay('confirmOverlay');
+          $('confirmOk').focus();
+        });
+      }
+      function finishConfirm(value) {
+        const resolve = confirmResolve;
+        confirmResolve = null;
+        $('confirmOverlay').classList.add('hidden');
+        syncBodyLock();
+        if (resolve) resolve(value);
+      }
+
+      function openCustomer(id, defaultStatus) {
+        const c = getCustomer(id);
+        if (!c) return;
+        selectedId = id;
+        $('customerModalPhone').innerHTML = `${escapeHtml(prettyPhone(c.phone))} · <a href="tel:${escapeHtml(c.phone)}">Ara</a> · <a href="https://wa.me/${c.phone.replace(/\D/g, '')}" target="_blank" rel="noopener noreferrer">WhatsApp</a>`;
+        $('cName').value = c.name || '';
+        $('cStatus').value = defaultStatus || c.status;
+        $('cNote').value = c.note || '';
+        $('cDate').value = c.appointment ? c.appointment.date : dateKey(new Date());
+        $('cTime').value = c.appointment ? c.appointment.time : '14:00';
+        $('cService').value = c.appointment ? c.appointment.service : '';
+        $('appointmentFields').classList.toggle('hidden', $('cStatus').value !== 'booked');
+        showOverlay('customerOverlay');
+        if (!window.matchMedia('(pointer:coarse)').matches) $('cName').focus();
+      }
+      async function saveCustomer(event) {
+        event.preventDefault();
+        const c = getCustomer(selectedId);
+        if (!c) { hideOverlay('customerOverlay'); return; }
+        const status = $('cStatus').value;
+        if (!Object.hasOwn(statusNames, status)) return;
+        if (status === 'booked' && (!$('cDate').value || !$('cTime').value)) {
+          notify('Randevu tarihi ve saati zorunludur.');
+          return;
+        }
+        c.name = $('cName').value.trim();
+        c.note = $('cNote').value.trim();
+        c.status = status;
+        if (status === 'booked') {
+          c.appointment = { date: $('cDate').value, time: $('cTime').value, service: $('cService').value.trim() };
+          c.noShow = false;
+          c.everCalled = true;
+          weekStart = monday(parseKey(c.appointment.date));
+          selectedDay = c.appointment.date;
+        } else {
+          c.appointment = null;
+          c.noShow = false;
+          if (status !== 'new') c.everCalled = true;
+        }
+        c.updatedAt = nowIso();
+        if (!(await persist())) return;
+        hideOverlay('customerOverlay');
+        render();
+        notify(status === 'booked' ? 'Randevu takvime kaydedildi.' : 'Müşteri bilgileri kaydedildi.');
+      }
+      async function deleteCustomer() {
+        const c = getCustomer(selectedId);
+        if (!c) return;
+        if (!(await askConfirm(`${prettyPhone(c.phone)} numaralı müşteri ve bağlı randevu/ziyaret kayıtları silinsin mi?`, 'Kaydı sil'))) return;
+        customers = customers.filter(item => item.id !== c.id);
+        if (!(await persist())) return;
+        hideOverlay('customerOverlay');
+        render();
+        notify('Müşteri ve bağlı kayıtları silindi.');
+      }
+      async function addNumbers(input, source) {
+        const raw = typeof input === 'string' ? input : $('bulkInput').value;
+        if (!raw.trim()) { notify('Önce telefon numaralarını yazın.'); $('bulkInput').focus(); return; }
+        const { found, invalid } = extractPhones(raw);
+        const known = new Set(customers.map(c => c.phone));
+        let added = 0;
+        let duplicate = 0;
+        for (const phone of found) {
+          if (known.has(phone)) { duplicate++; continue; }
+          known.add(phone);
+          const stamp = nowIso();
+          customers.push(cleanCustomer({
+            id: makeId(), phone, name: '', status: 'new', note: '',
+            source: source || 'Manuel', createdAt: stamp, updatedAt: stamp
+          }));
+          added++;
+        }
+        if (!added && !duplicate) {
+          notify(`Geçerli telefon numarası bulunamadı${invalid ? ` · ${invalid} geçersiz satır` : ''}. Örnek: 0555 123 45 67`);
+          return;
+        }
+        if (added && !(await persist())) return;
+        if (source !== 'WhatsApp (pano)') $('bulkInput').value = '';
+        if (currentView !== 'dashboard' && currentView !== 'new') currentView = 'dashboard';
+        $('searchInput').value = '';
+        render();
+        notify(`${added} numara eklendi${duplicate ? ` · ${duplicate} tekrar atlandı` : ''}${invalid ? ` · ${invalid} geçersiz numara` : ''}.`);
+      }
+      async function pasteWhatsAppNumbers() {
+        try {
+          if (!navigator.clipboard || typeof navigator.clipboard.readText !== 'function') throw new Error('Pano erişimi desteklenmiyor.');
+          const text = await navigator.clipboard.readText();
+          if (!text.trim()) { notify('Pano boş. Önce WhatsApp mesajını veya numaraları kopyalayın.'); return; }
+          await addNumbers(text, 'WhatsApp (pano)');
+        } catch (error) {
+          $('bulkInput').focus();
+          notify('Pano okunamadı. Mesajı kutuya yapıştırıp “Numaraları Ekle”ye basın.');
+        }
+      }
+      async function markCall(c, result) {
+        c.status = result;
+        c.everCalled = true;
+        c.callCount = (Number(c.callCount) || 0) + 1;
+        c.lastCallAt = nowIso();
+        c.lastCallResult = result;
+        c.appointment = null;
+        c.noShow = false;
+        c.updatedAt = nowIso();
+        if (!(await persist())) return;
+        render();
+        if (result === 'contacted') {
+          openCustomer(c.id);
+          notify('Görüşülenlere taşındı. İsterseniz not veya randevu ekleyin.');
+        } else notify('Numara Cevapsız Aramalara taşındı.');
+      }
+      async function setRetry(c) {
+        c.status = 'new';
+        c.noShow = false;
+        c.updatedAt = nowIso();
+        if (!(await persist())) return;
+        render();
+        notify('Numara Aranacaklar listesine geri alındı.');
+      }
+      async function markArrived(c) {
+        if (!hasVisit(c)) {
+          c.visit = {
+            arrived: true, date: dateKey(new Date()), outcome: 'pending',
+            gender: '', age: '', district: '', neighborhood: '',
+            service: c.appointment ? c.appointment.service : '', note: ''
+          };
+        }
+        if (c.status === 'new' || c.status === 'missed') {
+          c.status = 'contacted';
+          c.everCalled = true;
+        }
+        c.noShow = false;
+        c.updatedAt = nowIso();
+        if (!(await persist())) return;
+        currentView = 'post';
+        render();
+        openPost(c.id);
+        notify('Müşteri Post-Procedure bölümüne eklendi.');
+      }
+      async function markNoShow(c) {
+        if (!isBooked(c) || hasVisit(c)) return;
+        if (!(await askConfirm(`${prettyPhone(c.phone)} numaralı müşteri randevuya gelmedi olarak işaretlensin mi?`, 'Gelmedi olarak işaretle'))) return;
+        c.noShow = true;
+        c.updatedAt = nowIso();
+        if (!(await persist())) return;
+        render();
+        notify('Randevu gelmedi olarak işaretlendi.');
+      }
+      function runRowAction(id, action) {
+        const c = getCustomer(id);
+        if (!c) return;
+        if (action === 'edit') openCustomer(id);
+        else if (action === 'missed' || action === 'contacted') markCall(c, action);
+        else if (action === 'retry') setRetry(c);
+        else if (action === 'book') openCustomer(id, 'booked');
+        else if (action === 'arrived') markArrived(c);
+        else if (action === 'post') { currentView = 'post'; render(); openPost(id); }
+        else if (action === 'noShow') markNoShow(c);
+      }
+
+      function openChoose(action) {
+        if (!customers.length) { notify('Önce müşteri numarası ekleyin.'); return; }
+        const list = action === 'arrived' ? customers.filter(c => !hasVisit(c)) : customers;
+        if (!list.length) { notify('Tüm müşteriler zaten Post-Procedure listesinde.'); return; }
+        chosenAction = action;
+        $('chooseTitle').textContent = action === 'arrived' ? 'Görüşmeye Gelen Müşteri' : 'Randevu Oluştur';
+        $('chooseDescription').textContent = action === 'arrived'
+          ? 'Gelen müşteriyi seçerek Post-Procedure bölümüne ekleyin.'
+          : 'Randevu oluşturulacak müşteriyi seçin.';
+        $('chooseCustomer').innerHTML = list.slice().sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)))
+          .map(c => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name ? c.name + ' · ' + prettyPhone(c.phone) : prettyPhone(c.phone))} · ${escapeHtml(statusNames[c.status])}</option>`).join('');
+        showOverlay('chooseOverlay');
+      }
+      function chooseCustomer() {
+        const c = getCustomer($('chooseCustomer').value);
+        if (!c) return;
+        hideOverlay('chooseOverlay');
+        if (chosenAction === 'arrived') markArrived(c);
+        else openCustomer(c.id, 'booked');
+      }
+
+      function openPost(id, preferredResult) {
+        const c = getCustomer(id);
+        if (!c) return;
+        if (!hasVisit(c)) {
+          c.visit = { arrived: true, date: dateKey(new Date()), outcome: 'pending', gender: '', age: '', district: '', neighborhood: '', service: '', note: '' };
+        }
+        selectedPostId = id;
+        const v = c.visit;
+        selectedOutcome = Object.hasOwn(outcomeNames, preferredResult) ? preferredResult : getOutcome(c);
+        $('postModalPhone').textContent = `${c.name ? c.name + ' · ' : ''}${prettyPhone(c.phone)}`;
+        $('postVisitDate').value = v.date || dateKey(new Date());
+        $('postGender').value = v.gender || '';
+        $('postAge').value = v.age || '';
+        $('postDistrict').value = v.district || '';
+        $('postNeighborhood').value = v.neighborhood || '';
+        $('postService').value = v.service || (c.appointment ? c.appointment.service : '');
+        $('postNote').value = v.note || '';
+        updateOutcomeButtons();
+        showOverlay('postOverlay');
+      }
+      function updateOutcomeButtons() {
+        document.querySelectorAll('[data-outcome]').forEach(button => {
+          const active = button.dataset.outcome === selectedOutcome;
+          button.classList.toggle('active-purchased', active && selectedOutcome === 'purchased');
+          button.classList.toggle('active-not_purchased', active && selectedOutcome === 'not_purchased');
+          button.classList.toggle('active-pending', active && selectedOutcome === 'pending');
+          button.setAttribute('aria-pressed', String(active));
+        });
+        $('postDetails').classList.toggle('hidden', selectedOutcome === 'pending');
+      }
+      async function savePost(event) {
+        event.preventDefault();
+        const c = getCustomer(selectedPostId);
+        if (!c || !hasVisit(c)) { hideOverlay('postOverlay'); return; }
+        if (!$('postVisitDate').value) { notify('Lütfen geliş tarihini seçin.'); return; }
+        const age = $('postAge').value.trim();
+        if (age && (!Number.isInteger(Number(age)) || Number(age) < 1 || Number(age) > 110)) {
+          notify('Yaş 1–110 arasında tam sayı olmalı.');
+          return;
+        }
+        const v = c.visit;
+        v.date = $('postVisitDate').value;
+        v.outcome = selectedOutcome;
+        if (selectedOutcome !== 'pending') {
+          v.gender = $('postGender').value;
+          v.age = age;
+          v.district = $('postDistrict').value.trim().replace(/\s+/g, ' ');
+          v.neighborhood = $('postNeighborhood').value.trim().replace(/\s+/g, ' ');
+          v.service = $('postService').value.trim();
+          v.note = $('postNote').value.trim();
+        }
+        c.updatedAt = nowIso();
+        if (!(await persist())) return;
+        hideOverlay('postOverlay');
+        render();
+        notify(`Post-Procedure sonucu kaydedildi: ${outcomeNames[selectedOutcome]}.`);
+      }
+      async function removeVisit() {
+        const c = getCustomer(selectedPostId);
+        if (!c || !hasVisit(c)) return;
+        if (!(await askConfirm('Müşterinin geliş ve işlem sonucu kaydı kaldırılsın mı?', 'Kaydı kaldır'))) return;
+        c.visit = null;
+        c.updatedAt = nowIso();
+        if (!(await persist())) return;
+        hideOverlay('postOverlay');
+        render();
+        notify('Geliş kaydı kaldırıldı.');
+      }
+
+      function csvSafe(value) {
+        const text = String(value ?? '');
+        return /^[=+\-@\t\r]/.test(text) ? "'" + text : text;
+      }
+      function downloadBlob(content, type, filename) {
+        const blob = new Blob([content], { type });
+        if (window.navigator && typeof window.navigator.msSaveOrOpenBlob === 'function') {
+          window.navigator.msSaveOrOpenBlob(blob, filename);
+          return;
+        }
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = filename;
+        link.rel = 'noopener';
+        link.style.display = 'none';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 10000);
+      }
+      function exportCSV() {
+        if (!customers.length) { notify('Dışa aktarılacak kayıt yok.'); return; }
+        const headers = [
+          'Telefon', 'Ad Soyad', 'Arama Durumu', 'Arandı mı', 'Arama Sayısı',
+          'Görüşme Notu', 'Randevu Tarihi', 'Randevu Saati', 'Hizmet',
+          'Randevuya Gelmedi', 'Görüşmeye Geldi', 'Geliş Tarihi', 'İşlem Sonucu',
+          'Cinsiyet', 'Yaş', 'İlçe', 'Mahalle', 'Ziyaret Notu', 'Kaynak', 'Kayıt Tarihi'
+        ];
+        const rows = customers.map(c => {
+          const a = c.appointment || {};
+          const v = c.visit || {};
+          return [
+            prettyPhone(c.phone), c.name, statusNames[c.status], c.everCalled ? 'Evet' : 'Hayır',
+            c.callCount, c.note, a.date || '', a.time || '', a.service || '', c.noShow ? 'Evet' : 'Hayır',
+            hasVisit(c) ? 'Evet' : 'Hayır', v.date || '', hasVisit(c) ? outcomeNames[getOutcome(c)] : '',
+            v.gender || '', v.age || '', v.district || '', v.neighborhood || '', v.note || '',
+            c.source || '', c.createdAt
+          ];
+        });
+        const csv = '\uFEFF' + [headers, ...rows]
+          .map(row => row.map(value => '"' + csvSafe(value).replace(/"/g, '""') + '"').join(';'))
+          .join('\r\n');
+        try {
+          downloadBlob(csv, 'text/csv;charset=utf-8', `salvia-beauty-musteriler-${dateKey(new Date())}.csv`);
+          notify(`${customers.length} kayıt CSV olarak indirildi.`);
+        } catch (error) { notify('CSV indirilemedi: ' + error.message); }
+      }
+      function exportBackup() {
+        const json = JSON.stringify({ app: 'Salvia Beauty CRM', version: 1, exportedAt: nowIso(), customers }, null, 2);
+        try {
+          downloadBlob(json, 'application/json;charset=utf-8', `salvia-beauty-yedek-${dateKey(new Date())}.json`);
+          notify('JSON yedeği indirildi. Güvenli yerde saklayın.');
+        } catch (error) { notify('Yedek indirilemedi: ' + error.message); }
+      }
+      function parseCSV(text) {
+        const source = String(text || '').replace(/^\uFEFF/, '');
+        const firstLine = source.split(/\r?\n/, 1)[0] || '';
+        const delimiter = (firstLine.match(/;/g) || []).length > (firstLine.match(/,/g) || []).length ? ';' : ',';
+        const rows = [];
+        let row = [];
+        let field = '';
+        let quoted = false;
+        for (let i = 0; i < source.length; i++) {
+          const ch = source[i];
+          if (ch === '"') {
+            if (quoted && source[i + 1] === '"') { field += '"'; i++; }
+            else quoted = !quoted;
+          } else if (ch === delimiter && !quoted) {
+            row.push(field); field = '';
+          } else if ((ch === '\n' || ch === '\r') && !quoted) {
+            if (ch === '\r' && source[i + 1] === '\n') i++;
+            row.push(field);
+            if (row.some(value => value.trim())) rows.push(row);
+            row = []; field = '';
+          } else field += ch;
+        }
+        row.push(field);
+        if (row.some(value => value.trim())) rows.push(row);
+        return rows;
+      }
+      function importCSV(text) {
+        const rows = parseCSV(text);
+        if (rows.length < 2) throw new Error('CSV içinde müşteri satırı bulunamadı.');
+        const headers = rows.shift().map(value => value.trim().toLocaleLowerCase('tr-TR'));
+        const index = name => headers.indexOf(name.toLocaleLowerCase('tr-TR'));
+        const value = (row, name) => {
+          const i = index(name);
+          return i < 0 ? '' : String(row[i] || '').trim().replace(/^'(?=[=+\-@])/, '');
+        };
+        if (index('Telefon') < 0) throw new Error('CSV Telefon sütunu içermiyor.');
+        return uniqueCustomers(rows.map(row => {
+          const phone = normalizePhone(value(row, 'Telefon'));
+          if (!phone) return null;
+          const rawStatus = value(row, 'Arama Durumu') || value(row, 'Durum');
+          const status = rawStatus.startsWith('Randevu') ? 'booked'
+            : rawStatus.startsWith('Cevapsız') ? 'missed'
+            : rawStatus.startsWith('Görüşüldü') ? 'contacted' : 'new';
+          const visited = value(row, 'Görüşmeye Geldi') === 'Evet';
+          const outcomeText = value(row, 'İşlem Sonucu');
+          const outcome = outcomeText.includes('aldı') && !outcomeText.includes('almadı') ? 'purchased'
+            : outcomeText.includes('almadı') ? 'not_purchased' : 'pending';
+          const appointment = value(row, 'Randevu Tarihi') && value(row, 'Randevu Saati')
+            ? { date: value(row, 'Randevu Tarihi'), time: value(row, 'Randevu Saati'), service: value(row, 'Hizmet') }
+            : null;
+          const visit = visited ? {
+            arrived: true, date: value(row, 'Geliş Tarihi') || dateKey(new Date()), outcome,
+            gender: value(row, 'Cinsiyet'), age: value(row, 'Yaş'), district: value(row, 'İlçe'),
+            neighborhood: value(row, 'Mahalle'), service: value(row, 'Hizmet'), note: value(row, 'Ziyaret Notu')
+          } : null;
+          return {
+            id: makeId(), phone, name: value(row, 'Ad Soyad'), status,
+            note: value(row, 'Görüşme Notu'), appointment, visit,
+            noShow: value(row, 'Randevuya Gelmedi') === 'Evet',
+            everCalled: value(row, 'Arandı mı') ? value(row, 'Arandı mı') === 'Evet' : status !== 'new',
+            callCount: Number(value(row, 'Arama Sayısı')) || 0,
+            source: value(row, 'Kaynak') || 'İçe aktarım',
+            createdAt: value(row, 'Kayıt Tarihi') || nowIso(), updatedAt: nowIso()
+          };
+        }));
+      }
+      async function importBackup(file) {
+        if (!file) return;
+        try {
+          const contents = typeof file.text === 'function'
+            ? await file.text()
+            : await new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(String(reader.result || ''));
+                reader.onerror = () => reject(reader.error || new Error('Dosya okunamadı.'));
+                reader.readAsText(file);
+              });
+          let imported;
+          if (/\.csv$/i.test(file.name) || /csv/i.test(file.type)) imported = importCSV(contents);
+          else {
+            const parsed = JSON.parse(contents);
+            const list = Array.isArray(parsed) ? parsed : parsed && parsed.customers;
+            if (!Array.isArray(list)) throw new Error('Beklenen müşteri listesi bulunamadı.');
+            imported = uniqueCustomers(list);
+          }
+          if (!imported.length) throw new Error('İçe aktarılacak geçerli telefon numarası bulunamadı.');
+          if (!(await askConfirm(`Dosyadan ${imported.length} geçerli kayıt okundu. Eşleşen numaralar güncellenecek, yeniler eklenecek. Devam edilsin mi?`, 'İçe aktar'))) return;
+          const byPhone = new Map(customers.map((c, i) => [c.phone, i]));
+          let added = 0;
+          let updated = 0;
+          for (const customer of imported) {
+            if (byPhone.has(customer.phone)) {
+              const index = byPhone.get(customer.phone);
+              customers[index] = { ...customer, id: customers[index].id };
+              updated++;
+            } else {
+              byPhone.set(customer.phone, customers.length);
+              customers.push({ ...customer, id: makeId() });
+              added++;
+            }
+          }
+          if (!(await persist())) return;
+          currentView = 'history';
+          render();
+          notify(`Yedek yüklendi: ${added} yeni, ${updated} güncellenen kayıt.`);
+        } catch (error) {
+          notify('Dosya açılamadı: ' + error.message);
+        } finally {
+          $('restoreFile').value = '';
+        }
+      }
+
+      function unlock() {
+        $('loginScreen').classList.add('hidden');
+        $('app').classList.remove('hidden');
+      }
+      $('loginForm').addEventListener('submit', event => {
+        event.preventDefault();
+        if ($('passwordInput').value === APP_PASSWORD) {
+          try { sessionStorage.setItem(SESSION_KEY, '1'); } catch (_) {}
+          $('loginError').textContent = '';
+          $('passwordInput').value = '';
+          unlock();
+        } else {
+          $('loginError').textContent = 'Şifre doğru değil. Tekrar deneyin.';
+          $('passwordInput').focus();
+          $('passwordInput').select();
+        }
+      });
+      $('logoutBtn').addEventListener('click', () => {
+        try { sessionStorage.removeItem(SESSION_KEY); } catch (_) {}
+        $('app').classList.add('hidden');
+        $('loginScreen').classList.remove('hidden');
+        $('passwordInput').focus();
+      });
+      try {
+        if (sessionStorage.getItem(SESSION_KEY) === '1') unlock();
+        else $('passwordInput').focus();
+      } catch (_) { $('passwordInput').focus(); }
+
+      $('addBtn').addEventListener('click', () => addNumbers());
+      $('bulkInput').addEventListener('keydown', event => {
+        if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) {
+          event.preventDefault();
+          addNumbers();
+        }
+      });
+      $('waClipboardBtn').addEventListener('click', pasteWhatsAppNumbers);
+      $('exportBtn').addEventListener('click', exportCSV);
+      $('backupBtn').addEventListener('click', exportBackup);
+      $('backupTopBtn').addEventListener('click', exportBackup);
+      $('restoreBtn').addEventListener('click', () => $('restoreFile').click());
+      $('restoreTopBtn').addEventListener('click', () => $('restoreFile').click());
+      $('restoreFile').addEventListener('change', event => importBackup(event.target.files && event.target.files[0]));
+      $('newAppointmentBtn').addEventListener('click', () => openChoose('appointment'));
+      $('customerForm').addEventListener('submit', saveCustomer);
+      $('postForm').addEventListener('submit', savePost);
+      $('deleteCustomer').addEventListener('click', deleteCustomer);
+      $('removeVisit').addEventListener('click', removeVisit);
+      $('cStatus').addEventListener('change', () => $('appointmentFields').classList.toggle('hidden', $('cStatus').value !== 'booked'));
+      $('searchInput').addEventListener('input', renderTable);
+      $('postSearch').addEventListener('input', renderPost);
+      $('postOutcomeFilter').addEventListener('change', renderPost);
+      $('districtFilter').addEventListener('change', renderPost);
+      $('chooseConfirm').addEventListener('click', chooseCustomer);
+      $('confirmOk').addEventListener('click', () => finishConfirm(true));
+      $('confirmCancel').addEventListener('click', () => finishConfirm(false));
+
+      document.querySelectorAll('[data-nav]').forEach(button => button.addEventListener('click', () => setView(button.dataset.nav)));
+      document.querySelectorAll('[data-go]').forEach(card => {
+        card.addEventListener('click', () => setView(card.dataset.go));
+        card.addEventListener('keydown', event => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            setView(card.dataset.go);
+          }
+        });
+      });
+      document.querySelectorAll('[data-close]').forEach(button => button.addEventListener('click', () => hideOverlay(button.dataset.close)));
+      document.querySelectorAll('.overlay').forEach(overlay => overlay.addEventListener('click', event => {
+        if (event.target === overlay) hideOverlay(overlay.id);
+      }));
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape') {
+          const overlays = [...document.querySelectorAll('.overlay:not(.hidden)')];
+          if (overlays.length) hideOverlay(overlays[overlays.length - 1].id);
+        }
+      });
+      document.querySelectorAll('[data-outcome]').forEach(button => button.addEventListener('click', () => {
+        selectedOutcome = button.dataset.outcome;
+        updateOutcomeButtons();
+      }));
+      $('customerRows').addEventListener('click', event => {
+        const button = event.target.closest('[data-action]');
+        if (button) runRowAction(button.dataset.id, button.dataset.action);
+      });
+      $('postRows').addEventListener('click', event => {
+        const button = event.target.closest('[data-post-action]');
+        if (button) openPost(button.dataset.id, button.dataset.postAction === 'edit' ? null : button.dataset.postAction);
+      });
+      $('prevWeek').addEventListener('click', () => { weekStart = addDays(weekStart, -7); selectedDay = null; renderCalendar(); });
+      $('nextWeek').addEventListener('click', () => { weekStart = addDays(weekStart, 7); selectedDay = null; renderCalendar(); });
+      $('todayWeek').addEventListener('click', () => { weekStart = monday(new Date()); selectedDay = dateKey(new Date()); renderCalendar(); });
+      $('weekStrip').addEventListener('click', event => {
+        const button = event.target.closest('[data-date]');
+        if (button) {
+          selectedDay = selectedDay === button.dataset.date ? null : button.dataset.date;
+          renderCalendar();
+        }
+      });
+      $('appointmentList').addEventListener('click', event => {
+        const button = event.target.closest('[data-cal-action]');
+        if (!button) return;
+        const c = getCustomer(button.dataset.id);
+        if (!c) return;
+        if (button.dataset.calAction === 'arrived') markArrived(c);
+        else if (button.dataset.calAction === 'noShow') markNoShow(c);
+        else openCustomer(c.id);
+      });
+
+      /* Arayüz ve giriş, veritabanı açılışını beklemeden kullanılabilir. */
+      render();
+      initStorage();
+      window.addEventListener('error', event => console.error('Salvia panel hatası:', event.message));
+      window.addEventListener('unhandledrejection', event => {
+        console.error('Salvia işlemi tamamlanamadı:', event.reason);
+        notify('Bir işlem tamamlanamadı. Depolama izinlerini kontrol edip JSON yedeği alın.');
+      });
+    })();
+  </script>
+</body>
+</html>
