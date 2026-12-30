@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#263b30">
   <meta name="format-detection" content="telephone=no">
   <meta name="color-scheme" content="light">
-  <title>Salvia Beauty | Müşteri &amp; Randevu Yönetimi</title>
+  <title>Salvia Beauty | Müşteri, Randevu &amp; Bütçe</title>
   <style>
     :root {
       --green: #263b30;
@@ -431,1365 +431,1571 @@
       .calendar-head { padding-right: 12px; padding-left: 12px; }
       .week-strip { gap: 3px; padding-right: 9px; padding-left: 9px; }
     }
+
+    /* Yeni modüller */
+    .login-card .field + .field { margin-top: 11px; }
+    .link-btn { padding: 8px 0; border: 0; color: var(--green-2); background: none; font-size: 12px; text-decoration: underline; }
+    .side-nav { overflow-y: auto; }
+    .view { display: grid; gap: 16px; }
+    .view > *, .content-grid > * { min-width: 0; }
+    .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+    .tiles .stat strong { font-size: 23px; overflow-wrap: anywhere; }
+    .tiles .stat.net { border-color: var(--green); background: var(--green); }
+    .tiles .stat.net strong, .tiles .stat.net .stat-label, .tiles .stat.net small { color: #fff; }
+    .section-title { margin: 6px 0 -6px; font-size: 13px; color: var(--muted); font-weight: 800; }
+    .range-bar { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; margin-bottom: 16px; padding: 13px 15px; border: 1px solid var(--line); border-radius: 13px; background: var(--paper); }
+    .range-bar .field { flex: 1 1 140px; max-width: 210px; }
+    .segments { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .segments button { min-height: 36px; padding: 6px 12px; border: 1px solid #dfe4dc; border-radius: 99px; color: #59695c; background: #fff; font-size: 12px; font-weight: 700; }
+    .segments button.active { border-color: var(--green); color: #fff; background: var(--green); }
+    .insights-table td:first-child, .insights-table th:first-child { padding-left: 20px; }
+    .insights-table tfoot td { font-weight: 800; background: #fbfbf7; }
+    .insights-table .num { white-space: nowrap; }
+    .insights-table tr[data-month] { cursor: pointer; }
+    .insights-table tr[data-month]:hover { background: #f4f7f1; }
+    .pos { color: #2f7343; font-weight: 700; }
+    .neg { color: var(--red); font-weight: 700; }
+    .call-log { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: 11px; }
+    .call-log li { padding: 5px 8px; border-left: 3px solid #c9d3c8; border-radius: 4px; background: #f7f8f4; }
+    .call-log li.missed { border-left-color: #cf8a84; }
+    .call-log li.retry { border-left-color: #d1ab68; }
+    .call-log li.contacted { border-left-color: #82ae87; }
+    .call-log b { color: var(--ink); }
+    .call-log button { float: right; border: 0; color: var(--red); background: none; font-size: 11px; }
+    .pill.retry { color: var(--amber); background: var(--amber-bg); }
+    .pill.contacted, .pill.visited { color: #407349; background: #e9f3e8; }
+    .pill.noshow, .pill.debt { color: var(--red); background: var(--red-bg); }
+    .modal.wide { width: min(100%, 760px); }
+    .modal-body > * { min-width: 0; }
+    .form-row.three { grid-template-columns: repeat(3, 1fr); }
+    .box { display: grid; gap: 12px; padding: 14px; border: 1px solid #dfe7dd; border-radius: 12px; background: #f8faf5; }
+    .box h3 { margin: 0; font-size: 14px; }
+    .pay-sum { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .pay-sum div { padding: 9px; border-radius: 9px; background: #fff; border: 1px solid var(--line); font-size: 11px; color: var(--muted); }
+    .pay-sum b { display: block; color: var(--ink); font-size: 15px; }
+    .line-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 9px; background: #fff; font-size: 12px; }
+    .photo-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 7px; margin-top: 8px; }
+    .photo { position: relative; aspect-ratio: 1; }
+    .photo img { width: 100%; height: 100%; object-fit: cover; border-radius: 9px; cursor: zoom-in; }
+    .photo button { position: absolute; top: 4px; right: 4px; width: 28px; height: 28px; border: 0; border-radius: 8px; color: #fff; background: rgba(120, 35, 30, .85); }
+    .photo span { position: absolute; left: 4px; bottom: 4px; padding: 1px 5px; border-radius: 5px; color: #fff; background: rgba(0,0,0,.55); font-size: 9px; }
+    .file-btn { position: relative; overflow: hidden; width: 100%; }
+    .file-btn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+    .viewer img { max-width: 100%; max-height: calc(100dvh - 40px); border-radius: 10px; }
+    .banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; padding: 12px 15px; border: 1px solid #eadfbd; border-radius: 11px; color: #6d5a2a; background: #faf5e8; font-size: 13px; }
+    .banner > div { display: flex; flex-wrap: wrap; gap: 7px; }
+    .data-list { display: grid; gap: 8px; padding: 16px 20px; }
+    .notice { z-index: 120; }
+    .notice.bad { background: #8c3a34; }
+    #confirmOverlay { z-index: 80; }
+    #viewerOverlay { z-index: 75; }
+    @media (max-width: 800px) {
+      .side-nav { overflow-y: hidden; }
+    }
+    @media (max-width: 520px) {
+      .tiles { grid-template-columns: 1fr 1fr; gap: 7px; }
+      .tiles .stat strong { font-size: 19px; }
+      .form-row.three { grid-template-columns: 1fr; }
+      .pay-sum { grid-template-columns: 1fr 1fr 1fr; }
+      .pay-sum b { font-size: 13px; }
+      .range-bar .field { max-width: none; }
+      .insights-table th, .insights-table td { padding: 9px 7px; }
+      .insights-table td:first-child, .insights-table th:first-child { padding-left: 14px; }
+    }
   </style>
 </head>
 <body>
-  <section class="login-screen" id="loginScreen" aria-label="Şifre girişi">
+  <section class="login-screen" id="loginScreen" aria-label="Giriş">
     <form class="login-card" id="loginForm">
       <div class="login-brand">SALVIA BEAUTY</div>
       <h1>Hoş geldiniz</h1>
-      <p>Paneli açmak için şifrenizi girin.</p>
-      <div class="field">
-        <label for="passwordInput">Panel şifresi</label>
-        <input id="passwordInput" type="password" autocomplete="current-password" required>
+      <p id="loginInfo">Panel hazırlanıyor…</p>
+      <div id="loginFields" class="hidden">
+        <div class="field"><label for="emailInput">E-posta</label><input id="emailInput" type="email" autocomplete="username" required></div>
+        <div class="field"><label for="passwordInput">Şifre</label><input id="passwordInput" type="password" autocomplete="current-password" required></div>
+        <button class="btn primary" id="loginBtn" style="width:100%;margin-top:13px" type="submit">Panele gir</button>
+        <button class="link-btn" id="forgotBtn" type="button">Şifremi unuttum</button>
       </div>
-      <button class="btn primary" style="width:100%;margin-top:13px" type="submit">Panele gir</button>
+      <a class="btn hidden" id="demoLink" style="width:100%" href="?demo=1">Örnek verilerle dene</a>
       <div class="login-error" id="loginError" role="status" aria-live="polite"></div>
     </form>
   </section>
 
   <div class="app hidden" id="app">
     <aside class="sidebar">
-      <div class="brand">
-        <strong>SALVIA BEAUTY</strong>
-        <span>Müşteri &amp; randevu takibi</span>
-      </div>
+      <div class="brand"><strong>SALVIA BEAUTY</strong><span>Müşteri, randevu &amp; bütçe</span></div>
       <nav class="side-nav" aria-label="Ana menü">
-        <button class="nav-link active" data-nav="dashboard">⌂ Genel Bakış</button>
-        <button class="nav-link" data-nav="new">＋ Aranacaklar <span class="count" id="navNew">0</span></button>
-        <button class="nav-link" data-nav="missed">× Cevapsız <span class="count" id="navMissed">0</span></button>
-        <button class="nav-link" data-nav="contacted">✓ Görüşülenler</button>
-        <button class="nav-link" data-nav="booked">▣ Randevular <span class="count" id="navBooked">0</span></button>
-        <button class="nav-link" data-nav="history">◷ Tüm Kayıtlar <span class="count" id="navHistory">0</span></button>
-        <button class="nav-link" data-nav="post">✧ Post-Procedure <span class="count" id="navPost">0</span></button>
+        <button class="nav-link" data-nav="summary">◔ Özet</button>
+        <button class="nav-link" data-nav="new">＋ Aranacaklar <span class="count" id="nNew">0</span></button>
+        <button class="nav-link" data-nav="missed">× Ulaşılamayanlar <span class="count" id="nMissed">0</span></button>
+        <button class="nav-link" data-nav="retry">↻ Tekrar Aranacak <span class="count" id="nRetry">0</span></button>
+        <button class="nav-link" data-nav="contacted">✓ Görüşülenler <span class="count" id="nContacted">0</span></button>
+        <button class="nav-link" data-nav="booked">▣ Randevular <span class="count" id="nBooked">0</span></button>
+        <button class="nav-link" data-nav="post">✧ Gelen Danışanlar <span class="count" id="nPost">0</span></button>
+        <button class="nav-link" data-nav="budget">₺ Bütçe</button>
+        <button class="nav-link" data-nav="history">◷ Tüm Kayıtlar <span class="count" id="nHistory">0</span></button>
+        <button class="nav-link" data-nav="data">⛁ Yedek &amp; Oturum</button>
       </nav>
-      <div class="sidebar-footer">
-        <div class="eyebrow">Yerel kayıt</div>
-        <p>Veriler bu tarayıcıda tutulur. Buluta gönderilmez; düzenli yedek alın.</p>
-        <button type="button" id="backupBtn">↓ JSON yedek indir</button><br>
-        <button type="button" id="restoreBtn">↑ JSON / CSV içe aktar</button><br>
-        <button type="button" id="logoutBtn">⏻ Oturumu kapat</button>
-      </div>
+      <div class="sidebar-footer"><p id="whoAmI"></p></div>
     </aside>
 
     <main class="main">
       <div class="page-head">
-        <div>
-          <div class="eyebrow">Müşteri yönetimi</div>
-          <h1 id="pageTitle">Müşteri Takip Paneli</h1>
-          <p id="pageSubtitle">Yeni gelen talepleri, görüşmeleri ve randevuları takip edin.</p>
-        </div>
-        <div class="top-actions">
-          <button type="button" class="btn" id="exportBtn">↓ CSV dışa aktar</button>
-          <button type="button" class="btn" id="backupTopBtn">↓ JSON yedek</button>
-          <button type="button" class="btn" id="restoreTopBtn">↑ İçe aktar</button>
-        </div>
+        <div><h1 id="pageTitle"></h1><p id="pageSubtitle"></p></div>
+      </div>
+      <div class="local-db-state" id="syncState" role="status" aria-live="polite">Bağlanıyor…</div>
+      <div class="banner hidden" id="legacyBanner"><span id="legacyText"></span><div><button class="btn primary" type="button" id="legacyBtn">Ortak hesaba aktar</button></div></div>
+      <div class="banner hidden" id="backupBanner"><span id="backupText"></span><div><button class="btn primary" type="button" id="backupNow">↓ Yedeği indir</button><button class="btn" type="button" id="backupLater">Yarın hatırlat</button></div></div>
+
+      <div class="range-bar hidden" id="rangeBar">
+        <div class="field"><label for="rPreset">Dönem</label><select id="rPreset"><option value="month">Bu ay</option><option value="last">Geçen ay</option><option value="year">Bu yıl</option><option value="all">Tüm zamanlar</option><option value="custom">Özel aralık</option></select></div>
+        <div class="field"><label for="rFrom">Başlangıç</label><input id="rFrom" type="date"></div>
+        <div class="field"><label for="rTo">Bitiş</label><input id="rTo" type="date"></div>
+        <button class="btn" type="button" id="rPrev" aria-label="Önceki ay">‹ Önceki ay</button>
+        <button class="btn" type="button" id="rNext" aria-label="Sonraki ay">Sonraki ay ›</button>
       </div>
 
-      <div class="local-db-state" id="localDbState" role="status" aria-live="polite">◷ Yerel veritabanı hazırlanıyor; panel bu sırada kullanılabilir.</div>
-
-      <section class="stats" aria-label="Genel istatistikler">
-        <div class="stat" data-go="history" role="button" tabindex="0"><span class="stat-label">Toplam Müşteri</span><strong id="sAll">0</strong><small>Tüm kayıtlar</small></div>
-        <div class="stat" data-go="new" role="button" tabindex="0"><span class="stat-label">Aranacak Numara</span><strong id="sNew">0</strong><small>İşlem bekleyenler</small></div>
-        <div class="stat red" data-go="missed" role="button" tabindex="0"><span class="stat-label">Cevapsız Arama</span><strong id="sMissed">0</strong><small>Tekrar aranacak</small></div>
-        <div class="stat blue" data-go="booked" role="button" tabindex="0"><span class="stat-label">Aktif Randevu</span><strong id="sBooked">0</strong><small>Henüz gelmeyenler</small></div>
-        <div class="stat amber" data-go="post" role="button" tabindex="0"><span class="stat-label">İşlem Alan</span><strong id="sSold">0</strong><small>Görüşme sonrası satış</small></div>
+      <section id="summaryView" class="view hidden">
+        <h2 class="section-title">Şu anki durum</h2>
+        <div class="tiles" id="nowTiles"></div>
+        <h2 class="section-title">Seçilen dönemde görüşmeler</h2>
+        <div class="tiles" id="visitTiles"></div>
+        <h2 class="section-title">Seçilen dönemde gelir ve gider</h2>
+        <div class="tiles" id="moneyTiles"></div>
+        <section class="panel"><div class="panel-head"><h2>Personel: görüşme, satış ve prim</h2></div><div class="table-wrap" id="staffStats"></div></section>
+        <section class="panel"><div class="panel-head"><h2>Ay ay gelir gider</h2><span class="help">Bir aya dokununca tüm ekran o aya geçer.</span></div><div class="table-wrap" id="monthStats"></div></section>
+        <div class="analytics-grid">
+          <section class="panel"><div class="panel-head"><h2>Yaş gruplarına göre</h2></div><div class="table-wrap" id="ageStats"></div></section>
+          <section class="panel"><div class="panel-head"><h2>Bizi nereden buldu</h2></div><div class="table-wrap" id="foundStats"></div></section>
+          <section class="panel"><div class="panel-head"><h2>İlçeye göre</h2></div><div class="table-wrap" id="districtStats"></div></section>
+          <section class="panel"><div class="panel-head"><h2>Mahalleye göre</h2></div><div class="table-wrap" id="hoodStats"></div></section>
+          <section class="panel"><div class="panel-head"><h2>En çok işlem alan profil (ilçe + yaş)</h2></div><div class="table-wrap" id="profileStats"></div></section>
+          <section class="panel"><div class="panel-head"><h2>Müşteri portföyü</h2></div><div class="table-wrap" id="gradeStats"></div></section>
+        </div>
       </section>
 
-      <section id="crmView" class="content-grid">
+      <section id="crmView" class="content-grid hidden">
         <div>
-          <section class="panel" id="intakePanel">
-            <div class="panel-head">
-              <div class="panel-title">
-                <h2>Yeni Müşteri Numaraları Ekle</h2>
-                <span class="source-tag">Instagram / WhatsApp</span>
-              </div>
-            </div>
+          <section class="panel" id="intakePanel" style="margin-bottom:16px">
+            <div class="panel-head"><div class="panel-title"><h2>Yeni Müşteri Numaraları Ekle</h2><span class="source-tag">Instagram / WhatsApp</span></div></div>
             <div class="wa-intake">
-              <div>
-                <span class="wa-label">◉ Salvia Beauty WhatsApp · +90 530 086 12 06</span>
-                <p>Mesajlar otomatik okunmaz. WhatsApp'tan numaraları veya mesaj metnini kopyalayıp buraya aktarabilirsiniz.</p>
-              </div>
-              <div class="wa-intake-actions">
-                <button type="button" class="btn soft" id="waClipboardBtn">⎘ Panodan ekle</button>
-                <a class="btn" href="https://web.whatsapp.com/" target="_blank" rel="noopener noreferrer">WhatsApp Web ↗</a>
-              </div>
+              <div><span class="wa-label">◉ Salvia Beauty WhatsApp · +90 530 086 12 06</span><p>Numaraları veya mesaj metnini kopyalayıp buraya aktarabilirsiniz.</p></div>
+              <div class="wa-intake-actions"><button type="button" class="btn soft" id="waClipboardBtn">⎘ Panodan ekle</button><a class="btn" href="https://web.whatsapp.com/" target="_blank" rel="noopener noreferrer">WhatsApp Web ↗</a></div>
             </div>
-            <div class="wa-muted">Otomatik mesaj aktarımı: devre dışı · Online depolama: yok</div>
             <div class="add-form">
-              <textarea id="bulkInput" inputmode="tel" aria-label="Telefon numaralarını veya mesaj metnini girin" placeholder="Numaraları alt alta, virgülle veya noktalı virgülle yapıştırın...&#10;0555 123 45 67&#10;+90 532 123 45 67"></textarea>
-              <div class="form-bottom">
-                <span class="help">Satır, virgül veya noktalı virgül kullanabilirsiniz. Ctrl+Enter ile ekleyin; tekrar numaralar atlanır.</span>
-                <button class="btn primary" id="addBtn" type="button">＋ Numaraları Ekle</button>
-              </div>
+              <textarea id="bulkInput" inputmode="tel" aria-label="Telefon numaraları veya mesaj metni" placeholder="0555 123 45 67&#10;+90 532 123 45 67"></textarea>
+              <div class="form-row" style="margin-top:10px"><div class="field"><label for="bulkFound">Bizi nereden buldu?</label><select id="bulkFound"></select></div></div>
+              <div class="form-bottom"><span class="help">Satır, virgül veya noktalı virgülle ayırın. Kayıtlı numaralar atlanır.</span><button class="btn primary" id="addBtn" type="button">＋ Numaraları Ekle</button></div>
             </div>
           </section>
-
-          <section class="panel" style="margin-top:16px">
+          <section class="panel">
             <div class="customer-head">
-              <div class="panel-title">
-                <h2 id="customerTitle">Yeni Gelen Müşteriler</h2>
-                <span class="subtle" id="filterLabel">Aranmayı bekliyor</span>
-              </div>
-              <input class="search" id="searchInput" type="search" autocomplete="off" placeholder="Telefon, isim, not veya ilçe ara..." aria-label="Müşteri listesinde ara">
+              <div class="panel-title"><h2 id="listTitle"></h2></div>
+              <div class="segments hidden" id="bookedSegments"><button type="button" data-booked="active">Aktif randevular</button><button type="button" data-booked="noshow">Gelmeyenler</button></div>
+              <input class="search" id="searchInput" type="search" autocomplete="off" placeholder="Telefon, isim veya not ara..." aria-label="Listede ara">
             </div>
             <div class="table-wrap">
-              <table class="data-table" aria-label="Müşteri listesi">
-                <thead><tr><th>Müşteri</th><th>Durum</th><th>Not / Randevu</th><th>İşlemler</th></tr></thead>
-                <tbody id="customerRows"></tbody>
-              </table>
-              <div class="empty hidden" id="listEmpty"><strong id="emptyTitle">Henüz kayıt yok</strong><span id="emptyHelp"></span></div>
+              <table class="data-table" aria-label="Müşteri listesi"><thead><tr><th>Müşteri</th><th>Durum / Not</th><th>Aramalar</th><th>İşlemler</th></tr></thead><tbody id="customerRows"></tbody></table>
+              <div class="empty hidden" id="listEmpty"></div>
             </div>
           </section>
         </div>
-
         <section class="panel calendar">
-          <div class="calendar-head">
-            <h2>Randevu Takvimi</h2>
-            <div class="cal-nav">
-              <button type="button" id="prevWeek" aria-label="Önceki hafta">‹</button>
-              <button type="button" class="today" id="todayWeek">Bugün</button>
-              <button type="button" id="nextWeek" aria-label="Sonraki hafta">›</button>
-            </div>
-          </div>
+          <div class="calendar-head"><h2>Randevu Takvimi</h2><div class="cal-nav"><button type="button" id="prevWeek" aria-label="Önceki hafta">‹</button><button type="button" class="today" id="todayWeek">Bugün</button><button type="button" id="nextWeek" aria-label="Sonraki hafta">›</button></div></div>
           <div class="week-label" id="weekLabel"></div>
           <div class="week-strip" id="weekStrip"></div>
           <div class="appointment-list" id="appointmentList"></div>
-          <div style="padding:0 17px 17px">
-            <button type="button" class="btn primary" id="newAppointmentBtn" style="width:100%">＋ Randevu oluştur</button>
-          </div>
+          <div style="padding:0 17px 17px"><button type="button" class="btn primary" id="newAppointmentBtn" style="width:100%">＋ Randevu oluştur</button></div>
         </section>
       </section>
 
-      <section id="postView" class="post-view hidden">
-        <div class="post-kpis">
-          <div class="post-kpi"><span>Görüşmeye Gelen</span><strong id="pVisited">0</strong></div>
-          <div class="post-kpi"><span>İşlem Aldı</span><strong id="pPurchased">0</strong></div>
-          <div class="post-kpi"><span>İşlem Almadı</span><strong id="pNotPurchased">0</strong></div>
-          <div class="post-kpi"><span>Dönüşüm Oranı</span><strong id="pConversion">—</strong></div>
-        </div>
+      <section id="postView" class="view hidden">
         <section class="panel">
-          <div class="post-head">
-            <div><h2>Görüşmeye Gelen Müşteriler</h2><span class="subtle" style="font-size:11px">Yalnızca geliş kaydı oluşturulan müşteriler görünür.</span></div>
-            <div class="filters" style="margin-top:0">
-              <input id="postSearch" placeholder="Müşteri, ilçe veya mahalle ara..." aria-label="Post-Procedure müşterisi ara">
-              <select id="postOutcomeFilter" aria-label="İşlem sonucu filtrele">
-                <option value="all">Tüm sonuçlar</option><option value="pending">Sonuç bekleyen</option>
-                <option value="purchased">İşlem aldı</option><option value="not_purchased">İşlem almadı</option>
-              </select>
-              <select id="districtFilter" aria-label="İlçeye göre filtrele"><option value="">Tüm ilçeler</option></select>
-            </div>
+          <div class="customer-head">
+            <h2 style="margin:0;font-size:16px" id="postTitle"></h2>
+            <div class="segments" id="postSegments"></div>
+            <div class="filters"><input id="postSearch" type="search" placeholder="Müşteri, ilçe, mahalle, hizmet ara..." aria-label="Danışan ara"><select id="postStaff" aria-label="Görüşmeyi yapana göre filtrele"></select></div>
           </div>
           <div class="table-wrap">
-            <table class="data-table" aria-label="Görüşmeye gelen müşterilerin sonuçları">
-              <thead><tr><th>Müşteri</th><th>Geliş Tarihi</th><th>İşlem Sonucu</th><th>Yaş / Cinsiyet</th><th>İlçe / Mahalle</th><th>İşlemler</th></tr></thead>
-              <tbody id="postRows"></tbody>
-            </table>
-            <div class="empty hidden" id="postEmpty"><strong>Henüz görüşmeye gelen müşteri kaydedilmedi</strong>Randevular bölümünden “Geldi” seçeneğine basın.</div>
+            <table class="data-table" aria-label="Gelen danışanlar"><thead><tr><th>Müşteri</th><th>Tarihler</th><th>Sonuç</th><th>Danışan bilgisi</th><th>Satış / Ödeme</th><th>İşlemler</th></tr></thead><tbody id="postRows"></tbody></table>
+            <div class="empty hidden" id="postEmpty"></div>
           </div>
         </section>
-        <div class="analytics-grid">
-          <section class="panel"><div class="panel-head"><h2>İlçeye Göre Sonuçlar</h2></div><div id="districtStats"></div></section>
-          <section class="panel"><div class="panel-head"><h2>Mahalleye Göre Sonuçlar</h2></div><div id="neighborhoodStats"></div></section>
-        </div>
       </section>
 
-      <div class="privacy-banner">🔒 Veriler bu tarayıcının yerel veritabanında (IndexedDB ve LocalStorage yedeği) tutulur; buluta gönderilmez. Tarayıcı verileri silinirse kayıtlar kaybolabilir. Düzenli JSON yedeği alın ve kişisel verilere yalnızca yetkililerin erişmesini sağlayın.</div>
+      <section id="budgetView" class="view hidden">
+        <div class="tiles" id="budgetTiles"></div>
+        <div class="analytics-grid">
+          <section class="panel"><div class="panel-head"><h2>Giderler (kaleme göre)</h2></div><div class="table-wrap" id="expenseStats"></div></section>
+          <div class="view" style="align-content:start">
+            <section class="panel"><div class="panel-head"><h2>Tahsilat (ödeme şekline göre)</h2></div><div class="table-wrap" id="methodStats"></div></section>
+            <section class="panel"><div class="panel-head"><h2>Verilecek primler</h2></div><div class="table-wrap" id="premiumStats"></div></section>
+          </div>
+        </div>
+        <section class="panel">
+          <div class="panel-head"><h2 id="expenseFormTitle">Gider ekle</h2></div>
+          <form class="add-form" id="expenseForm">
+            <div class="form-row">
+              <div class="field"><label for="eDate">Tarih</label><input id="eDate" type="date" required></div>
+              <div class="field"><label for="eCategory">Gider kalemi</label><select id="eCategory" required></select></div>
+            </div>
+            <div class="form-row" style="margin-top:12px">
+              <div class="field"><label for="eAmount">Tutar (₺)</label><input id="eAmount" inputmode="decimal" placeholder="Örn. 12.500" autocomplete="off" required></div>
+              <div class="field"><label for="eNote">Açıklama</label><input id="eNote" autocomplete="off"></div>
+            </div>
+            <div class="form-bottom"><span class="help">Personel primleri satışlardan otomatik hesaplanır; ayrıca gider olarak girmeyin.</span><div class="top-actions"><button class="btn hidden" type="button" id="eCancel">Vazgeç</button><button class="btn primary" type="submit" id="eSave">＋ Gider ekle</button></div></div>
+          </form>
+        </section>
+        <section class="panel"><div class="panel-head"><h2>Dönemdeki gider kayıtları</h2></div><div class="data-list" id="expenseRows"></div></section>
+      </section>
+
+      <section id="dataView" class="view hidden">
+        <section class="panel"><div class="panel-head"><h2>Yedek indir</h2></div><div class="data-list">
+          <span class="help" id="lastBackup"></span>
+          <div class="top-actions"><button class="btn primary" type="button" id="backupBtn">↓ Yedek indir</button><button class="btn" type="button" id="backupPhotosBtn">↓ Fotoğraflarla birlikte indir</button><button class="btn" type="button" id="exportBtn">↓ Excel (CSV)</button><button class="btn" type="button" id="exportExpBtn">↓ Giderler (CSV)</button></div>
+        </div></section>
+        <section class="panel"><div class="panel-head"><h2>Otomatik günlük yedekler</h2></div><div class="data-list"><span class="help">Panel her gün ilk açıldığında kayıtların (fotoğraflar hariç) bir kopyası bulutta saklanır; son 14 yedek tutulur.</span><div id="cloudBackups" style="display:grid;gap:8px"></div></div></section>
+        <section class="panel"><div class="panel-head"><h2>Yedekten geri yükle</h2></div><div class="data-list"><span class="help">JSON yedeği veya eski sürümün JSON/CSV dosyası yüklenebilir. Yedekten sonra eklenen kayıtlar silinmez.</span><div><button class="btn" type="button" id="restoreBtn">↑ Dosya seç</button></div></div></section>
+        <section class="panel"><div class="panel-head"><h2>Oturum</h2></div><div class="data-list"><span class="help" id="whoAmI2"></span><div><button class="btn danger" type="button" id="logoutBtn">⏻ Oturumu kapat</button></div></div></section>
+      </section>
     </main>
   </div>
 
-  <div class="overlay hidden" id="customerOverlay" role="dialog" aria-modal="true" aria-labelledby="customerModalTitle">
-    <form class="modal" id="customerForm">
-      <div class="modal-head">
-        <div><h2 id="customerModalTitle">Müşteri Detayı</h2><p id="customerModalPhone"></p></div>
-        <button class="close" type="button" data-close="customerOverlay" aria-label="Kapat">×</button>
-      </div>
+  <div class="overlay hidden" id="callOverlay" role="dialog" aria-modal="true" aria-labelledby="callTitle">
+    <form class="modal" id="callForm">
+      <div class="modal-head"><div><h2 id="callTitle">Arama kaydet</h2><p id="callPhone"></p></div><button class="close" type="button" data-close="callOverlay" aria-label="Kapat">×</button></div>
       <div class="modal-body">
-        <div class="field"><label for="cName">Ad Soyad</label><input id="cName" autocomplete="name"></div>
-        <div class="field"><label for="cStatus">Durum</label><select id="cStatus"><option value="new">Aranacak</option><option value="missed">Cevapsız</option><option value="contacted">Görüşüldü</option><option value="booked">Randevulu</option></select></div>
-        <div class="field"><label for="cNote">Görüşme Notu</label><textarea id="cNote"></textarea></div>
-        <div id="appointmentFields" class="hidden">
-          <div class="form-row">
-            <div class="field"><label for="cDate">Randevu Tarihi</label><input id="cDate" type="date"></div>
-            <div class="field"><label for="cTime">Randevu Saati</label><input id="cTime" type="time"></div>
-          </div>
-          <div class="field" style="margin-top:12px"><label for="cService">Hizmet</label><input id="cService" placeholder="Örn. Cilt bakımı"></div>
-        </div>
+        <div class="field"><label>Arayan kişi</label><div class="choice-buttons" id="callBy"></div></div>
+        <div class="field"><label>Sonuç</label><div class="choice-buttons" id="callResult"></div></div>
+        <div class="form-row"><div class="field"><label for="callDate">Arama tarihi</label><input id="callDate" type="date" required></div><div class="field"><label for="callTime">Saat</label><input id="callTime" type="time" required></div></div>
+        <div class="field hidden" id="callbackField"><label for="callbackDate">Ne zaman tekrar aranacak? (isteğe bağlı)</label><input id="callbackDate" type="date"></div>
+        <div class="field"><label for="callNote">Arama notu</label><textarea id="callNote"></textarea></div>
+        <div id="callHistory"></div>
       </div>
-      <div class="modal-footer">
-        <button class="btn danger delete" type="button" id="deleteCustomer">Kaydı sil</button>
-        <button class="btn" type="button" data-close="customerOverlay">Vazgeç</button>
-        <button class="btn primary" type="submit">Kaydet</button>
-      </div>
+      <div class="modal-footer"><button class="btn" type="button" data-close="callOverlay">Vazgeç</button><button class="btn primary" type="submit">Aramayı kaydet</button></div>
     </form>
   </div>
 
-  <div class="overlay hidden" id="postOverlay" role="dialog" aria-modal="true" aria-labelledby="postModalTitle">
-    <form class="modal" id="postForm">
-      <div class="modal-head">
-        <div><h2 id="postModalTitle">Post-Procedure Detayı</h2><p id="postModalPhone"></p></div>
-        <button class="close" type="button" data-close="postOverlay" aria-label="Kapat">×</button>
-      </div>
+  <div class="overlay hidden" id="customerOverlay" role="dialog" aria-modal="true" aria-labelledby="customerTitle">
+    <form class="modal" id="customerForm">
+      <div class="modal-head"><div><h2 id="customerTitle">Müşteri Detayı</h2><p id="customerPhone"></p></div><button class="close" type="button" data-close="customerOverlay" aria-label="Kapat">×</button></div>
       <div class="modal-body">
-        <div class="field"><label for="postVisitDate">Geliş Tarihi</label><input id="postVisitDate" type="date" required></div>
-        <div class="field">
-          <label>İşlem Sonucu</label>
-          <div class="choice-buttons">
-            <button class="choice-btn" type="button" data-outcome="pending">Sonuç bekliyor</button>
-            <button class="choice-btn" type="button" data-outcome="purchased">✓ İşlem aldı</button>
-            <button class="choice-btn" type="button" data-outcome="not_purchased">× İşlem almadı</button>
+        <div class="field"><label for="cName">Ad Soyad</label><input id="cName" autocomplete="off"></div>
+        <div class="form-row"><div class="field"><label for="cStatus">Durum</label><select id="cStatus"></select></div><div class="field"><label for="cFound">Bizi nereden buldu?</label><select id="cFound"></select></div></div>
+        <div class="field hidden" id="cCallbackField"><label for="cCallback">Tekrar arama tarihi</label><input id="cCallback" type="date"></div>
+        <div id="appointmentFields" class="hidden">
+          <div class="form-row"><div class="field"><label for="cDate">Randevu Tarihi</label><input id="cDate" type="date"></div><div class="field"><label for="cTime">Randevu Saati</label><input id="cTime" type="time"></div></div>
+          <div class="field" style="margin-top:12px"><label for="cService">Hizmet</label><input id="cService" placeholder="Örn. Cilt bakımı"></div>
+        </div>
+        <div class="field"><label for="cNote">Görüşme Notu</label><textarea id="cNote"></textarea></div>
+        <div id="customerCalls"></div>
+        <div id="customerVisits"></div>
+      </div>
+      <div class="modal-footer"><button class="btn danger delete" type="button" id="deleteCustomer">Kaydı sil</button><button class="btn" type="button" data-close="customerOverlay">Vazgeç</button><button class="btn primary" type="submit">Kaydet</button></div>
+    </form>
+  </div>
+
+  <div class="overlay hidden" id="visitOverlay" role="dialog" aria-modal="true" aria-labelledby="visitTitle">
+    <form class="modal wide" id="visitForm">
+      <div class="modal-head"><div><h2 id="visitTitle">Görüşme Kaydı</h2><p id="visitPhone"></p></div><button class="close" type="button" data-close="visitOverlay" aria-label="Kapat">×</button></div>
+      <div class="modal-body">
+        <div class="field"><label>Sonuç</label><div class="choice-buttons" id="visitOutcome"></div></div>
+        <div class="form-row"><div class="field"><label for="vDate">Görüşme tarihi</label><input id="vDate" type="date" required></div><div class="field"><label for="vStaff">Görüşmeyi yapan</label><select id="vStaff"></select></div></div>
+        <div class="form-row"><div class="field"><label for="vName">Ad Soyad</label><input id="vName" autocomplete="off"></div><div class="field"><label for="vService">Hizmet / işlem</label><input id="vService" autocomplete="off"></div></div>
+        <div class="form-row"><div class="field"><label for="vGrade">Müşteri portföyü</label><select id="vGrade"></select></div><div class="field"><label for="vFound">Bizi nereden buldu?</label><select id="vFound"></select></div></div>
+        <div class="form-row"><div class="field"><label for="vAge">Yaş</label><input id="vAge" type="number" min="1" max="110" inputmode="numeric"></div><div class="field"><label for="vGender">Cinsiyet</label><select id="vGender"><option value="">Belirtilmedi</option><option>Kadın</option><option>Erkek</option><option>Belirtmek istemiyor</option></select></div></div>
+        <div class="form-row"><div class="field"><label for="vDistrict">İlçe</label><input id="vDistrict" list="districtList" autocomplete="off"></div><div class="field"><label for="vHood">Mahalle</label><input id="vHood" list="hoodList" autocomplete="off"></div></div>
+        <datalist id="districtList"></datalist><datalist id="hoodList"></datalist>
+        <div class="field"><label for="vNote">Not</label><textarea id="vNote"></textarea></div>
+
+        <div id="saleFields" class="view hidden">
+          <div class="box">
+            <h3>Satış</h3>
+            <div class="form-row"><div class="field"><label for="vPrice">Satış fiyatı (₺)</label><input id="vPrice" inputmode="decimal" placeholder="Örn. 25.000" autocomplete="off"></div><div class="field"><label for="vProcDate">İşlem tarihi</label><input id="vProcDate" type="date"></div></div>
+            <div class="help" id="vPremium"></div>
+          </div>
+          <div class="box">
+            <h3>Ödemeler</h3>
+            <div class="pay-sum" id="paySum"></div>
+            <div id="payRows" style="display:grid;gap:6px"></div>
+            <div class="form-row three">
+              <div class="field"><label for="pAmount">Alınan tutar (₺)</label><input id="pAmount" inputmode="decimal" autocomplete="off"></div>
+              <div class="field"><label for="pKind">Ödeme türü</label><select id="pKind"></select></div>
+              <div class="field"><label for="pDate">Ödeme tarihi</label><input id="pDate" type="date"></div>
+            </div>
+            <div class="form-row">
+              <div class="field"><label for="pMethod">Ödeme şekli</label><select id="pMethod"></select></div>
+              <div class="field" id="pToField"><label for="pTo">Havale kime yapıldı?</label><select id="pTo"></select></div>
+              <div class="field" id="pInstField"><label for="pInst">Taksit sayısı</label><select id="pInst"></select></div>
+            </div>
+            <div class="top-actions"><button class="btn" type="button" id="payFill">Kalanın tamamını yaz</button><button class="btn soft" type="button" id="payAdd">＋ Ödemeyi ekle</button></div>
+          </div>
+          <div class="box">
+            <h3>İşlem fotoğrafları</h3>
+            <div class="photo-cols">
+              <div><label class="btn file-btn">＋ İşlem öncesi<input type="file" accept="image/*" multiple data-photo="before" aria-label="İşlem öncesi fotoğraf ekle"></label><div class="photo-grid" id="photosBefore"></div></div>
+              <div><label class="btn file-btn">＋ İşlem sonrası<input type="file" accept="image/*" multiple data-photo="after" aria-label="İşlem sonrası fotoğraf ekle"></label><div class="photo-grid" id="photosAfter"></div></div>
+            </div>
+            <span class="help" id="photoHelp"></span>
           </div>
         </div>
-        <div id="postDetails" class="hidden">
-          <div class="form-row">
-            <div class="field"><label for="postAge">Yaş</label><input id="postAge" type="number" min="1" max="110" inputmode="numeric"></div>
-            <div class="field"><label for="postGender">Cinsiyet</label><select id="postGender"><option value="">Belirtilmedi</option><option value="Kadın">Kadın</option><option value="Erkek">Erkek</option><option value="Belirtmek istemiyor">Belirtmek istemiyor</option></select></div>
-          </div>
-          <div class="form-row" style="margin-top:12px">
-            <div class="field"><label for="postDistrict">İlçe</label><input id="postDistrict"></div>
-            <div class="field"><label for="postNeighborhood">Mahalle</label><input id="postNeighborhood"></div>
-          </div>
-          <div class="field" style="margin-top:12px"><label for="postService">Hizmet</label><input id="postService"></div>
-          <div class="field" style="margin-top:12px"><label for="postNote">Ziyaret Notu</label><textarea id="postNote"></textarea></div>
-        </div>
       </div>
-      <div class="modal-footer">
-        <button class="btn danger delete" type="button" id="removeVisit">Geliş kaydını kaldır</button>
-        <button class="btn" type="button" data-close="postOverlay">Vazgeç</button>
-        <button class="btn primary" type="submit">Kaydet</button>
-      </div>
+      <div class="modal-footer"><button class="btn danger delete" type="button" id="deleteVisit">Görüşme kaydını sil</button><button class="btn" type="button" data-close="visitOverlay">Vazgeç</button><button class="btn primary" type="submit">Kaydet</button></div>
     </form>
   </div>
 
   <div class="overlay hidden" id="chooseOverlay" role="dialog" aria-modal="true" aria-labelledby="chooseTitle">
     <div class="modal">
-      <div class="modal-head"><div><h2 id="chooseTitle">Müşteri Seçin</h2><p id="chooseDescription">İşlem yapmak istediğiniz müşteriyi seçin.</p></div><button class="close" type="button" data-close="chooseOverlay" aria-label="Kapat">×</button></div>
-      <div class="modal-body"><div class="field"><label for="chooseCustomer">Müşteri / telefon numarası</label><select id="chooseCustomer"></select></div></div>
-      <div class="modal-footer"><button class="btn" type="button" data-close="chooseOverlay">Vazgeç</button><button class="btn primary" type="button" id="chooseConfirm">Devam Et</button></div>
+      <div class="modal-head"><div><h2 id="chooseTitle">Randevu oluştur</h2><p>Randevu verilecek müşteriyi seçin.</p></div><button class="close" type="button" data-close="chooseOverlay" aria-label="Kapat">×</button></div>
+      <div class="modal-body"><div class="field"><label for="chooseCustomer">Müşteri</label><select id="chooseCustomer"></select></div></div>
+      <div class="modal-footer"><button class="btn" type="button" data-close="chooseOverlay">Vazgeç</button><button class="btn primary" type="button" id="chooseConfirm">Devam</button></div>
     </div>
   </div>
-
+  <div class="overlay viewer hidden" id="viewerOverlay" role="dialog" aria-modal="true" aria-label="Fotoğraf"><img id="viewerImg" alt="İşlem fotoğrafı"></div>
   <div class="overlay hidden" id="confirmOverlay" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmText">
-    <div class="modal">
-      <div class="modal-head"><div><h2 id="confirmTitle">Onay</h2><p id="confirmText"></p></div><button class="close" type="button" data-close="confirmOverlay" aria-label="Kapat">×</button></div>
-      <div class="modal-footer"><button class="btn" id="confirmCancel" type="button">Vazgeç</button><button class="btn primary" id="confirmOk" type="button">Onayla</button></div>
-    </div>
+    <div class="modal"><div class="modal-head"><div><h2 id="confirmTitle">Onay</h2><p id="confirmText"></p></div></div><div class="modal-footer"><button class="btn" id="confirmCancel" type="button">Vazgeç</button><button class="btn primary" id="confirmOk" type="button">Onayla</button></div></div>
   </div>
-
   <input type="file" id="restoreFile" accept=".json,.csv,application/json,text/csv" class="hidden" aria-label="Yedek dosyası seç">
   <div class="notice hidden" role="status" aria-live="polite" id="toast"></div>
-
   <script>
-    (() => {
-      'use strict';
+  (() => {
+    'use strict';
 
-      /* Şifreyi buradan değiştirin. Bu, tarayıcı tarafında basit bir ekran kilididir. */
-      const APP_PASSWORD = 'salvia1921';
-      const SESSION_KEY = 'salvia_beauty_unlocked_v1';
-      const STORAGE_KEY = 'salvia_beauty_customers_v1';
-      const STORAGE_TIME_KEY = 'salvia_beauty_saved_at_v1';
-      const DB_NAME = 'salvia_beauty_offline_v1';
-      const DB_VERSION = 1;
-      const DB_STORE = 'customers';
-      const META_STORE = 'meta';
+    /* ============================================================
+       FIREBASE AYARLARI — KURULUM.md dosyasındaki 5. adım.
+       Firebase'in verdiği değerleri tırnakların içine yapıştırın.
+       (Bu değerler gizli değildir; veriyi giriş ve güvenlik kuralları korur.)
+       ============================================================ */
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyD2euX-Amewrz4BpAkRyFYHNanAvDwvFzI",
+      authDomain: "salvia-beauty.firebaseapp.com",
+      projectId: "salvia-beauty",
+      appId: "1:670183961459:web:09a48856370ece0b1b4b06"
+    };
 
-      const $ = id => document.getElementById(id);
-      const fmtDate = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
-      const fmtShort = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'short' });
-      const weekdays = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'];
-      const statusNames = { new: 'Aranacak', missed: 'Cevapsız', contacted: 'Görüşüldü', booked: 'Randevulu' };
-      const outcomeNames = { pending: 'Sonuç bekliyor', purchased: 'İşlem aldı', not_purchased: 'İşlem almadı' };
+    /* ---------- Sabit listeler ---------- */
+    const STAFF = { irem: { name: 'İrem Demirpek', rate: 5 }, sura: { name: 'Şura Kargı', rate: 0 }, beyza: { name: 'Beyza Kaya', rate: 5 } };
+    const CALLERS = { irem: 'İrem', beyza: 'Beyza' };
+    const GRADES = ['Çok iyi', 'İyi', 'Orta', 'Kötü', 'Çok kötü'];
+    const FOUND = ['Instagram', 'WhatsApp', 'Referans', 'Kontrol randevusu'];
+    const METHODS = { cash: 'Nakit', transfer: 'Havale', card: 'Kredi kartı' };
+    const RECIPIENTS = ['Beyza Kaya', 'Şura Kargı', 'Hüsnü Kargı', 'Berkay Kargı'];
+    const PAY_KINDS = ['Tam ödeme', 'Kapora', 'Kalan borç ödemesi'];
+    const EXPENSES = ['Ürün', 'Reklam', 'Personel maaşları', 'Kira', 'Aidat', 'Stopaj (Vergi)', 'Elektrik', 'Su', 'Yiyecek', 'Temizlik', 'Eczane', 'Diğer'];
+    const STATUS = { new: 'Aranacak', missed: 'Ulaşılamadı', retry: 'Tekrar aranacak', contacted: 'Görüşüldü', booked: 'Randevulu', noshow: 'Randevuya gelmedi', visited: 'Görüşmeye geldi' };
+    const RESULTS = { missed: '× Ulaşılamadı', retry: '↻ Tekrar aranacak', contacted: '✓ Görüşüldü' };
+    const OUTCOMES = { pending: 'Sonuç bekliyor', purchased: 'İşlem aldı', not_purchased: 'İşlem almadı' };
+    const BACKUP_REMIND_DAYS = 7;
+    const CLOUD_BACKUP_DAYS = 14;
+    const COLS = ['customers', 'visits', 'expenses'];
+    const DEMO = new URLSearchParams(location.search).get('demo') === '1';
+    const DEL = { __del: true };
 
-      let customers = [];
-      let currentView = 'dashboard';
-      let selectedId = null;
-      let selectedPostId = null;
-      let chosenAction = 'appointment';
-      let selectedOutcome = 'pending';
-      let weekStart = monday(new Date());
-      let selectedDay = null;
-      let db = null;
-      let dbReady = false;
-      let saveQueue = Promise.resolve();
-      let confirmResolve = null;
+    /* ---------- Yardımcılar ---------- */
+    const $ = id => document.getElementById(id);
+    const fmtDate = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'short', year: 'numeric' });
+    const fmtDateTime = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+    const fmtShort = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'short' });
+    const fmtMonth = new Intl.DateTimeFormat('tr-TR', { month: 'long', year: 'numeric' });
+    const fmtMoney = new Intl.NumberFormat('tr-TR', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+    const fmtMoney2 = new Intl.NumberFormat('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const weekdays = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'];
+    const pad = n => String(n).padStart(2, '0');
+    const nowIso = () => new Date().toISOString();
+    const dateKey = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    const today = () => dateKey(new Date());
+    const parseKey = s => { const p = String(s).split('-').map(Number); return new Date(p[0], p[1] - 1, p[2]); };
+    const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+    const monday = d => addDays(new Date(d.getFullYear(), d.getMonth(), d.getDate()), -((d.getDay() + 6) % 7));
+    const isDateKey = s => /^\d{4}-\d{2}-\d{2}$/.test(String(s || ''));
+    const showDate = s => isDateKey(s) ? fmtDate.format(parseKey(s)) : '—';
+    const showDateTime = s => { const d = new Date(s); return s && !isNaN(d) ? fmtDateTime.format(d) : '—'; };
+    const round2 = n => Math.round((Number(n) + Number.EPSILON) * 100) / 100;
+    const sum = (list, fn) => round2(list.reduce((t, x) => t + (Number(fn(x)) || 0), 0));
+    const plain = n => { const x = round2(n || 0); return Number.isInteger(x) ? fmtMoney.format(x) : fmtMoney2.format(x); };
+    const money = n => plain(n) + ' ₺';
+    const percent = (a, b) => b ? Math.round(a / b * 100) + '%' : '—';
+    const lower = s => String(s || '').toLocaleLowerCase('tr-TR');
+    const tidy = s => String(s || '').trim().replace(/\s+/g, ' ');
+    const place = s => tidy(s).split(' ').map(x => x.charAt(0).toLocaleUpperCase('tr-TR') + x.slice(1)).join(' ');
+    const newId = () => window.crypto && crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
+    const options = (list, empty) => (empty == null ? '' : `<option value="">${esc(empty)}</option>`) + list.map(x => Array.isArray(x) ? `<option value="${esc(x[0])}">${esc(x[1])}</option>` : `<option>${esc(x)}</option>`).join('');
+    const local = {
+      get(k) { try { return localStorage.getItem(k); } catch (_) { return null; } },
+      set(k, v) { try { localStorage.setItem(k, v); } catch (_) {} },
+      del(k) { try { localStorage.removeItem(k); } catch (_) {} }
+    };
+    /* "12.500", "12.500,50", "12500.50" ve "12500" biçimlerini anlar; geçersizse null. */
+    function parseMoney(raw) {
+      let s = String(raw ?? '').replace(/[₺\s]|TL/gi, '');
+      if (!s) return null;
+      if (s.includes(',')) s = s.replace(/\./g, '').replace(',', '.');
+      else if (/^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, '');
+      return /^\d+(\.\d{1,2})?$/.test(s) ? Number(s) : null;
+    }
+    const moneyInput = n => n == null || n === '' ? '' : plain(n);
+    function normalizePhone(raw) {
+      let s = String(raw || '').trim().replace(/[^\d+]/g, '');
+      if (!s) return null;
+      if (s.startsWith('00')) s = '+' + s.slice(2);
+      const international = s.startsWith('+');
+      let digits = s.replace(/\D/g, '');
+      if (digits.startsWith('90') && digits.length === 12) digits = digits.slice(2);
+      else if (international && !digits.startsWith('90')) return digits.length >= 10 && digits.length <= 15 ? '+' + digits : null;
+      if (digits.length === 10 && /^[2-5]/.test(digits)) digits = '0' + digits;
+      return digits.length === 11 && /^0[2-5]/.test(digits) ? '+90' + digits.slice(1) : null;
+    }
+    const phoneId = phone => phone.replace(/\D/g, '');
+    const showPhone = p => typeof p === 'string' && p.startsWith('+90') && p.length === 13 ? `0${p.slice(3, 6)} ${p.slice(6, 9)} ${p.slice(9, 11)} ${p.slice(11)}` : p || '';
+    function extractPhones(text) {
+      const found = []; let invalid = 0;
+      for (const line of String(text || '').split(/[\n\r,;]+/)) {
+        for (const candidate of line.match(/(?:\+|00)?\d[\d\s()./-]{6,}\d/g) || []) {
+          if (candidate.replace(/\D/g, '').length < 9) continue;
+          const phone = normalizePhone(candidate);
+          if (phone) found.push(phone); else invalid++;
+        }
+      }
+      return { found, invalid };
+    }
+    function notify(message, bad) {
+      const t = $('toast');
+      t.textContent = message;
+      t.className = 'notice' + (bad ? ' bad' : '');
+      clearTimeout(notify.timer);
+      notify.timer = setTimeout(() => t.classList.add('hidden'), bad ? 8000 : 4200);
+    }
 
-      function nowIso() { return new Date().toISOString(); }
-      function dateKey(d) {
-        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    /* ---------- Veri deposu ----------
+       data: ekranda kullanılan güncel kopya. store: bulut ya da örnek (demo) deposu.
+       Her iki depo da aynı işlevleri sunar. */
+    const data = { customers: new Map(), visits: new Map(), expenses: new Map(), meta: {} };
+    const sync = { ready: false, pending: false, error: '' };
+    let store = null;
+    let who = '';
+
+    function mergeDeep(target, patch) {
+      const out = { ...target };
+      for (const [k, v] of Object.entries(patch)) {
+        if (v === DEL) delete out[k];
+        else if (v && typeof v === 'object' && !Array.isArray(v) && Object.keys(v).length) out[k] = mergeDeep(out[k] && typeof out[k] === 'object' ? out[k] : {}, v);
+        else out[k] = v;
       }
-      function parseKey(s) {
-        const parts = String(s || '').split('-').map(Number);
-        return new Date(parts[0] || new Date().getFullYear(), (parts[1] || 1) - 1, parts[2] || 1);
-      }
-      function monday(d) {
-        const x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
-        x.setDate(x.getDate() - (x.getDay() + 6) % 7);
-        return x;
-      }
-      function addDays(d, n) { const x = new Date(d); x.setDate(x.getDate() + n); return x; }
-      function isDateKey(s) { return /^\d{4}-\d{2}-\d{2}$/.test(String(s || '')); }
-      function readableDate(s) { return isDateKey(s) ? fmtDate.format(parseKey(s)) : '—'; }
-      function makeId() {
-        try {
-          if (window.crypto && typeof window.crypto.randomUUID === 'function') return window.crypto.randomUUID();
-        } catch (_) {}
-        return Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
-      }
-      function escapeHtml(s) {
-        return String(s ?? '').replace(/[&<>"']/g, ch => ({
-          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-        })[ch]);
-      }
-      function normalizePhone(raw) {
-        let s = String(raw || '').trim().replace(/[^\d+]/g, '');
-        if (!s) return null;
-        if (s.startsWith('00')) s = '+' + s.slice(2);
-        const international = s.startsWith('+');
-        let digits = s.replace(/\D/g, '');
-        if (digits.startsWith('90') && digits.length === 12) digits = digits.slice(2);
-        else if (international && !digits.startsWith('90')) {
-          return digits.length >= 10 && digits.length <= 15 ? '+' + digits : null;
-        }
-        if (digits.length === 10 && /^[2-5]/.test(digits)) digits = '0' + digits;
-        if (digits.length === 11 && /^0[2-5]/.test(digits)) return '+90' + digits.slice(1);
-        return null;
-      }
-      function prettyPhone(phone) {
-        if (typeof phone === 'string' && phone.startsWith('+90') && phone.length === 13) {
-          return `0${phone.slice(3, 6)} ${phone.slice(6, 9)} ${phone.slice(9, 11)} ${phone.slice(11)}`;
-        }
-        return phone || '';
-      }
-      function extractPhones(text) {
-        const found = [];
-        let invalid = 0;
-        const source = String(text || '');
-        const candidatePattern = /(?:\+|00)?\d[\d\s()./-]{6,}\d/g;
-        const candidates = source.match(candidatePattern) || [];
-        for (const candidate of candidates) {
-          const digits = candidate.replace(/\D/g, '');
-          if (digits.length < 9) continue;
-          const normalized = normalizePhone(candidate);
-          if (normalized) found.push(normalized);
-          else invalid++;
-        }
-        if (!candidates.length && /\d/.test(source)) invalid = source.split(/[\n,;]+/).filter(line => /\d/.test(line)).length;
-        return { found, invalid };
-      }
-      function cleanCustomer(input) {
-        if (!input || typeof input !== 'object') return null;
-        const phone = normalizePhone(input.phone);
-        if (!phone) return null;
-        const status = Object.hasOwn(statusNames, input.status) ? input.status : 'new';
-        const rawVisit = input.visit && typeof input.visit === 'object' && input.visit.arrived ? input.visit : null;
-        const visit = rawVisit ? {
-          arrived: true,
-          date: isDateKey(rawVisit.date) ? rawVisit.date : dateKey(new Date()),
-          outcome: Object.hasOwn(outcomeNames, rawVisit.outcome) ? rawVisit.outcome : 'pending',
-          gender: String(rawVisit.gender || ''),
-          age: rawVisit.age == null ? '' : String(rawVisit.age),
-          district: String(rawVisit.district || ''),
-          neighborhood: String(rawVisit.neighborhood || ''),
-          service: String(rawVisit.service || ''),
-          note: String(rawVisit.note || '')
-        } : null;
-        let appointment = null;
-        if (input.appointment && typeof input.appointment === 'object' &&
-            isDateKey(input.appointment.date) && /^\d{2}:\d{2}/.test(String(input.appointment.time || ''))) {
-          appointment = {
-            date: input.appointment.date,
-            time: String(input.appointment.time).slice(0, 5),
-            service: String(input.appointment.service || '')
-          };
-        }
-        return {
-          id: String(input.id || makeId()), phone, name: String(input.name || ''), status,
-          note: String(input.note || ''), appointment,
-          createdAt: typeof input.createdAt === 'string' ? input.createdAt : nowIso(),
-          updatedAt: typeof input.updatedAt === 'string' ? input.updatedAt : nowIso(),
-          everCalled: typeof input.everCalled === 'boolean' ? input.everCalled : status !== 'new',
-          lastCallAt: input.lastCallAt || null,
-          lastCallResult: input.lastCallResult || null,
-          callCount: Number(input.callCount) || 0,
-          noShow: !!input.noShow,
-          visit,
-          source: String(input.source || 'Manuel').slice(0, 40)
+      return out;
+    }
+
+    function createDemoStore() {
+      const photos = new Map(), backups = new Map();
+      const changed = () => scheduleRender();
+      return {
+        demo: true,
+        patch(col, id, patch) { data[col].set(id, { ...mergeDeep(data[col].get(id) || {}, patch), id }); changed(); },
+        set(col, id, value) { data[col].set(id, { ...value, id }); changed(); },
+        remove(col, id) { data[col].delete(id); changed(); },
+        async setMany(items) { items.forEach(i => i.merge ? this.patch(i.col, i.id, i.data) : this.set(i.col, i.id, i.data)); },
+        async photos(visitId) { return [...photos.values()].filter(p => p.visitId === visitId); },
+        async allPhotos() { return [...photos.values()]; },
+        async addPhoto(p) { photos.set(p.id, p); },
+        async removePhoto(id) { photos.delete(id); },
+        async saveMeta(patch) { data.meta = mergeDeep(data.meta, patch); changed(); },
+        async writeBackup(key, day, text) { backups.set(key, { day, text }); },
+        async readBackup(key) { return backups.get(key).text; },
+        async pruneBackups(cutoff) { for (const [k, b] of backups) if (b.day < cutoff) backups.delete(k); }
+      };
+    }
+
+    async function createCloudStore() {
+      const base = 'https://www.gstatic.com/firebasejs/12.8.0/firebase-';
+      const [A, U, F] = await Promise.all([import(base + 'app.js'), import(base + 'auth.js'), import(base + 'firestore.js')]);
+      const app = A.initializeApp(FIREBASE_CONFIG);
+      const auth = U.getAuth(app);
+      const db = F.initializeFirestore(app, { localCache: F.persistentLocalCache({ cacheSizeBytes: F.CACHE_SIZE_UNLIMITED, tabManager: F.persistentMultipleTabManager() }) });
+      const state = {};
+      const FULL_RESYNC = 7 * 864e5;
+      const OVERLAP = 10 * 60e3;
+
+      const encode = value => {
+        if (value === DEL) return F.deleteField();
+        if (value && typeof value === 'object' && !Array.isArray(value)) return Object.fromEntries(Object.entries(value).filter(([, v]) => v !== undefined).map(([k, v]) => [k, encode(v)]));
+        return value;
+      };
+      const stamp = value => ({ ...encode(value), syncAt: F.serverTimestamp() });
+      const strip = value => { const { syncAt, id, ...rest } = value; return rest; };
+      const failed = error => {
+        console.error('Salvia kayıt hatası:', error);
+        notify('Son değişiklik buluta KAYDEDİLEMEDİ: ' + cloudError(error), true);
+      };
+      const updateSync = () => {
+        sync.ready = COLS.every(c => state[c] && state[c].synced);
+        sync.pending = COLS.some(c => state[c] && state[c].pending);
+        scheduleRender();
+        if (sync.ready) afterSync();
+      };
+
+      /* Ekran, cihazdaki tam kopyadan beslenir (gönderilmeyi bekleyen kayıtlar dahil).
+         Sunucudan ilk açılışta hepsi, sonra yalnızca değişenler okunur; böylece kayıt
+         sayısı büyüse de ücretsiz günlük okuma hakkı dolmaz. */
+      async function listen(uid, col) {
+        const s = state[col] = { synced: false, pending: false, times: new Map() };
+        const ref = F.collection(db, col);
+        const flagKey = `salvia_sync_${FIREBASE_CONFIG.projectId}_${uid}_${col}`;
+        const put = snap => {
+          const value = snap.data({ serverTimestamps: 'none' });
+          s.times.set(snap.id, value.syncAt ? value.syncAt.toMillis() : 0);
+          if (value.deleted) data[col].delete(snap.id);
+          else data[col].set(snap.id, { ...strip(value), id: snap.id });
         };
-      }
-      function uniqueCustomers(list) {
-        const seen = new Set();
-        return (Array.isArray(list) ? list : []).map(cleanCustomer).filter(c => {
-          if (!c || seen.has(c.phone)) return false;
-          seen.add(c.phone);
-          return true;
-        });
-      }
-      function hasVisit(c) { return !!(c && c.visit && c.visit.arrived); }
-      function getOutcome(c) {
-        return c && c.visit && Object.hasOwn(outcomeNames, c.visit.outcome) ? c.visit.outcome : 'pending';
-      }
-      function isBooked(c) { return c.status === 'booked' && c.appointment && c.appointment.date && c.appointment.time; }
-      function activeAppointment(c) { return isBooked(c) && !hasVisit(c) && !c.noShow; }
-      function getCustomer(id) { return customers.find(c => c.id === id); }
-
-      function notify(message) {
-        const toast = $('toast');
-        toast.textContent = message;
-        toast.classList.remove('hidden');
-        clearTimeout(notify.timer);
-        notify.timer = setTimeout(() => toast.classList.add('hidden'), 4200);
-      }
-      function setDbState(message, level) {
-        const state = $('localDbState');
-        state.textContent = message;
-        state.className = 'local-db-state' + (level ? ' ' + level : '');
-      }
-      function readLocal() {
-        try {
-          return {
-            records: JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'),
-            savedAt: localStorage.getItem(STORAGE_TIME_KEY) || ''
-          };
-        } catch (error) {
-          console.warn('LocalStorage okunamadı:', error);
-          return { records: [], savedAt: '' };
-        }
-      }
-      function openDatabase() {
-        return new Promise((resolve, reject) => {
-          if (!window.indexedDB) { reject(new Error('Bu tarayıcı IndexedDB desteklemiyor.')); return; }
-          const request = indexedDB.open(DB_NAME, DB_VERSION);
-          request.onupgradeneeded = () => {
-            const database = request.result;
-            if (!database.objectStoreNames.contains(DB_STORE)) {
-              const store = database.createObjectStore(DB_STORE, { keyPath: 'id' });
-              store.createIndex('phone', 'phone', { unique: true });
-            }
-            if (!database.objectStoreNames.contains(META_STORE)) database.createObjectStore(META_STORE, { keyPath: 'key' });
-          };
-          request.onsuccess = () => {
-            db = request.result;
-            db.onversionchange = () => { db.close(); db = null; dbReady = false; };
-            dbReady = true;
-            resolve();
-          };
-          request.onerror = () => reject(request.error || new Error('IndexedDB açılamadı.'));
-          request.onblocked = () => reject(new Error('Veritabanı başka bir sekmede açık.'));
-        });
-      }
-      function readDatabase() {
-        return new Promise((resolve, reject) => {
-          if (!db) { reject(new Error('IndexedDB henüz hazır değil.')); return; }
-          const tx = db.transaction([DB_STORE, META_STORE], 'readonly');
-          const listRequest = tx.objectStore(DB_STORE).getAll();
-          const timeRequest = tx.objectStore(META_STORE).get('saved_at');
-          tx.oncomplete = () => resolve({
-            records: listRequest.result || [],
-            savedAt: timeRequest.result ? timeRequest.result.value || '' : ''
+        let flag = null;
+        try { flag = JSON.parse(local.get(flagKey)); } catch (_) {}
+        let full = !(flag && flag.cursor && Date.now() - flag.fullAt < FULL_RESYNC);
+        if (!full) { try { full = (await F.getDocsFromCache(ref)).size < flag.count; } catch (_) { full = true; } }
+        const fullAt = full ? Date.now() : flag.fullAt;
+        const update = () => {
+          if (s.synced && !s.pending) {
+            let cursor = 0;
+            s.times.forEach(t => { if (t > cursor) cursor = t; });
+            local.set(flagKey, JSON.stringify({ fullAt, cursor, count: s.times.size }));
+          }
+          updateSync();
+        };
+        const stopped = error => { console.error(error); sync.error = cloudError(error); scheduleRender(); };
+        F.onSnapshot(ref, { source: 'cache', includeMetadataChanges: true }, snap => {
+          snap.docChanges().forEach(ch => {
+            if (ch.type === 'removed') { data[col].delete(ch.doc.id); s.times.delete(ch.doc.id); } else put(ch.doc);
           });
-          tx.onerror = () => reject(tx.error || new Error('IndexedDB okunamadı.'));
-          tx.onabort = () => reject(tx.error || new Error('IndexedDB okuma işlemi iptal edildi.'));
-        });
+          s.pending = snap.metadata.hasPendingWrites;
+          update();
+        }, stopped);
+        const q = full ? ref : F.query(ref, F.where('syncAt', '>', F.Timestamp.fromMillis(flag.cursor - OVERLAP)));
+        F.onSnapshot(q, { includeMetadataChanges: true }, async snap => {
+          if (snap.metadata.fromCache) { s.synced = false; update(); return; }
+          if (!s.synced) (await F.getDocsFromCache(ref)).forEach(put);
+          s.synced = true;
+          update();
+        }, stopped);
       }
-      function writeDatabase(snapshot, savedAt) {
-        return new Promise((resolve, reject) => {
-          if (!db) { reject(new Error('IndexedDB bağlantısı kullanılamıyor.')); return; }
-          let tx;
-          try {
-            tx = db.transaction([DB_STORE, META_STORE], 'readwrite');
-            const store = tx.objectStore(DB_STORE);
-            store.clear();
-            snapshot.forEach(c => store.put(c));
-            tx.objectStore(META_STORE).put({ key: 'saved_at', value: savedAt });
-          } catch (error) { reject(error); return; }
-          tx.oncomplete = () => resolve();
-          tx.onerror = () => reject(tx.error || new Error('IndexedDB yazma hatası.'));
-          tx.onabort = () => reject(tx.error || new Error('IndexedDB yazma işlemi iptal edildi.'));
-        });
-      }
-
-      async function persist() {
-        const snapshot = JSON.parse(JSON.stringify(customers));
-        const savedAt = nowIso();
-        let localOk = false;
-        let indexedOk = false;
-        let localError = null;
-        let indexedError = null;
-
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(snapshot));
-          localStorage.setItem(STORAGE_TIME_KEY, savedAt);
-          localOk = true;
-        } catch (error) { localError = error; }
-
-        if (dbReady && db) {
-          const job = saveQueue.then(() => writeDatabase(snapshot, savedAt));
-          saveQueue = job.catch(() => {});
-          try { await job; indexedOk = true; }
-          catch (error) { indexedError = error; }
-        }
-
-        if (localOk && indexedOk) {
-          setDbState('✓ Veriler bu cihazda IndexedDB ve LocalStorage ile otomatik kaydediliyor.');
-          return true;
-        }
-        if (localOk || indexedOk) {
-          const failed = localOk ? 'IndexedDB' : 'LocalStorage';
-          const error = localOk ? indexedError : localError;
-          setDbState(`⚠ Kayıt kısmen tamamlandı; ${failed} yazılamadı. JSON yedeği alın.${error && error.message ? ' ' + error.message : ''}`, 'warning');
-          notify(`Veriler yalnızca ${localOk ? 'LocalStorage' : 'IndexedDB'} alanına kaydedildi. Yedek alın.`);
-          return true;
-        }
-        const reason = (localError && localError.message) || (indexedError && indexedError.message) || 'Tarayıcı depolama alanı kullanılamıyor.';
-        setDbState('⚠ Değişiklikler kalıcı depolamaya yazılamadı. JSON yedeği alın.', 'error');
-        notify('Kaydetme hatası: ' + reason);
-        console.error('Salvia kayıt hatası:', localError, indexedError);
-        return false;
-      }
-
-      async function initStorage() {
-        const local = readLocal();
-        try {
-          await openDatabase();
-          const indexed = await readDatabase();
-          const useLocal = !!(local.savedAt && local.savedAt > (indexed.savedAt || ''));
-          const source = useLocal ? local.records : (indexed.records.length ? indexed.records : local.records);
-          customers = uniqueCustomers(source);
-          setDbState('✓ Yerel veritabanı hazır. Panel kullanıma açık.');
-          if (customers.length) await persist();
-          render();
-        } catch (error) {
-          console.warn('IndexedDB kullanılamıyor:', error);
-          customers = uniqueCustomers(local.records);
-          setDbState(local.records.length || local.savedAt
-            ? '⚠ IndexedDB açılamadı; LocalStorage kayıtları kullanılıyor. JSON yedeği alın.'
-            : '⚠ IndexedDB açılamadı. Kayıtlar için LocalStorage kullanılacak; düzenli JSON yedeği alın.',
-            'warning');
-          render();
-        }
-      }
-
-      function counts() {
-        return {
-          all: customers.length,
-          new: customers.filter(c => c.status === 'new').length,
-          missed: customers.filter(c => c.status === 'missed').length,
-          booked: customers.filter(activeAppointment).length,
-          sold: customers.filter(c => hasVisit(c) && getOutcome(c) === 'purchased').length,
-          visited: customers.filter(hasVisit).length
-        };
-      }
-      function setView(view) {
-        const allowed = ['dashboard', 'new', 'missed', 'contacted', 'booked', 'history', 'post'];
-        if (!allowed.includes(view)) return;
-        currentView = view;
-        $('searchInput').value = '';
-        render();
-        if (window.innerWidth <= 800) window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-      function matchesQuery(text, query) {
-        if (!query) return true;
-        const normalized = String(text || '').toLocaleLowerCase('tr-TR');
-        if (normalized.includes(query)) return true;
-        const digits = query.replace(/\D/g, '');
-        return digits.length >= 2 && String(text || '').replace(/\D/g, '').includes(digits);
-      }
-      function visibleCustomers() {
-        const query = $('searchInput').value.trim().toLocaleLowerCase('tr-TR');
-        return customers.filter(c => {
-          const byView = currentView === 'history' ||
-            (currentView === 'dashboard' && c.status === 'new') ||
-            (currentView === 'new' && c.status === 'new') ||
-            c.status === currentView;
-          if (!byView) return false;
-          const haystack = [
-            c.name, c.phone, prettyPhone(c.phone), c.note, c.source,
-            c.appointment && c.appointment.service,
-            c.visit && c.visit.district, c.visit && c.visit.neighborhood,
-            c.visit && c.visit.note
-          ].join(' ');
-          return matchesQuery(haystack, query);
-        }).sort((a, b) => {
-          if (currentView === 'booked') {
-            const ak = a.appointment ? a.appointment.date + a.appointment.time : '';
-            const bk = b.appointment ? b.appointment.date + b.appointment.time : '';
-            return ak.localeCompare(bk);
+      const store = {
+        auth, U,
+        start(user) {
+          COLS.forEach(col => listen(user.uid, col));
+          F.onSnapshot(F.doc(db, 'meta', 'backup'), snap => { data.meta = snap.data() || {}; data.metaLoaded = !snap.metadata.fromCache; scheduleRender(); if (sync.ready) afterSync(); }, () => {});
+        },
+        patch(col, id, patch) { F.setDoc(F.doc(db, col, id), stamp(patch), { merge: true }).catch(failed); },
+        set(col, id, value) { F.setDoc(F.doc(db, col, id), stamp(strip(value))).catch(failed); },
+        remove(col, id) { F.setDoc(F.doc(db, col, id), { deleted: true, syncAt: F.serverTimestamp() }).catch(failed); },
+        async setMany(items) {
+          for (let i = 0; i < items.length; i += 400) {
+            const batch = F.writeBatch(db);
+            items.slice(i, i + 400).forEach(x => batch.set(F.doc(db, x.col, x.id), stamp(strip(x.data)), x.merge ? { merge: true } : {}));
+            await batch.commit();
           }
-          return String(b.createdAt).localeCompare(String(a.createdAt));
-        });
-      }
-      function statusLabel(c) {
-        if (c.status === 'booked' && c.noShow) return ['Randevuya gelmedi', 'missed'];
-        if (c.status === 'booked') return ['Randevu oluşturuldu', 'booked'];
-        if (c.status === 'contacted') return ['Arandı · Görüşüldü', 'contacted'];
-        if (c.status === 'missed') return ['Arandı · Açmadı', 'missed'];
-        return [c.everCalled ? 'Yeniden aranacak' : 'Aranmadı', c.everCalled ? 'contacted' : 'new'];
-      }
-      function rowActions(c) {
-        const id = escapeHtml(c.id);
-        const call = `<a class="action" href="tel:${escapeHtml(c.phone)}">☎ Ara</a><a class="action" href="https://wa.me/${c.phone.replace(/\D/g, '')}" target="_blank" rel="noopener noreferrer">◉ WP</a>`;
-        if (c.status === 'new') {
-          return `${call}<button type="button" class="action red" data-action="missed" data-id="${id}">× Açmadı</button><button type="button" class="action green" data-action="contacted" data-id="${id}">✓ Açtı</button><button type="button" class="action" data-action="edit" data-id="${id}">✎ Detay</button>`;
+        },
+        async photos(visitId) { return (await F.getDocs(F.query(F.collection(db, 'photos'), F.where('visitId', '==', visitId)))).docs.map(d => ({ ...d.data(), id: d.id })); },
+        async allPhotos() { return (await F.getDocsFromServer(F.collection(db, 'photos'))).docs.map(d => ({ ...d.data(), id: d.id })); },
+        addPhoto(p) { return F.setDoc(F.doc(db, 'photos', p.id), strip(p)); },
+        removePhoto(id) { return F.deleteDoc(F.doc(db, 'photos', id)); },
+        saveMeta(patch) { return F.setDoc(F.doc(db, 'meta', 'backup'), encode(patch), { merge: true }); },
+        async writeBackup(key, day, text) {
+          const size = 300000, total = Math.ceil(text.length / size);
+          for (let i = 0; i < total; i++) await F.setDoc(F.doc(db, 'backups', `${key}_${pad(i)}`), { key, day, index: i, total, text: text.slice(i * size, (i + 1) * size) });
+        },
+        async readBackup(key) {
+          const parts = (await F.getDocsFromServer(F.query(F.collection(db, 'backups'), F.where('key', '==', key)))).docs.map(d => d.data()).sort((a, b) => a.index - b.index);
+          if (!parts.length || parts.length !== parts[0].total) throw new Error('Yedek eksik.');
+          return parts.map(p => p.text).join('');
+        },
+        async pruneBackups(cutoff) {
+          const old = await F.getDocs(F.query(F.collection(db, 'backups'), F.where('day', '<', cutoff)));
+          for (const d of old.docs) await F.deleteDoc(d.ref);
+        },
+        async logout() {
+          await U.signOut(auth);
+          Object.keys(localStorage).filter(k => k.startsWith('salvia_sync_')).forEach(local.del);
+          try { await F.terminate(db); await F.clearIndexedDbPersistence(db); } catch (_) {}
+          location.reload();
         }
-        if (c.status === 'missed') {
-          return `${call}<button type="button" class="action green" data-action="contacted" data-id="${id}">✓ Açtı</button><button type="button" class="action" data-action="retry" data-id="${id}">↻ Sıraya al</button><button type="button" class="action" data-action="edit" data-id="${id}">✎ Detay</button>`;
-        }
-        if (c.status === 'contacted') {
-          return `${call}<button type="button" class="action blue" data-action="book" data-id="${id}">＋ Randevu</button>${hasVisit(c) ? `<button type="button" class="action green" data-action="post" data-id="${id}">✧ Ziyaret</button>` : `<button type="button" class="action green" data-action="arrived" data-id="${id}">✓ Geldi</button>`}<button type="button" class="action" data-action="edit" data-id="${id}">✎ Detay</button>`;
-        }
-        return `${call}${hasVisit(c) ? `<button type="button" class="action green" data-action="post" data-id="${id}">✧ Ziyaret</button>` : `<button type="button" class="action green" data-action="arrived" data-id="${id}">✓ Geldi</button><button type="button" class="action red" data-action="noShow" data-id="${id}">× Gelmedi</button>`}<button type="button" class="action" data-action="edit" data-id="${id}">✎ Düzenle</button>`;
-      }
-      function renderTable() {
-        const labels = {
-          dashboard: ['Yeni Gelen Müşteriler', 'Yalnızca aranacak numaralar', 'Bekleyen numara yok. Yukarıdan numara ekleyebilirsiniz.'],
-          new: ['Aranacak Numaralar', 'Aranmayı bekleyenler', 'Aranacak müşteri bulunamadı.'],
-          missed: ['Cevapsız Aramalar', 'Açmayanlar', 'Henüz cevapsız arama yok.'],
-          contacted: ['Görüşülen Müşteriler', 'Açanlar', 'Henüz görüşülen müşteri yok.'],
-          booked: ['Randevulu Müşteriler', 'Randevu kayıtları', 'Henüz randevu oluşturulmadı.'],
-          history: ['Tüm Kayıtlar', 'Bütün kayıtlar', 'Henüz kayıt yok.']
-        };
-        if (currentView === 'post') return;
-        const [title, subtitle, emptyText] = labels[currentView];
-        const list = visibleCustomers();
-        $('customerTitle').textContent = `${title} (${list.length})`;
-        $('filterLabel').textContent = subtitle;
-        $('emptyHelp').textContent = $('searchInput').value.trim() ? 'Aramanızla eşleşen kayıt bulunamadı.' : emptyText;
-        $('listEmpty').classList.toggle('hidden', list.length > 0);
-        $('customerRows').innerHTML = list.map(c => {
-          const [label, cls] = statusLabel(c);
-          const appointment = isBooked(c)
-            ? `<div class="mini">📅 ${escapeHtml(readableDate(c.appointment.date))} · ${escapeHtml(c.appointment.time)}${c.appointment.service ? ' · ' + escapeHtml(c.appointment.service) : ''}</div>` : '';
-          const visit = hasVisit(c) ? `<div class="mini">✧ Post-Procedure: ${escapeHtml(outcomeNames[getOutcome(c)])}</div>` : '';
-          const note = c.note || 'Henüz not eklenmedi';
-          return `<tr>
-            <td data-label="Müşteri"><div class="phone">${escapeHtml(prettyPhone(c.phone))}</div><div class="mini">${escapeHtml(c.name || c.source || 'Instagram / WhatsApp')}</div></td>
-            <td data-label="Durum"><span class="pill ${cls}">${escapeHtml(label)}</span>${visit}${c.noShow ? '<div class="mini">Randevuya gelmedi</div>' : ''}</td>
-            <td data-label="Not / Randevu"><div class="truncate-note">${escapeHtml(note.length > 82 ? note.slice(0, 82) + '…' : note)}</div>${appointment}</td>
-            <td data-label="İşlemler"><div class="row-actions">${rowActions(c)}</div></td>
-          </tr>`;
-        }).join('');
-      }
-      function updateHeader() {
-        const titles = {
-          dashboard: ['Müşteri Takip Paneli', 'Yeni gelen talepleri, görüşmeleri ve randevuları takip edin.'],
-          new: ['Aranacak Numaralar', 'Aranmamış veya yeniden aranmak üzere sıraya alınmış müşteriler.'],
-          missed: ['Cevapsız Aramalar', 'Telefonu açmayan müşterileri tekrar arayın veya sıraya alın.'],
-          contacted: ['Görüşülen Müşteriler', 'Görüşme notlarını, randevuları ve ziyaret kayıtlarını yönetin.'],
-          booked: ['Randevular', 'Randevu oluşturulan müşterileri ve salona geliş durumlarını yönetin.'],
-          history: ['Tüm Kayıtlar', 'Eklediğiniz tüm numaralar ve son durumları burada kalır.'],
-          post: ['Post-Procedure', 'Görüşmeye gelen müşterilerin işlem sonuçlarını takip edin.']
-        };
-        $('pageTitle').textContent = titles[currentView][0];
-        $('pageSubtitle').textContent = titles[currentView][1];
-      }
-      function render() {
-        const c = counts();
-        $('sAll').textContent = c.all;
-        $('sNew').textContent = c.new;
-        $('sMissed').textContent = c.missed;
-        $('sBooked').textContent = c.booked;
-        $('sSold').textContent = c.sold;
-        $('navNew').textContent = c.new;
-        $('navMissed').textContent = c.missed;
-        $('navBooked').textContent = c.booked;
-        $('navHistory').textContent = c.all;
-        $('navPost').textContent = c.visited;
-        document.querySelectorAll('[data-nav]').forEach(button => {
-          const active = button.dataset.nav === currentView;
-          button.classList.toggle('active', active);
-          if (active) button.setAttribute('aria-current', 'page');
-          else button.removeAttribute('aria-current');
-        });
-        document.querySelectorAll('[data-go]').forEach(card => {
-          card.setAttribute('aria-label', `Göster: ${card.querySelector('.stat-label').textContent}`);
-        });
-        updateHeader();
-        $('crmView').classList.toggle('hidden', currentView === 'post');
-        $('postView').classList.toggle('hidden', currentView !== 'post');
-        $('intakePanel').classList.toggle('hidden', currentView !== 'dashboard' && currentView !== 'new');
-        if (currentView === 'post') renderPost();
-        else { renderTable(); renderCalendar(); }
-      }
+      };
+      return store;
+    }
+    function cloudError(error) {
+      const code = String(error && error.code || '');
+      if (code.includes('permission-denied')) return 'bu hesabın yetkisi yok. Firestore kurallarındaki e-postayı kontrol edin.';
+      if (code.includes('resource-exhausted')) return 'günlük ücretsiz kullanım hakkı doldu; yarın sabah yenilenir.';
+      if (code.includes('unavailable') || code.includes('network')) return 'internet bağlantısı yok.';
+      return error && error.message || 'bilinmeyen hata';
+    }
 
-      function renderCalendar() {
-        const end = addDays(weekStart, 6);
-        const startKey = dateKey(weekStart);
-        const endKey = dateKey(end);
-        const today = dateKey(new Date());
-        $('weekLabel').textContent = `${fmtShort.format(weekStart)} – ${fmtShort.format(end)}`;
-        if (selectedDay && (selectedDay < startKey || selectedDay > endKey)) selectedDay = null;
-        const active = customers.filter(activeAppointment);
-        $('weekStrip').innerHTML = Array.from({ length: 7 }, (_, index) => {
-          const d = addDays(weekStart, index);
-          const key = dateKey(d);
-          const count = active.filter(c => c.appointment.date === key).length;
-          return `<button type="button" class="day ${key === today ? 'today' : ''} ${key === selectedDay ? 'selected' : ''}" data-date="${key}" aria-pressed="${key === selectedDay}" aria-label="${escapeHtml(readableDate(key))}${count ? ` · ${count} randevu` : ''}"><small>${weekdays[index]}</small><b>${d.getDate()}</b>${count ? '<i></i>' : ''}</button>`;
-        }).join('');
-        let items = active.filter(c => c.appointment.date >= startKey && c.appointment.date <= endKey);
-        if (selectedDay) items = items.filter(c => c.appointment.date === selectedDay);
-        items.sort((a, b) => (a.appointment.date + a.appointment.time).localeCompare(b.appointment.date + b.appointment.time));
-        $('appointmentList').innerHTML = items.length ? items.map((c, index) => {
-          const prev = items[index - 1];
-          const header = !prev || prev.appointment.date !== c.appointment.date
-            ? `<div class="day-header">${escapeHtml(readableDate(c.appointment.date))}</div>` : '';
-          return `${header}<div class="appointment">
-            <div class="appt-time">${escapeHtml(c.appointment.time)}</div>
-            <div class="appt-name">${escapeHtml(c.name || prettyPhone(c.phone))}</div>
-            <div class="appt-note">${escapeHtml(c.appointment.service || 'Güzellik randevusu')}<br>${escapeHtml(prettyPhone(c.phone))}</div>
-            <div class="appt-links">
-              <button type="button" data-cal-action="edit" data-id="${escapeHtml(c.id)}">Düzenle</button>
-              <button type="button" data-cal-action="arrived" data-id="${escapeHtml(c.id)}">Geldi ✓</button>
-              <button type="button" data-cal-action="noShow" data-id="${escapeHtml(c.id)}">Gelmedi</button>
-              <a href="tel:${escapeHtml(c.phone)}">Ara</a>
-              <a href="https://wa.me/${c.phone.replace(/\D/g, '')}" target="_blank" rel="noopener noreferrer">WP</a>
-            </div>
-          </div>`;
-        }).join('') : '<div class="week-empty">Bu tarih aralığında aktif randevu bulunmuyor.</div>';
-      }
+    /* ---------- Hesaplamalar ---------- */
+    const customers = () => [...data.customers.values()];
+    const visits = () => [...data.visits.values()];
+    const visitsOf = id => visits().filter(v => v.customerId === id).sort((a, b) => String(b.date).localeCompare(String(a.date)));
+    const callsOf = c => Object.entries(c.calls || {}).map(([id, x]) => ({ ...x, id })).sort((a, b) => String(a.at).localeCompare(String(b.at)));
+    const callCount = c => callsOf(c).length + (Number(c.oldCalls) || 0);
+    const lastCallAt = c => { const l = callsOf(c); return l.length ? l[l.length - 1].at : ''; };
+    const paymentsOf = v => Object.entries(v.payments || {}).map(([id, p]) => ({ ...p, id })).sort((a, b) => String(a.date).localeCompare(String(b.date)));
+    const isSale = v => v.outcome === 'purchased';
+    const paidOf = v => sum(paymentsOf(v), p => p.amount);
+    const dueOf = v => isSale(v) ? Math.max(0, round2((Number(v.price) || 0) - paidOf(v))) : 0;
+    const premiumOf = v => isSale(v) && STAFF[v.staff] ? round2((Number(v.price) || 0) * STAFF[v.staff].rate / 100) : 0;
+    const activeBooking = c => c.status === 'booked' && c.appointment;
+    const missingSaleInfo = v => isSale(v) && (v.price == null || !v.staff);
 
-      function postVisitors() { return customers.filter(hasVisit); }
-      function renderPost() {
-        const visitors = postVisitors();
-        const purchased = visitors.filter(c => getOutcome(c) === 'purchased').length;
-        const notPurchased = visitors.filter(c => getOutcome(c) === 'not_purchased').length;
-        $('pVisited').textContent = visitors.length;
-        $('pPurchased').textContent = purchased;
-        $('pNotPurchased').textContent = notPurchased;
-        $('pConversion').textContent = purchased + notPurchased
-          ? `${Math.round(purchased / (purchased + notPurchased) * 100)}%` : '—';
+    /* Tek hesap yeri: özet, bütçe ve aylık tablo aynı sonucu kullanır.
+       Elde kalan = tahsil edilen − giderler − primler */
+    function report(from, to) {
+      const inRange = d => (!from || d >= from) && (!to || d <= to);
+      const vs = visits().filter(v => inRange(v.date));
+      const sales = vs.filter(isSale);
+      const payments = visits().filter(isSale).flatMap(paymentsOf).filter(p => inRange(p.date));
+      const expenses = [...data.expenses.values()].filter(e => inRange(e.date));
+      const r = {
+        visits: vs, sales, payments, expenses,
+        rejected: vs.filter(v => v.outcome === 'not_purchased').length,
+        waiting: vs.filter(v => v.outcome === 'pending').length,
+        revenue: sum(sales, v => v.price), collected: sum(payments, p => p.amount), due: sum(sales, dueOf),
+        premium: sum(sales, premiumOf), expense: sum(expenses, e => e.amount)
+      };
+      r.net = round2(r.collected - r.expense - r.premium);
+      return r;
+    }
 
-        const previousDistrict = $('districtFilter').value;
-        const districts = [...new Set(visitors.map(c => String(c.visit.district || '').trim()).filter(Boolean))]
-          .sort((a, b) => a.localeCompare(b, 'tr'));
-        $('districtFilter').innerHTML = '<option value="">Tüm ilçeler</option>' +
-          districts.map(d => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`).join('');
-        $('districtFilter').value = districts.includes(previousDistrict) ? previousDistrict : '';
+    /* ---------- Ekran durumu ---------- */
+    const VIEWS = {
+      summary: ['Özet', 'Görüşme, satış, prim ve bütçenin genel görünümü.'],
+      new: ['Aranacak Numaralar', 'Henüz aranmamış müşteriler.'],
+      missed: ['Ulaşılamayanlar', 'Telefonu açmayanlar ve yapılan her aramanın tarihi.'],
+      retry: ['Tekrar Aranacaklar', 'Yeniden aranması istenen müşteriler.'],
+      contacted: ['Görüşülenler', 'Telefonda görüşülen, henüz randevusu olmayan müşteriler.'],
+      booked: ['Randevular', 'Yalnızca gelmesi beklenen randevular. Sonucu kaydedilen danışan buradan çıkar.'],
+      post: ['Gelen Danışanlar', 'Görüşmeye gelenler; işlem alan ve almayanlar ayrı ayrı.'],
+      budget: ['Bütçe', 'Gelir, gider, prim ve elinizde kalan.'],
+      history: ['Tüm Kayıtlar', 'Eklenen bütün numaralar ve son durumları.'],
+      data: ['Yedek & Oturum', 'Yedek alma, geri yükleme ve oturum.']
+    };
+    let view = VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : 'summary';
+    let bookedTab = 'active', postTab = 'purchased';
+    let weekStart = monday(new Date()), selectedDay = null;
+    const range = { preset: 'month', from: '', to: '' };
+    let renderTimer = null;
 
-        const query = $('postSearch').value.trim().toLocaleLowerCase('tr-TR');
-        const outcomeFilter = $('postOutcomeFilter').value;
-        const districtFilter = $('districtFilter').value;
-        const items = visitors.filter(c => {
-          if (outcomeFilter !== 'all' && getOutcome(c) !== outcomeFilter) return false;
-          if (districtFilter && c.visit.district !== districtFilter) return false;
-          const haystack = [c.name, c.phone, prettyPhone(c.phone), c.visit.district, c.visit.neighborhood, c.visit.service, c.visit.note].join(' ');
-          return matchesQuery(haystack, query);
-        }).sort((a, b) => String(b.visit.date).localeCompare(String(a.visit.date)) || String(b.updatedAt).localeCompare(String(a.updatedAt)));
-        $('postEmpty').classList.toggle('hidden', items.length > 0);
-        $('postRows').innerHTML = items.map(c => {
-          const v = c.visit;
-          const result = getOutcome(c);
-          const id = escapeHtml(c.id);
-          return `<tr>
-            <td data-label="Müşteri"><div class="phone">${escapeHtml(prettyPhone(c.phone))}</div><div class="mini">${escapeHtml(c.name || 'İsim girilmedi')}</div></td>
-            <td data-label="Geliş Tarihi">${escapeHtml(readableDate(v.date))}</td>
-            <td data-label="Sonuç"><span class="pill ${result}">${escapeHtml(outcomeNames[result])}</span></td>
-            <td data-label="Yaş / Cinsiyet">${escapeHtml(v.age || '—')} ${v.age ? 'yaş' : ''}<div class="mini">${escapeHtml(v.gender || 'Cinsiyet belirtilmedi')}</div></td>
-            <td data-label="İlçe / Mahalle">${escapeHtml(v.district || '—')}<div class="mini">${escapeHtml(v.neighborhood || 'Mahalle belirtilmedi')}</div></td>
-            <td data-label="İşlemler"><div class="result-actions">
-              <button type="button" class="action ${result === 'purchased' ? 'selected-green' : 'green'}" data-post-action="purchased" data-id="${id}">✓ Aldı</button>
-              <button type="button" class="action ${result === 'not_purchased' ? 'selected-red' : 'red'}" data-post-action="not_purchased" data-id="${id}">× Almadı</button>
-              <button type="button" class="action" data-post-action="edit" data-id="${id}">✎ Detay</button>
-            </div></td>
-          </tr>`;
-        }).join('');
-        const districtRows = groupVisitors(visitors, 'district');
-        const neighborhoodRows = groupVisitors(
-          districtFilter ? visitors.filter(c => c.visit.district === districtFilter) : visitors,
-          'neighborhood'
-        );
-        $('districtStats').innerHTML = statsHtml(districtRows, 'district');
-        $('neighborhoodStats').innerHTML = statsHtml(neighborhoodRows, 'neighborhood');
-      }
-      function groupVisitors(list, mode) {
-        const groups = new Map();
-        list.forEach(c => {
-          const district = String(c.visit.district || '').trim() || 'Belirtilmedi';
-          const neighborhood = String(c.visit.neighborhood || '').trim() || 'Belirtilmedi';
-          const key = mode === 'district' ? district.toLocaleLowerCase('tr-TR') : `${district.toLocaleLowerCase('tr-TR')}|${neighborhood.toLocaleLowerCase('tr-TR')}`;
-          const label = mode === 'district' ? district : neighborhood;
-          if (!groups.has(key)) groups.set(key, { label, district, total: 0, sold: 0, notSold: 0 });
-          const group = groups.get(key);
-          group.total++;
-          if (getOutcome(c) === 'purchased') group.sold++;
-          if (getOutcome(c) === 'not_purchased') group.notSold++;
-        });
-        return [...groups.values()].sort((a, b) => (b.sold + b.notSold) - (a.sold + a.notSold) || b.total - a.total || a.label.localeCompare(b.label, 'tr'));
-      }
-      function statsHtml(rows, mode) {
-        if (!rows.length) return '<div class="analytics-empty">Henüz analiz edilecek ziyaret kaydı yok.</div>';
-        return `<div class="table-wrap"><table class="insights-table"><thead><tr><th>${mode === 'district' ? 'İlçe' : 'Mahalle'}</th><th class="num">Gelen</th><th class="num">Aldı</th><th class="num">Almadı</th><th>Dönüşüm</th></tr></thead><tbody>${rows.map(group => {
-          const decided = group.sold + group.notSold;
-          const rate = decided ? Math.round(group.sold / decided * 100) : null;
-          const label = mode === 'district' ? escapeHtml(group.label) : `${escapeHtml(group.label)}<div class="mini">${escapeHtml(group.district)}</div>`;
-          return `<tr><td>${label}</td><td class="num">${group.total}</td><td class="num" style="color:#3a8051;font-weight:700">${group.sold}</td><td class="num" style="color:#bb6660;font-weight:700">${group.notSold}</td><td><span class="conversion">${rate === null ? '—' : rate + '%'}</span>${rate === null ? '' : `<span class="rate-track"><i style="width:${rate}%"></i></span>`}</td></tr>`;
-        }).join('')}</tbody></table></div>`;
-      }
-
-      function showOverlay(id) {
-        $(id).classList.remove('hidden');
-        document.body.classList.add('modal-open');
-      }
-      function syncBodyLock() {
-        document.body.classList.toggle('modal-open', !!document.querySelector('.overlay:not(.hidden)'));
-      }
-      function hideOverlay(id) {
-        if (id === 'confirmOverlay') { finishConfirm(false); return; }
-        $(id).classList.add('hidden');
-        if (id === 'customerOverlay') selectedId = null;
-        if (id === 'postOverlay') selectedPostId = null;
-        syncBodyLock();
-      }
-      function askConfirm(message, label) {
-        return new Promise(resolve => {
-          if (confirmResolve) confirmResolve(false);
-          confirmResolve = resolve;
-          $('confirmText').textContent = message;
-          $('confirmOk').textContent = label || 'Onayla';
-          showOverlay('confirmOverlay');
-          $('confirmOk').focus();
-        });
-      }
-      function finishConfirm(value) {
-        const resolve = confirmResolve;
-        confirmResolve = null;
-        $('confirmOverlay').classList.add('hidden');
-        syncBodyLock();
-        if (resolve) resolve(value);
-      }
-
-      function openCustomer(id, defaultStatus) {
-        const c = getCustomer(id);
-        if (!c) return;
-        selectedId = id;
-        $('customerModalPhone').innerHTML = `${escapeHtml(prettyPhone(c.phone))} · <a href="tel:${escapeHtml(c.phone)}">Ara</a> · <a href="https://wa.me/${c.phone.replace(/\D/g, '')}" target="_blank" rel="noopener noreferrer">WhatsApp</a>`;
-        $('cName').value = c.name || '';
-        $('cStatus').value = defaultStatus || c.status;
-        $('cNote').value = c.note || '';
-        $('cDate').value = c.appointment ? c.appointment.date : dateKey(new Date());
-        $('cTime').value = c.appointment ? c.appointment.time : '14:00';
-        $('cService').value = c.appointment ? c.appointment.service : '';
-        $('appointmentFields').classList.toggle('hidden', $('cStatus').value !== 'booked');
-        showOverlay('customerOverlay');
-        if (!window.matchMedia('(pointer:coarse)').matches) $('cName').focus();
-      }
-      async function saveCustomer(event) {
-        event.preventDefault();
-        const c = getCustomer(selectedId);
-        if (!c) { hideOverlay('customerOverlay'); return; }
-        const status = $('cStatus').value;
-        if (!Object.hasOwn(statusNames, status)) return;
-        if (status === 'booked' && (!$('cDate').value || !$('cTime').value)) {
-          notify('Randevu tarihi ve saati zorunludur.');
-          return;
-        }
-        c.name = $('cName').value.trim();
-        c.note = $('cNote').value.trim();
-        c.status = status;
-        if (status === 'booked') {
-          c.appointment = { date: $('cDate').value, time: $('cTime').value, service: $('cService').value.trim() };
-          c.noShow = false;
-          c.everCalled = true;
-          weekStart = monday(parseKey(c.appointment.date));
-          selectedDay = c.appointment.date;
-        } else {
-          c.appointment = null;
-          c.noShow = false;
-          if (status !== 'new') c.everCalled = true;
-        }
-        c.updatedAt = nowIso();
-        if (!(await persist())) return;
-        hideOverlay('customerOverlay');
-        render();
-        notify(status === 'booked' ? 'Randevu takvime kaydedildi.' : 'Müşteri bilgileri kaydedildi.');
-      }
-      async function deleteCustomer() {
-        const c = getCustomer(selectedId);
-        if (!c) return;
-        if (!(await askConfirm(`${prettyPhone(c.phone)} numaralı müşteri ve bağlı randevu/ziyaret kayıtları silinsin mi?`, 'Kaydı sil'))) return;
-        customers = customers.filter(item => item.id !== c.id);
-        if (!(await persist())) return;
-        hideOverlay('customerOverlay');
-        render();
-        notify('Müşteri ve bağlı kayıtları silindi.');
-      }
-      async function addNumbers(input, source) {
-        const raw = typeof input === 'string' ? input : $('bulkInput').value;
-        if (!raw.trim()) { notify('Önce telefon numaralarını yazın.'); $('bulkInput').focus(); return; }
-        const { found, invalid } = extractPhones(raw);
-        const known = new Set(customers.map(c => c.phone));
-        let added = 0;
-        let duplicate = 0;
-        for (const phone of found) {
-          if (known.has(phone)) { duplicate++; continue; }
-          known.add(phone);
-          const stamp = nowIso();
-          customers.push(cleanCustomer({
-            id: makeId(), phone, name: '', status: 'new', note: '',
-            source: source || 'Manuel', createdAt: stamp, updatedAt: stamp
-          }));
-          added++;
-        }
-        if (!added && !duplicate) {
-          notify(`Geçerli telefon numarası bulunamadı${invalid ? ` · ${invalid} geçersiz satır` : ''}. Örnek: 0555 123 45 67`);
-          return;
-        }
-        if (added && !(await persist())) return;
-        if (source !== 'WhatsApp (pano)') $('bulkInput').value = '';
-        if (currentView !== 'dashboard' && currentView !== 'new') currentView = 'dashboard';
-        $('searchInput').value = '';
-        render();
-        notify(`${added} numara eklendi${duplicate ? ` · ${duplicate} tekrar atlandı` : ''}${invalid ? ` · ${invalid} geçersiz numara` : ''}.`);
-      }
-      async function pasteWhatsAppNumbers() {
-        try {
-          if (!navigator.clipboard || typeof navigator.clipboard.readText !== 'function') throw new Error('Pano erişimi desteklenmiyor.');
-          const text = await navigator.clipboard.readText();
-          if (!text.trim()) { notify('Pano boş. Önce WhatsApp mesajını veya numaraları kopyalayın.'); return; }
-          await addNumbers(text, 'WhatsApp (pano)');
-        } catch (error) {
-          $('bulkInput').focus();
-          notify('Pano okunamadı. Mesajı kutuya yapıştırıp “Numaraları Ekle”ye basın.');
-        }
-      }
-      async function markCall(c, result) {
-        c.status = result;
-        c.everCalled = true;
-        c.callCount = (Number(c.callCount) || 0) + 1;
-        c.lastCallAt = nowIso();
-        c.lastCallResult = result;
-        c.appointment = null;
-        c.noShow = false;
-        c.updatedAt = nowIso();
-        if (!(await persist())) return;
-        render();
-        if (result === 'contacted') {
-          openCustomer(c.id);
-          notify('Görüşülenlere taşındı. İsterseniz not veya randevu ekleyin.');
-        } else notify('Numara Cevapsız Aramalara taşındı.');
-      }
-      async function setRetry(c) {
-        c.status = 'new';
-        c.noShow = false;
-        c.updatedAt = nowIso();
-        if (!(await persist())) return;
-        render();
-        notify('Numara Aranacaklar listesine geri alındı.');
-      }
-      async function markArrived(c) {
-        if (!hasVisit(c)) {
-          c.visit = {
-            arrived: true, date: dateKey(new Date()), outcome: 'pending',
-            gender: '', age: '', district: '', neighborhood: '',
-            service: c.appointment ? c.appointment.service : '', note: ''
-          };
-        }
-        if (c.status === 'new' || c.status === 'missed') {
-          c.status = 'contacted';
-          c.everCalled = true;
-        }
-        c.noShow = false;
-        c.updatedAt = nowIso();
-        if (!(await persist())) return;
-        currentView = 'post';
-        render();
-        openPost(c.id);
-        notify('Müşteri Post-Procedure bölümüne eklendi.');
-      }
-      async function markNoShow(c) {
-        if (!isBooked(c) || hasVisit(c)) return;
-        if (!(await askConfirm(`${prettyPhone(c.phone)} numaralı müşteri randevuya gelmedi olarak işaretlensin mi?`, 'Gelmedi olarak işaretle'))) return;
-        c.noShow = true;
-        c.updatedAt = nowIso();
-        if (!(await persist())) return;
-        render();
-        notify('Randevu gelmedi olarak işaretlendi.');
-      }
-      function runRowAction(id, action) {
-        const c = getCustomer(id);
-        if (!c) return;
-        if (action === 'edit') openCustomer(id);
-        else if (action === 'missed' || action === 'contacted') markCall(c, action);
-        else if (action === 'retry') setRetry(c);
-        else if (action === 'book') openCustomer(id, 'booked');
-        else if (action === 'arrived') markArrived(c);
-        else if (action === 'post') { currentView = 'post'; render(); openPost(id); }
-        else if (action === 'noShow') markNoShow(c);
-      }
-
-      function openChoose(action) {
-        if (!customers.length) { notify('Önce müşteri numarası ekleyin.'); return; }
-        const list = action === 'arrived' ? customers.filter(c => !hasVisit(c)) : customers;
-        if (!list.length) { notify('Tüm müşteriler zaten Post-Procedure listesinde.'); return; }
-        chosenAction = action;
-        $('chooseTitle').textContent = action === 'arrived' ? 'Görüşmeye Gelen Müşteri' : 'Randevu Oluştur';
-        $('chooseDescription').textContent = action === 'arrived'
-          ? 'Gelen müşteriyi seçerek Post-Procedure bölümüne ekleyin.'
-          : 'Randevu oluşturulacak müşteriyi seçin.';
-        $('chooseCustomer').innerHTML = list.slice().sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)))
-          .map(c => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name ? c.name + ' · ' + prettyPhone(c.phone) : prettyPhone(c.phone))} · ${escapeHtml(statusNames[c.status])}</option>`).join('');
-        showOverlay('chooseOverlay');
-      }
-      function chooseCustomer() {
-        const c = getCustomer($('chooseCustomer').value);
-        if (!c) return;
-        hideOverlay('chooseOverlay');
-        if (chosenAction === 'arrived') markArrived(c);
-        else openCustomer(c.id, 'booked');
-      }
-
-      function openPost(id, preferredResult) {
-        const c = getCustomer(id);
-        if (!c) return;
-        if (!hasVisit(c)) {
-          c.visit = { arrived: true, date: dateKey(new Date()), outcome: 'pending', gender: '', age: '', district: '', neighborhood: '', service: '', note: '' };
-        }
-        selectedPostId = id;
-        const v = c.visit;
-        selectedOutcome = Object.hasOwn(outcomeNames, preferredResult) ? preferredResult : getOutcome(c);
-        $('postModalPhone').textContent = `${c.name ? c.name + ' · ' : ''}${prettyPhone(c.phone)}`;
-        $('postVisitDate').value = v.date || dateKey(new Date());
-        $('postGender').value = v.gender || '';
-        $('postAge').value = v.age || '';
-        $('postDistrict').value = v.district || '';
-        $('postNeighborhood').value = v.neighborhood || '';
-        $('postService').value = v.service || (c.appointment ? c.appointment.service : '');
-        $('postNote').value = v.note || '';
-        updateOutcomeButtons();
-        showOverlay('postOverlay');
-      }
-      function updateOutcomeButtons() {
-        document.querySelectorAll('[data-outcome]').forEach(button => {
-          const active = button.dataset.outcome === selectedOutcome;
-          button.classList.toggle('active-purchased', active && selectedOutcome === 'purchased');
-          button.classList.toggle('active-not_purchased', active && selectedOutcome === 'not_purchased');
-          button.classList.toggle('active-pending', active && selectedOutcome === 'pending');
-          button.setAttribute('aria-pressed', String(active));
-        });
-        $('postDetails').classList.toggle('hidden', selectedOutcome === 'pending');
-      }
-      async function savePost(event) {
-        event.preventDefault();
-        const c = getCustomer(selectedPostId);
-        if (!c || !hasVisit(c)) { hideOverlay('postOverlay'); return; }
-        if (!$('postVisitDate').value) { notify('Lütfen geliş tarihini seçin.'); return; }
-        const age = $('postAge').value.trim();
-        if (age && (!Number.isInteger(Number(age)) || Number(age) < 1 || Number(age) > 110)) {
-          notify('Yaş 1–110 arasında tam sayı olmalı.');
-          return;
-        }
-        const v = c.visit;
-        v.date = $('postVisitDate').value;
-        v.outcome = selectedOutcome;
-        if (selectedOutcome !== 'pending') {
-          v.gender = $('postGender').value;
-          v.age = age;
-          v.district = $('postDistrict').value.trim().replace(/\s+/g, ' ');
-          v.neighborhood = $('postNeighborhood').value.trim().replace(/\s+/g, ' ');
-          v.service = $('postService').value.trim();
-          v.note = $('postNote').value.trim();
-        }
-        c.updatedAt = nowIso();
-        if (!(await persist())) return;
-        hideOverlay('postOverlay');
-        render();
-        notify(`Post-Procedure sonucu kaydedildi: ${outcomeNames[selectedOutcome]}.`);
-      }
-      async function removeVisit() {
-        const c = getCustomer(selectedPostId);
-        if (!c || !hasVisit(c)) return;
-        if (!(await askConfirm('Müşterinin geliş ve işlem sonucu kaydı kaldırılsın mı?', 'Kaydı kaldır'))) return;
-        c.visit = null;
-        c.updatedAt = nowIso();
-        if (!(await persist())) return;
-        hideOverlay('postOverlay');
-        render();
-        notify('Geliş kaydı kaldırıldı.');
-      }
-
-      function csvSafe(value) {
-        const text = String(value ?? '');
-        return /^[=+\-@\t\r]/.test(text) ? "'" + text : text;
-      }
-      function downloadBlob(content, type, filename) {
-        const blob = new Blob([content], { type });
-        if (window.navigator && typeof window.navigator.msSaveOrOpenBlob === 'function') {
-          window.navigator.msSaveOrOpenBlob(blob, filename);
-          return;
-        }
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = filename;
-        link.rel = 'noopener';
-        link.style.display = 'none';
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 10000);
-      }
-      function exportCSV() {
-        if (!customers.length) { notify('Dışa aktarılacak kayıt yok.'); return; }
-        const headers = [
-          'Telefon', 'Ad Soyad', 'Arama Durumu', 'Arandı mı', 'Arama Sayısı',
-          'Görüşme Notu', 'Randevu Tarihi', 'Randevu Saati', 'Hizmet',
-          'Randevuya Gelmedi', 'Görüşmeye Geldi', 'Geliş Tarihi', 'İşlem Sonucu',
-          'Cinsiyet', 'Yaş', 'İlçe', 'Mahalle', 'Ziyaret Notu', 'Kaynak', 'Kayıt Tarihi'
-        ];
-        const rows = customers.map(c => {
-          const a = c.appointment || {};
-          const v = c.visit || {};
-          return [
-            prettyPhone(c.phone), c.name, statusNames[c.status], c.everCalled ? 'Evet' : 'Hayır',
-            c.callCount, c.note, a.date || '', a.time || '', a.service || '', c.noShow ? 'Evet' : 'Hayır',
-            hasVisit(c) ? 'Evet' : 'Hayır', v.date || '', hasVisit(c) ? outcomeNames[getOutcome(c)] : '',
-            v.gender || '', v.age || '', v.district || '', v.neighborhood || '', v.note || '',
-            c.source || '', c.createdAt
-          ];
-        });
-        const csv = '\uFEFF' + [headers, ...rows]
-          .map(row => row.map(value => '"' + csvSafe(value).replace(/"/g, '""') + '"').join(';'))
-          .join('\r\n');
-        try {
-          downloadBlob(csv, 'text/csv;charset=utf-8', `salvia-beauty-musteriler-${dateKey(new Date())}.csv`);
-          notify(`${customers.length} kayıt CSV olarak indirildi.`);
-        } catch (error) { notify('CSV indirilemedi: ' + error.message); }
-      }
-      function exportBackup() {
-        const json = JSON.stringify({ app: 'Salvia Beauty CRM', version: 1, exportedAt: nowIso(), customers }, null, 2);
-        try {
-          downloadBlob(json, 'application/json;charset=utf-8', `salvia-beauty-yedek-${dateKey(new Date())}.json`);
-          notify('JSON yedeği indirildi. Güvenli yerde saklayın.');
-        } catch (error) { notify('Yedek indirilemedi: ' + error.message); }
-      }
-      function parseCSV(text) {
-        const source = String(text || '').replace(/^\uFEFF/, '');
-        const firstLine = source.split(/\r?\n/, 1)[0] || '';
-        const delimiter = (firstLine.match(/;/g) || []).length > (firstLine.match(/,/g) || []).length ? ';' : ',';
-        const rows = [];
-        let row = [];
-        let field = '';
-        let quoted = false;
-        for (let i = 0; i < source.length; i++) {
-          const ch = source[i];
-          if (ch === '"') {
-            if (quoted && source[i + 1] === '"') { field += '"'; i++; }
-            else quoted = !quoted;
-          } else if (ch === delimiter && !quoted) {
-            row.push(field); field = '';
-          } else if ((ch === '\n' || ch === '\r') && !quoted) {
-            if (ch === '\r' && source[i + 1] === '\n') i++;
-            row.push(field);
-            if (row.some(value => value.trim())) rows.push(row);
-            row = []; field = '';
-          } else field += ch;
-        }
-        row.push(field);
-        if (row.some(value => value.trim())) rows.push(row);
-        return rows;
-      }
-      function importCSV(text) {
-        const rows = parseCSV(text);
-        if (rows.length < 2) throw new Error('CSV içinde müşteri satırı bulunamadı.');
-        const headers = rows.shift().map(value => value.trim().toLocaleLowerCase('tr-TR'));
-        const index = name => headers.indexOf(name.toLocaleLowerCase('tr-TR'));
-        const value = (row, name) => {
-          const i = index(name);
-          return i < 0 ? '' : String(row[i] || '').trim().replace(/^'(?=[=+\-@])/, '');
-        };
-        if (index('Telefon') < 0) throw new Error('CSV Telefon sütunu içermiyor.');
-        return uniqueCustomers(rows.map(row => {
-          const phone = normalizePhone(value(row, 'Telefon'));
-          if (!phone) return null;
-          const rawStatus = value(row, 'Arama Durumu') || value(row, 'Durum');
-          const status = rawStatus.startsWith('Randevu') ? 'booked'
-            : rawStatus.startsWith('Cevapsız') ? 'missed'
-            : rawStatus.startsWith('Görüşüldü') ? 'contacted' : 'new';
-          const visited = value(row, 'Görüşmeye Geldi') === 'Evet';
-          const outcomeText = value(row, 'İşlem Sonucu');
-          const outcome = outcomeText.includes('aldı') && !outcomeText.includes('almadı') ? 'purchased'
-            : outcomeText.includes('almadı') ? 'not_purchased' : 'pending';
-          const appointment = value(row, 'Randevu Tarihi') && value(row, 'Randevu Saati')
-            ? { date: value(row, 'Randevu Tarihi'), time: value(row, 'Randevu Saati'), service: value(row, 'Hizmet') }
-            : null;
-          const visit = visited ? {
-            arrived: true, date: value(row, 'Geliş Tarihi') || dateKey(new Date()), outcome,
-            gender: value(row, 'Cinsiyet'), age: value(row, 'Yaş'), district: value(row, 'İlçe'),
-            neighborhood: value(row, 'Mahalle'), service: value(row, 'Hizmet'), note: value(row, 'Ziyaret Notu')
-          } : null;
-          return {
-            id: makeId(), phone, name: value(row, 'Ad Soyad'), status,
-            note: value(row, 'Görüşme Notu'), appointment, visit,
-            noShow: value(row, 'Randevuya Gelmedi') === 'Evet',
-            everCalled: value(row, 'Arandı mı') ? value(row, 'Arandı mı') === 'Evet' : status !== 'new',
-            callCount: Number(value(row, 'Arama Sayısı')) || 0,
-            source: value(row, 'Kaynak') || 'İçe aktarım',
-            createdAt: value(row, 'Kayıt Tarihi') || nowIso(), updatedAt: nowIso()
-          };
-        }));
-      }
-      async function importBackup(file) {
-        if (!file) return;
-        try {
-          const contents = typeof file.text === 'function'
-            ? await file.text()
-            : await new Promise((resolve, reject) => {
-                const reader = new FileReader();
-                reader.onload = () => resolve(String(reader.result || ''));
-                reader.onerror = () => reject(reader.error || new Error('Dosya okunamadı.'));
-                reader.readAsText(file);
-              });
-          let imported;
-          if (/\.csv$/i.test(file.name) || /csv/i.test(file.type)) imported = importCSV(contents);
-          else {
-            const parsed = JSON.parse(contents);
-            const list = Array.isArray(parsed) ? parsed : parsed && parsed.customers;
-            if (!Array.isArray(list)) throw new Error('Beklenen müşteri listesi bulunamadı.');
-            imported = uniqueCustomers(list);
-          }
-          if (!imported.length) throw new Error('İçe aktarılacak geçerli telefon numarası bulunamadı.');
-          if (!(await askConfirm(`Dosyadan ${imported.length} geçerli kayıt okundu. Eşleşen numaralar güncellenecek, yeniler eklenecek. Devam edilsin mi?`, 'İçe aktar'))) return;
-          const byPhone = new Map(customers.map((c, i) => [c.phone, i]));
-          let added = 0;
-          let updated = 0;
-          for (const customer of imported) {
-            if (byPhone.has(customer.phone)) {
-              const index = byPhone.get(customer.phone);
-              customers[index] = { ...customer, id: customers[index].id };
-              updated++;
-            } else {
-              byPhone.set(customer.phone, customers.length);
-              customers.push({ ...customer, id: makeId() });
-              added++;
-            }
-          }
-          if (!(await persist())) return;
-          currentView = 'history';
-          render();
-          notify(`Yedek yüklendi: ${added} yeni, ${updated} güncellenen kayıt.`);
-        } catch (error) {
-          notify('Dosya açılamadı: ' + error.message);
-        } finally {
-          $('restoreFile').value = '';
-        }
-      }
-
-      function unlock() {
-        $('loginScreen').classList.add('hidden');
-        $('app').classList.remove('hidden');
-      }
-      $('loginForm').addEventListener('submit', event => {
-        event.preventDefault();
-        if ($('passwordInput').value === APP_PASSWORD) {
-          try { sessionStorage.setItem(SESSION_KEY, '1'); } catch (_) {}
-          $('loginError').textContent = '';
-          $('passwordInput').value = '';
-          unlock();
-        } else {
-          $('loginError').textContent = 'Şifre doğru değil. Tekrar deneyin.';
-          $('passwordInput').focus();
-          $('passwordInput').select();
-        }
-      });
-      $('logoutBtn').addEventListener('click', () => {
-        try { sessionStorage.removeItem(SESSION_KEY); } catch (_) {}
-        $('app').classList.add('hidden');
-        $('loginScreen').classList.remove('hidden');
-        $('passwordInput').focus();
-      });
-      try {
-        if (sessionStorage.getItem(SESSION_KEY) === '1') unlock();
-        else $('passwordInput').focus();
-      } catch (_) { $('passwordInput').focus(); }
-
-      $('addBtn').addEventListener('click', () => addNumbers());
-      $('bulkInput').addEventListener('keydown', event => {
-        if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) {
-          event.preventDefault();
-          addNumbers();
-        }
-      });
-      $('waClipboardBtn').addEventListener('click', pasteWhatsAppNumbers);
-      $('exportBtn').addEventListener('click', exportCSV);
-      $('backupBtn').addEventListener('click', exportBackup);
-      $('backupTopBtn').addEventListener('click', exportBackup);
-      $('restoreBtn').addEventListener('click', () => $('restoreFile').click());
-      $('restoreTopBtn').addEventListener('click', () => $('restoreFile').click());
-      $('restoreFile').addEventListener('change', event => importBackup(event.target.files && event.target.files[0]));
-      $('newAppointmentBtn').addEventListener('click', () => openChoose('appointment'));
-      $('customerForm').addEventListener('submit', saveCustomer);
-      $('postForm').addEventListener('submit', savePost);
-      $('deleteCustomer').addEventListener('click', deleteCustomer);
-      $('removeVisit').addEventListener('click', removeVisit);
-      $('cStatus').addEventListener('change', () => $('appointmentFields').classList.toggle('hidden', $('cStatus').value !== 'booked'));
-      $('searchInput').addEventListener('input', renderTable);
-      $('postSearch').addEventListener('input', renderPost);
-      $('postOutcomeFilter').addEventListener('change', renderPost);
-      $('districtFilter').addEventListener('change', renderPost);
-      $('chooseConfirm').addEventListener('click', chooseCustomer);
-      $('confirmOk').addEventListener('click', () => finishConfirm(true));
-      $('confirmCancel').addEventListener('click', () => finishConfirm(false));
-
-      document.querySelectorAll('[data-nav]').forEach(button => button.addEventListener('click', () => setView(button.dataset.nav)));
-      document.querySelectorAll('[data-go]').forEach(card => {
-        card.addEventListener('click', () => setView(card.dataset.go));
-        card.addEventListener('keydown', event => {
-          if (event.key === 'Enter' || event.key === ' ') {
-            event.preventDefault();
-            setView(card.dataset.go);
-          }
-        });
-      });
-      document.querySelectorAll('[data-close]').forEach(button => button.addEventListener('click', () => hideOverlay(button.dataset.close)));
-      document.querySelectorAll('.overlay').forEach(overlay => overlay.addEventListener('click', event => {
-        if (event.target === overlay) hideOverlay(overlay.id);
-      }));
-      document.addEventListener('keydown', event => {
-        if (event.key === 'Escape') {
-          const overlays = [...document.querySelectorAll('.overlay:not(.hidden)')];
-          if (overlays.length) hideOverlay(overlays[overlays.length - 1].id);
-        }
-      });
-      document.querySelectorAll('[data-outcome]').forEach(button => button.addEventListener('click', () => {
-        selectedOutcome = button.dataset.outcome;
-        updateOutcomeButtons();
-      }));
-      $('customerRows').addEventListener('click', event => {
-        const button = event.target.closest('[data-action]');
-        if (button) runRowAction(button.dataset.id, button.dataset.action);
-      });
-      $('postRows').addEventListener('click', event => {
-        const button = event.target.closest('[data-post-action]');
-        if (button) openPost(button.dataset.id, button.dataset.postAction === 'edit' ? null : button.dataset.postAction);
-      });
-      $('prevWeek').addEventListener('click', () => { weekStart = addDays(weekStart, -7); selectedDay = null; renderCalendar(); });
-      $('nextWeek').addEventListener('click', () => { weekStart = addDays(weekStart, 7); selectedDay = null; renderCalendar(); });
-      $('todayWeek').addEventListener('click', () => { weekStart = monday(new Date()); selectedDay = dateKey(new Date()); renderCalendar(); });
-      $('weekStrip').addEventListener('click', event => {
-        const button = event.target.closest('[data-date]');
-        if (button) {
-          selectedDay = selectedDay === button.dataset.date ? null : button.dataset.date;
-          renderCalendar();
-        }
-      });
-      $('appointmentList').addEventListener('click', event => {
-        const button = event.target.closest('[data-cal-action]');
-        if (!button) return;
-        const c = getCustomer(button.dataset.id);
-        if (!c) return;
-        if (button.dataset.calAction === 'arrived') markArrived(c);
-        else if (button.dataset.calAction === 'noShow') markNoShow(c);
-        else openCustomer(c.id);
-      });
-
-      /* Arayüz ve giriş, veritabanı açılışını beklemeden kullanılabilir. */
+    function setPreset(preset, base) {
+      const d = base || new Date();
+      range.preset = preset;
+      if (preset === 'month' || preset === 'last') {
+        const m = preset === 'last' ? -1 : 0;
+        range.from = dateKey(new Date(d.getFullYear(), d.getMonth() + m, 1));
+        range.to = dateKey(new Date(d.getFullYear(), d.getMonth() + m + 1, 0));
+      } else if (preset === 'year') { range.from = `${d.getFullYear()}-01-01`; range.to = `${d.getFullYear()}-12-31`; }
+      else if (preset === 'all') { range.from = ''; range.to = ''; }
+    }
+    function showMonth(year, month) {
+      const n = new Date();
+      setPreset('month', new Date(year, month, 1));
+      if (year !== n.getFullYear() || month !== n.getMonth()) range.preset = 'custom';
       render();
-      initStorage();
-      window.addEventListener('error', event => console.error('Salvia panel hatası:', event.message));
-      window.addEventListener('unhandledrejection', event => {
-        console.error('Salvia işlemi tamamlanamadı:', event.reason);
-        notify('Bir işlem tamamlanamadı. Depolama izinlerini kontrol edip JSON yedeği alın.');
+    }
+    function scheduleRender() { clearTimeout(renderTimer); renderTimer = setTimeout(render, 30); }
+    function setView(v) {
+      if (!VIEWS[v]) return;
+      if (v !== view) { $('searchInput').value = ''; $('postSearch').value = ''; }
+      view = v;
+      history.replaceState(null, '', location.pathname + location.search + '#' + v);
+      render();
+      window.scrollTo(0, 0);
+    }
+    function render() {
+      clearTimeout(renderTimer);
+      const all = customers(), count = s => all.filter(c => c.status === s).length;
+      $('nNew').textContent = count('new'); $('nMissed').textContent = count('missed'); $('nRetry').textContent = count('retry');
+      $('nContacted').textContent = count('contacted'); $('nBooked').textContent = count('booked'); $('nHistory').textContent = all.length; $('nPost').textContent = data.visits.size;
+      document.querySelectorAll('[data-nav]').forEach(b => {
+        const on = b.dataset.nav === view;
+        b.classList.toggle('active', on);
+        if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
       });
-    })();
+      $('pageTitle').textContent = VIEWS[view][0]; $('pageSubtitle').textContent = VIEWS[view][1];
+      const crm = ['new', 'missed', 'retry', 'contacted', 'booked', 'history'].includes(view);
+      $('crmView').classList.toggle('hidden', !crm);
+      ['summary', 'post', 'budget', 'data'].forEach(v => $(v + 'View').classList.toggle('hidden', view !== v));
+      $('rangeBar').classList.toggle('hidden', view !== 'summary' && view !== 'budget');
+      $('rPreset').value = range.preset; $('rFrom').value = range.from; $('rTo').value = range.to;
+      renderSync(); renderBackupBanner();
+      if (crm) { renderCustomers(); renderCalendar(); }
+      else if (view === 'summary') renderSummary();
+      else if (view === 'post') renderPost();
+      else if (view === 'budget') renderBudget();
+      else renderData();
+    }
+    function renderSync() {
+      const el = $('syncState');
+      let text = '✓ Tüm cihazlarla eşit', level = '';
+      if (store && store.demo) { text = 'Örnek mod: buradaki kayıtlar gerçek değildir ve sayfa kapanınca silinir.'; level = 'warning'; }
+      else if (sync.error) { text = '⚠ Bulut bağlantısı durdu: ' + sync.error + ' Sayfayı yenileyin.'; level = 'error'; }
+      else if (!navigator.onLine) { text = '⚠ İnternet yok. Değişiklikler bu cihazda saklanır, bağlantı gelince gönderilir.'; level = 'warning'; }
+      else if (!sync.ready) { text = 'Bulutla eşitleniyor…'; level = 'warning'; }
+      else if (sync.pending) { text = 'Kaydediliyor…'; level = 'warning'; }
+      el.textContent = text; el.className = 'local-db-state' + (level ? ' ' + level : '');
+    }
+
+    /* ---------- Müşteri listeleri ---------- */
+    function matches(text, query) {
+      if (!query) return true;
+      if (lower(text).includes(query)) return true;
+      const digits = query.replace(/\D/g, '');
+      return digits.length >= 3 && String(text).replace(/\D/g, '').includes(digits);
+    }
+    function callLog(c, removable) {
+      const calls = callsOf(c), old = Number(c.oldCalls) || 0;
+      if (!calls.length && !old) return '<span class="mini">Henüz aranmadı</span>';
+      return `<ul class="call-log">${old ? `<li>${old === 1 ? '1. arama' : `1–${old}. aramalar`} · eski sürümde tarihi tutulmamış</li>` : ''}${calls.map((x, i) =>
+        `<li class="${esc(x.result)}">${removable ? `<button type="button" data-del-call="${esc(x.id)}" aria-label="Aramayı sil">Sil</button>` : ''}<b>${old + i + 1}. arama</b> · ${esc(showDateTime(x.at))}<br>${esc((RESULTS[x.result] || '').slice(2))}${CALLERS[x.by] ? ' · Arayan: ' + CALLERS[x.by] : ''}${x.note ? `<br>${esc(x.note)}` : ''}</li>`).join('')}</ul>`;
+    }
+    const contactLinks = c => `<a class="action" href="tel:${esc(c.phone)}">☎ Ara</a><a class="action" href="https://wa.me/${phoneId(c.phone)}" target="_blank" rel="noopener noreferrer">◉ WP</a>`;
+    function rowActions(c) {
+      const b = (act, text, cls) => `<button type="button" class="action ${cls || ''}" data-action="${act}" data-id="${esc(c.id)}">${text}</button>`;
+      const edit = b('edit', '✎ Detay');
+      if (['new', 'missed', 'retry'].includes(c.status)) return contactLinks(c) + b('call:missed', '× Ulaşılamadı', 'red') + b('call:retry', '↻ Tekrar ara') + b('call:contacted', '✓ Görüşüldü', 'green') + edit;
+      if (c.status === 'booked') return contactLinks(c) + b('arrived', '✓ Geldi', 'green') + b('noshow', '× Gelmedi', 'red') + b('call:contacted', '＋ Arama') + edit;
+      return contactLinks(c) + b('book', '＋ Randevu', 'blue') + b('arrived', '✓ Geldi', 'green') + b('call:contacted', '＋ Arama') + edit;
+    }
+    function renderCustomers() {
+      $('intakePanel').classList.toggle('hidden', view !== 'new');
+      $('bookedSegments').classList.toggle('hidden', view !== 'booked');
+      const noshows = customers().filter(c => c.status === 'noshow').length;
+      document.querySelectorAll('[data-booked]').forEach(b => {
+        b.classList.toggle('active', b.dataset.booked === bookedTab);
+        if (b.dataset.booked === 'noshow') b.textContent = `Gelmeyenler (${noshows})`;
+      });
+      const wanted = view === 'booked' && bookedTab === 'noshow' ? 'noshow' : view;
+      const query = lower($('searchInput').value.trim());
+      const appt = c => c.appointment ? c.appointment.date + c.appointment.time : '9';
+      const list = customers().filter(c => (view === 'history' || c.status === wanted) && matches([c.name, c.phone, showPhone(c.phone), c.note, c.foundVia, ...callsOf(c).map(x => x.note)].join(' '), query))
+        .sort((a, b) => wanted === 'booked' ? appt(a).localeCompare(appt(b))
+          : wanted === 'retry' ? String(a.callbackAt || '9').localeCompare(String(b.callbackAt || '9'))
+          : wanted === 'missed' ? lastCallAt(b).localeCompare(lastCallAt(a))
+          : String(b.createdAt).localeCompare(String(a.createdAt)));
+      $('listTitle').textContent = `${wanted === 'noshow' ? 'Randevuya Gelmeyenler' : VIEWS[view][0]} (${list.length})`;
+      $('listEmpty').textContent = query ? 'Aramanızla eşleşen kayıt yok.' : 'Bu listede kayıt yok.';
+      $('listEmpty').classList.toggle('hidden', list.length > 0);
+      $('customerRows').innerHTML = list.map(c => {
+        const late = activeBooking(c) && c.appointment.date < today();
+        const booking = c.appointment ? `<div class="mini">📅 ${esc(showDate(c.appointment.date))} · ${esc(c.appointment.time)}${c.appointment.service ? ' · ' + esc(c.appointment.service) : ''}${late ? ' · <span class="neg">tarihi geçti, sonucu girin</span>' : ''}</div>` : '';
+        const callback = c.status === 'retry' && c.callbackAt ? `<div class="mini ${c.callbackAt <= today() ? 'neg' : ''}">Aranacağı gün: ${esc(showDate(c.callbackAt))}</div>` : '';
+        const vs = visitsOf(c.id);
+        return `<tr>
+          <td data-label="Müşteri"><div class="phone">${esc(showPhone(c.phone))}</div><div class="mini">${esc(c.name || 'İsim girilmedi')}</div><div class="mini">Kayıt: ${esc(showDateTime(c.createdAt))}</div>${c.foundVia ? `<div class="mini">${esc(c.foundVia)}</div>` : ''}</td>
+          <td data-label="Durum / Not"><span class="pill ${esc(c.status)}">${esc(STATUS[c.status] || '')}</span>${vs.length ? `<div class="mini">${vs.length} görüşme · son: ${esc(OUTCOMES[vs[0].outcome])}</div>` : ''}${callback}${booking}${c.note ? `<div class="truncate-note" style="margin-top:5px">${esc(c.note.length > 120 ? c.note.slice(0, 120) + '…' : c.note)}</div>` : ''}</td>
+          <td data-label="Aramalar">${callLog(c)}</td>
+          <td data-label="İşlemler"><div class="row-actions">${rowActions(c)}</div></td></tr>`;
+      }).join('');
+    }
+    function renderCalendar() {
+      const start = dateKey(weekStart), end = dateKey(addDays(weekStart, 6));
+      if (selectedDay && (selectedDay < start || selectedDay > end)) selectedDay = null;
+      const active = customers().filter(activeBooking);
+      $('weekLabel').textContent = `${fmtShort.format(weekStart)} – ${fmtShort.format(addDays(weekStart, 6))}`;
+      $('weekStrip').innerHTML = weekdays.map((name, i) => {
+        const d = addDays(weekStart, i), key = dateKey(d), n = active.filter(c => c.appointment.date === key).length;
+        return `<button type="button" class="day ${key === today() ? 'today' : ''} ${key === selectedDay ? 'selected' : ''}" data-date="${key}" aria-pressed="${key === selectedDay}" aria-label="${esc(showDate(key))}, ${n} randevu"><small>${name}</small><b>${d.getDate()}</b>${n ? '<i></i>' : ''}</button>`;
+      }).join('');
+      const key = c => c.appointment.date + c.appointment.time;
+      const items = active.filter(c => selectedDay ? c.appointment.date === selectedDay : c.appointment.date >= start && c.appointment.date <= end).sort((a, b) => key(a).localeCompare(key(b)));
+      $('appointmentList').innerHTML = items.map((c, i) => `${!i || items[i - 1].appointment.date !== c.appointment.date ? `<div class="day-header">${esc(showDate(c.appointment.date))}</div>` : ''}<div class="appointment"><div class="appt-time">${esc(c.appointment.time)}</div><div class="appt-name">${esc(c.name || showPhone(c.phone))}</div><div class="appt-note">${esc(c.appointment.service || 'Güzellik randevusu')}<br>${esc(showPhone(c.phone))}</div><div class="appt-links"><button type="button" data-action="edit" data-id="${esc(c.id)}">Düzenle</button><button type="button" data-action="arrived" data-id="${esc(c.id)}">Geldi ✓</button><button type="button" data-action="noshow" data-id="${esc(c.id)}">Gelmedi</button><a href="tel:${esc(c.phone)}">Ara</a></div></div>`).join('') || '<div class="week-empty">Bu aralıkta aktif randevu yok.</div>';
+    }
+
+    /* ---------- Gelen danışanlar ---------- */
+    const POST_TABS = { purchased: ['İşlem alanlar', isSale], not_purchased: ['İşlem almayanlar', v => v.outcome === 'not_purchased'], pending: ['Sonuç bekleyenler', v => v.outcome === 'pending'], debt: ['Kalan borcu olanlar', v => dueOf(v) > 0], all: ['Tümü', () => true] };
+    function renderPost() {
+      const all = visits(), query = lower($('postSearch').value.trim()), staff = $('postStaff').value;
+      $('postSegments').innerHTML = Object.entries(POST_TABS).map(([k, [name, test]]) => `<button type="button" data-post="${k}" class="${k === postTab ? 'active' : ''}">${name} (${all.filter(test).length})</button>`).join('');
+      const list = all.filter(v => {
+        const c = data.customers.get(v.customerId) || {};
+        return POST_TABS[postTab][1](v) && (!staff || v.staff === staff) && matches([c.name, c.phone, showPhone(c.phone), v.district, v.neighborhood, v.service, v.note].join(' '), query);
+      }).sort((a, b) => String(b.date).localeCompare(String(a.date)) || String(b.updatedAt).localeCompare(String(a.updatedAt)));
+      $('postTitle').textContent = `${POST_TABS[postTab][0]} (${list.length})`;
+      $('postEmpty').textContent = query || staff ? 'Aramanızla eşleşen kayıt yok.' : 'Bu listede kayıt yok.';
+      $('postEmpty').classList.toggle('hidden', list.length > 0);
+      $('postRows').innerHTML = list.map(v => {
+        const c = data.customers.get(v.customerId) || {}, due = dueOf(v);
+        const sale = !isSale(v) ? '—' : missingSaleInfo(v) ? '<span class="pill debt">Fiyat / görüşen eksik</span>'
+          : `<b>${money(v.price)}</b><div class="mini">Ödenen: ${money(paidOf(v))}</div>${due ? `<span class="pill debt">Kalan ${money(due)}</span>` : '<span class="pill purchased">Tamamı ödendi</span>'}`;
+        return `<tr>
+          <td data-label="Müşteri"><div class="phone">${esc(showPhone(c.phone))}</div><div class="mini">${esc(c.name || 'İsim girilmedi')}</div></td>
+          <td data-label="Tarihler">Görüşme: ${esc(showDate(v.date))}${isSale(v) ? `<div class="mini">İşlem: ${esc(showDate(v.procedureDate))}</div>` : ''}</td>
+          <td data-label="Sonuç"><span class="pill ${esc(v.outcome)}">${esc(OUTCOMES[v.outcome])}</span><div class="mini">Görüşen: ${esc(STAFF[v.staff] ? STAFF[v.staff].name : '—')}</div>${v.grade ? `<div class="mini">Portföy: ${esc(v.grade)}</div>` : ''}</td>
+          <td data-label="Danışan bilgisi">${v.age ? esc(v.age) + ' yaş' : 'Yaş —'}<div class="mini">${esc([v.district, v.neighborhood].filter(Boolean).join(' / ') || 'Konum girilmedi')}</div>${v.service ? `<div class="mini">${esc(v.service)}</div>` : ''}</td>
+          <td data-label="Satış / Ödeme">${sale}</td>
+          <td data-label="İşlemler"><div class="row-actions"><button type="button" class="action green" data-visit="${esc(v.id)}">✎ Detay${isSale(v) ? ' / Ödeme / Fotoğraf' : ''}</button>${c.phone ? `<button type="button" class="action blue" data-action="book" data-id="${esc(c.id)}">＋ Randevu</button>` : ''}</div></td></tr>`;
+      }).join('');
+    }
+
+    /* ---------- Özet ve bütçe ---------- */
+    const tile = (label, value, small, cls, go) => `<div class="stat ${cls || ''}"${go ? ` data-go="${go}" role="button" tabindex="0"` : ''}><span class="stat-label">${label}</span><strong>${value}</strong><small>${small || ''}</small></div>`;
+    const table = (head, rows, foot) => rows.length ? `<table class="insights-table"><thead><tr>${head.map((h, i) => `<th class="${i ? 'num' : ''}">${h}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody>${foot ? `<tfoot>${foot}</tfoot>` : ''}</table>` : '<div class="analytics-empty">Bu dönemde kayıt yok.</div>';
+    const cells = (list, attr) => `<tr${attr || ''}>${list.map((x, i) => `<td class="${i ? 'num' : ''}">${x}</td>`).join('')}</tr>`;
+    const netHtml = n => `<span class="${n < 0 ? 'neg' : 'pos'}">${money(n)}</span>`;
+    function moneyTiles(r) {
+      return tile('Toplam Ciro', money(r.revenue), 'Satılan işlemlerin fiyatı') + tile('Tahsil Edilen', money(r.collected), 'Dönemde alınan ödemeler') +
+        tile('Kalan Alacak', money(r.due), 'Dönem satışlarından', r.due ? 'amber' : '') + tile('Verilecek Prim', money(r.premium), 'Satışların %5’i', 'blue') +
+        tile('Giderler', money(r.expense), 'Prim hariç', 'red') + tile('Elinizde Kalan', money(r.net), 'Tahsil edilen − gider − prim', 'net');
+    }
+    function ageGroup(v) {
+      const a = Number(v.age);
+      return !a ? 'Belirtilmedi' : a < 18 ? '18 altı' : a < 25 ? '18–24' : a < 35 ? '25–34' : a < 45 ? '35–44' : a < 55 ? '45–54' : '55 ve üzeri';
+    }
+    function groupTable(list, title, label, limit) {
+      const groups = new Map();
+      list.forEach(v => {
+        const name = label(v) || 'Belirtilmedi', key = lower(name);
+        const g = groups.get(key) || { name, total: 0, sold: 0, revenue: 0 };
+        g.total++;
+        if (isSale(v)) { g.sold++; g.revenue += Number(v.price) || 0; }
+        groups.set(key, g);
+      });
+      const rows = [...groups.values()].sort((a, b) => b.sold - a.sold || b.total - a.total || a.name.localeCompare(b.name, 'tr')).slice(0, limit || 1000);
+      return table([title, 'Gelen', 'Oran', 'Aldı', 'Dönüşüm', 'Ciro'], rows.map(g => cells([esc(g.name), g.total, percent(g.total, list.length), g.sold, `${percent(g.sold, g.total)}<span class="rate-track"><i style="width:${Math.round(g.sold / g.total * 100)}%"></i></span>`, money(g.revenue)])));
+    }
+    function staffTable(r) {
+      return table(['Personel', 'Arama', 'Görüşme', 'Satış', 'Dönüşüm', 'Satış tutarı', 'Prim'], Object.entries(STAFF).map(([id, s]) => {
+        const vs = r.visits.filter(v => v.staff === id), sales = vs.filter(isSale);
+        const calls = customers().flatMap(callsOf).filter(x => { const d = x.at ? dateKey(new Date(x.at)) : ''; return x.by === id && d && (!range.from || d >= range.from) && (!range.to || d <= range.to); }).length;
+        return cells([esc(s.name), CALLERS[id] ? calls : '—', vs.length, sales.length, percent(sales.length, vs.length), money(sum(sales, v => v.price)), s.rate ? `<b>${money(sum(sales, premiumOf))}</b>` : 'Prim almıyor']);
+      }));
+    }
+    function renderSummary() {
+      const all = customers(), count = s => all.filter(c => c.status === s).length, r = report(range.from, range.to);
+      const todays = all.filter(c => activeBooking(c) && c.appointment.date === today()).length;
+      const debt = visits().reduce((t, v) => t + dueOf(v), 0);
+      $('nowTiles').innerHTML = tile('Aranacak', count('new'), 'Yeni numara', '', 'new') + tile('Ulaşılamayan', count('missed'), 'Telefonu açmayan', 'red', 'missed') + tile('Tekrar Aranacak', count('retry'), 'Geri arama bekleyen', 'amber', 'retry') + tile('Aktif Randevu', count('booked'), `Bugün: ${todays}`, 'blue', 'booked') + tile('Toplam Borç', money(debt), 'Danışanların kalan ödemesi', 'amber', 'debt');
+      $('visitTiles').innerHTML = tile('Gelen Görüşme', r.visits.length, r.waiting ? `${r.waiting} sonuç bekliyor` : 'Görüşmeye gelen') + tile('İşlem Aldı', r.sales.length, 'Satış') + tile('İşlem Almadı', r.rejected, 'Olumsuz', 'red') + tile('Dönüşüm', percent(r.sales.length, r.sales.length + r.rejected), 'Sonuçlananların oranı', 'blue');
+      $('moneyTiles').innerHTML = moneyTiles(r);
+      $('staffStats').innerHTML = staffTable(r);
+      const months = new Set();
+      visits().forEach(v => { months.add(v.date.slice(0, 7)); if (isSale(v)) paymentsOf(v).forEach(p => months.add(p.date.slice(0, 7))); });
+      data.expenses.forEach(e => months.add(e.date.slice(0, 7)));
+      $('monthStats').innerHTML = table(['Ay', 'Görüşme', 'Satış', 'Ciro', 'Tahsilat', 'Gider', 'Prim', 'Elde kalan'], [...months].sort().reverse().map(m => {
+        const [y, mo] = m.split('-').map(Number), x = report(m + '-01', dateKey(new Date(y, mo, 0)));
+        return cells([`<b>${esc(fmtMonth.format(new Date(y, mo - 1, 1)))}</b>`, x.visits.length, x.sales.length, money(x.revenue), money(x.collected), money(x.expense), money(x.premium), netHtml(x.net)], ` data-month="${m}"`);
+      }));
+      $('ageStats').innerHTML = groupTable(r.visits, 'Yaş', ageGroup);
+      $('foundStats').innerHTML = groupTable(r.visits, 'Kaynak', v => (data.customers.get(v.customerId) || {}).foundVia);
+      $('districtStats').innerHTML = groupTable(r.visits, 'İlçe', v => v.district);
+      $('hoodStats').innerHTML = groupTable(r.visits, 'Mahalle', v => v.neighborhood && `${v.neighborhood}${v.district ? ` (${v.district})` : ''}`);
+      $('profileStats').innerHTML = groupTable(r.visits.filter(v => v.district && v.age), 'Profil', v => `${v.district}, ${ageGroup(v)} yaş`, 10);
+      $('gradeStats').innerHTML = groupTable(r.visits, 'Portföy', v => v.grade);
+    }
+    function renderBudget() {
+      const r = report(range.from, range.to);
+      $('budgetTiles').innerHTML = moneyTiles(r);
+      const out = r.expense + r.premium;
+      const rows = EXPENSES.map(name => [name, sum(r.expenses.filter(e => e.category === name), e => e.amount)]).concat([['Personel primleri (otomatik)', r.premium]]).sort((a, b) => b[1] - a[1]);
+      $('expenseStats').innerHTML = table(['Kalem', 'Tutar', 'Pay'], rows.map(([n, t]) => cells([esc(n), money(t), percent(t, out)])), cells(['Toplam', money(out), '']));
+      const by = [];
+      const add = (name, list) => { if (list.length) by.push([name, sum(list, p => p.amount), list.length]); };
+      add('Nakit', r.payments.filter(p => p.method === 'cash'));
+      RECIPIENTS.forEach(n => add('Havale: ' + n, r.payments.filter(p => p.method === 'transfer' && p.to === n)));
+      add('Kredi kartı', r.payments.filter(p => p.method === 'card'));
+      $('methodStats').innerHTML = table(['Şekil', 'Adet', 'Tutar'], by.map(([n, t, c]) => cells([esc(n), c, money(t)])), cells(['Toplam', '', money(r.collected)]));
+      $('premiumStats').innerHTML = table(['Personel', 'Satış', 'Satış tutarı', 'Prim'], Object.entries(STAFF).filter(([, s]) => s.rate).map(([id, s]) => { const l = r.sales.filter(v => v.staff === id); return cells([esc(s.name), l.length, money(sum(l, v => v.price)), `<b>${money(sum(l, premiumOf))}</b>`]); }), cells(['Toplam', '', '', money(r.premium)]));
+      $('expenseRows').innerHTML = r.expenses.sort((a, b) => b.date.localeCompare(a.date)).map(e => `<div class="line-item"><span><b>${esc(e.category)}</b> · ${esc(showDate(e.date))}${e.note ? `<br><span class="help">${esc(e.note)}</span>` : ''}</span><span class="row-actions" style="min-width:0;align-items:center;justify-content:flex-end"><b>${money(e.amount)}</b><button type="button" class="action" data-edit-exp="${esc(e.id)}">Düzenle</button><button type="button" class="action red" data-del-exp="${esc(e.id)}">Sil</button></span></div>`).join('') || '<span class="help">Bu dönemde gider kaydı yok.</span>';
+    }
+
+    /* ---------- Pencereler ---------- */
+    let confirmResolve = null;
+    const lockBody = () => document.body.classList.toggle('modal-open', !!document.querySelector('.overlay:not(.hidden)'));
+    function showOverlay(id) { $(id).classList.remove('hidden'); const m = $(id).querySelector('.modal'); if (m) m.scrollTop = 0; lockBody(); }
+    function hideOverlay(id) {
+      if (id === 'confirmOverlay') { finishConfirm(false); return; }
+      $(id).classList.add('hidden');
+      lockBody();
+    }
+    function askConfirm(message, label) {
+      return new Promise(resolve => {
+        if (confirmResolve) confirmResolve(false);
+        confirmResolve = resolve;
+        $('confirmText').textContent = message; $('confirmOk').textContent = label || 'Onayla';
+        showOverlay('confirmOverlay'); $('confirmOk').focus();
+      });
+    }
+    function finishConfirm(value) {
+      const resolve = confirmResolve;
+      confirmResolve = null;
+      $('confirmOverlay').classList.add('hidden'); lockBody();
+      if (resolve) resolve(value);
+    }
+    /* Tek seçimli düğme grubu */
+    function choices(id, list, value, onChange) {
+      const el = $(id);
+      el.dataset.value = value || '';
+      el.innerHTML = list.map(([k, text]) => `<button type="button" class="choice-btn" data-k="${esc(k)}">${esc(text)}</button>`).join('');
+      const paint = () => el.querySelectorAll('button').forEach(b => {
+        const on = b.dataset.k === el.dataset.value;
+        const tone = ['not_purchased', 'missed'].includes(b.dataset.k) ? 'not_purchased' : ['pending', 'retry'].includes(b.dataset.k) ? 'pending' : 'purchased';
+        b.className = 'choice-btn' + (on ? ' active-' + tone : '');
+        b.setAttribute('aria-pressed', String(on));
+      });
+      el.onclick = e => { const b = e.target.closest('[data-k]'); if (!b) return; el.dataset.value = b.dataset.k; paint(); if (onChange) onChange(b.dataset.k); };
+      paint(); if (onChange) onChange(el.dataset.value);
+    }
+    /* Yalnızca değişen alanları gönderir: iki kişi aynı kaydı açarsa birbirinin yazdığını ezmez. */
+    function changedFields(next, before) {
+      const out = {};
+      for (const [k, v] of Object.entries(next)) if (JSON.stringify(v ?? null) !== JSON.stringify(before && before[k] != null ? before[k] : null)) out[k] = v;
+      return out;
+    }
+    const phoneHeader = c => `${esc(showPhone(c.phone))} · <a href="tel:${esc(c.phone)}">Ara</a> · <a href="https://wa.me/${phoneId(c.phone)}" target="_blank" rel="noopener noreferrer">WhatsApp</a><br>Kayıt tarihi: ${esc(showDateTime(c.createdAt))}`;
+
+    /* ---------- Numara ekleme ---------- */
+    function addNumbers(text, clearBox) {
+      if (!text.trim()) { notify('Önce telefon numaralarını yazın.'); $('bulkInput').focus(); return; }
+      const { found, invalid } = extractPhones(text);
+      let added = 0, duplicate = 0;
+      const seen = new Set();
+      found.forEach(phone => {
+        const id = phoneId(phone);
+        if (data.customers.has(id) || seen.has(id)) { duplicate++; return; }
+        seen.add(id);
+        store.set('customers', id, { phone, name: '', status: 'new', note: '', foundVia: $('bulkFound').value, createdAt: nowIso(), updatedAt: nowIso() });
+        added++;
+      });
+      if (!found.length) { notify('Geçerli telefon numarası bulunamadı. Örnek: 0555 123 45 67', true); return; }
+      if (clearBox) $('bulkInput').value = '';
+      notify(`${added} numara eklendi${duplicate ? ` · ${duplicate} zaten kayıtlı` : ''}${invalid ? ` · ${invalid} geçersiz` : ''}.`);
+    }
+    async function pasteNumbers() {
+      let text;
+      try { text = await navigator.clipboard.readText(); }
+      catch (_) { $('bulkInput').focus(); notify('Pano okunamadı. Metni kutuya yapıştırıp “Numaraları Ekle”ye basın.'); return; }
+      addNumbers(text, false);
+    }
+
+    /* ---------- Arama kaydı ---------- */
+    let callId = null;
+    function openCall(c, result) {
+      callId = c.id;
+      const now = new Date();
+      $('callPhone').innerHTML = phoneHeader(c);
+      $('callTitle').textContent = `${callCount(c) + 1}. aramayı kaydet`;
+      choices('callBy', Object.entries(CALLERS), local.get('salvia_last_caller'));
+      choices('callResult', Object.entries(RESULTS), result, r => $('callbackField').classList.toggle('hidden', r !== 'retry'));
+      $('callDate').value = dateKey(now); $('callTime').value = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
+      $('callbackDate').value = ''; $('callNote').value = '';
+      $('callHistory').innerHTML = callCount(c) ? callLog(c) : '';
+      showOverlay('callOverlay');
+    }
+    function saveCall(event) {
+      event.preventDefault();
+      const c = data.customers.get(callId), by = $('callBy').dataset.value, result = $('callResult').dataset.value;
+      if (!c) { hideOverlay('callOverlay'); return; }
+      if (!by) { notify('Arayan kişiyi seçin.', true); return; }
+      if (!RESULTS[result]) { notify('Aramanın sonucunu seçin.', true); return; }
+      local.set('salvia_last_caller', by);
+      const patch = { calls: { [newId()]: { at: new Date(`${$('callDate').value}T${$('callTime').value}`).toISOString(), by, result, note: $('callNote').value.trim() } }, updatedAt: nowIso() };
+      /* Randevulu veya daha önce gelmiş müşteride arama yalnızca geçmişe eklenir. */
+      const moves = ['new', 'missed', 'retry', 'contacted'].includes(c.status) || (c.status === 'noshow' && result !== 'missed');
+      if (moves) { patch.status = result; patch.callbackAt = result === 'retry' ? $('callbackDate').value : ''; patch.appointment = null; }
+      store.patch('customers', c.id, patch);
+      hideOverlay('callOverlay');
+      notify(moves ? `Arama kaydedildi: ${STATUS[result]}.` : 'Arama geçmişe eklendi.');
+      if (moves && result === 'contacted') setTimeout(() => openCustomer(c.id), 80);
+    }
+
+    /* ---------- Müşteri detayı ---------- */
+    let customerId = null, customerBefore = null;
+    function openCustomer(id, status) {
+      const c = data.customers.get(id);
+      if (!c) return;
+      customerId = id; customerBefore = c;
+      const vs = visitsOf(id), a = c.appointment;
+      $('customerPhone').innerHTML = phoneHeader(c);
+      $('cStatus').innerHTML = options(Object.entries(STATUS).filter(([k]) => k !== 'visited' || vs.length || c.status === 'visited'));
+      $('cStatus').value = status || c.status;
+      $('cName').value = c.name || ''; $('cNote').value = c.note || ''; $('cFound').value = c.foundVia || ''; $('cCallback').value = c.callbackAt || '';
+      $('cDate').value = a ? a.date : today(); $('cTime').value = a ? a.time : '14:00'; $('cService').value = a ? a.service || '' : '';
+      renderCustomerExtras();
+      $('customerVisits').innerHTML = vs.length ? `<div class="field"><label>Görüşmeler</label>${vs.map(v => `<div class="line-item"><span>${esc(showDate(v.date))} · ${esc(OUTCOMES[v.outcome])}${isSale(v) ? ' · ' + money(v.price) : ''}</span><button type="button" class="action" data-visit="${esc(v.id)}">Aç</button></div>`).join('')}</div>` : '';
+      statusFields();
+      showOverlay('customerOverlay');
+    }
+    function renderCustomerExtras() {
+      const c = data.customers.get(customerId);
+      $('customerCalls').innerHTML = c && callCount(c) ? `<div class="field"><label>Arama geçmişi (${callCount(c)})</label>${callLog(c, true)}</div>` : '';
+    }
+    function statusFields() {
+      $('appointmentFields').classList.toggle('hidden', $('cStatus').value !== 'booked');
+      $('cCallbackField').classList.toggle('hidden', $('cStatus').value !== 'retry');
+    }
+    function saveCustomer(event) {
+      event.preventDefault();
+      const status = $('cStatus').value;
+      if (status === 'booked' && (!$('cDate').value || !$('cTime').value)) { notify('Randevu tarihi ve saati zorunludur.', true); return; }
+      const next = {
+        name: tidy($('cName').value), note: $('cNote').value.trim(), foundVia: $('cFound').value, status,
+        callbackAt: status === 'retry' ? $('cCallback').value : '',
+        appointment: status === 'booked' ? { date: $('cDate').value, time: $('cTime').value, service: tidy($('cService').value) } : status === 'noshow' ? customerBefore.appointment || null : null
+      };
+      const patch = changedFields(next, customerBefore);
+      if (Object.keys(patch).length) store.patch('customers', customerId, { ...patch, updatedAt: nowIso() });
+      if (status === 'booked') { weekStart = monday(parseKey(next.appointment.date)); selectedDay = null; }
+      hideOverlay('customerOverlay');
+      notify(status === 'booked' ? 'Randevu kaydedildi.' : 'Müşteri kaydedildi.');
+    }
+    async function deleteCustomer() {
+      const c = data.customers.get(customerId), vs = visitsOf(customerId);
+      if (!c || !(await askConfirm(`${showPhone(c.phone)} silinsin mi? ${vs.length ? `Bağlı ${vs.length} görüşme, satış, ödeme ve fotoğrafları da silinir; ciro ve prim hesabı değişir.` : 'Arama geçmişi de silinir.'}`, 'Kaydı sil'))) return;
+      try { for (const v of vs) await removeVisitData(v.id); }
+      catch (e) { notify('Silinemedi: ' + cloudError(e), true); return; }
+      store.remove('customers', c.id);
+      hideOverlay('customerOverlay');
+      notify('Müşteri silindi.');
+    }
+    async function removeVisitData(id) {
+      if (isSale(data.visits.get(id) || {})) for (const p of await store.photos(id)) await store.removePhoto(p.id);
+      store.remove('visits', id);
+    }
+    async function markNoShow(c) {
+      if (!(await askConfirm(`${c.name || showPhone(c.phone)} randevuya gelmedi olarak kaydedilsin mi?`, 'Gelmedi'))) return;
+      store.patch('customers', c.id, { status: 'noshow', updatedAt: nowIso() });
+      notify('“Gelmeyenler” listesine taşındı.');
+    }
+    function runAction(id, action) {
+      const c = data.customers.get(id);
+      if (!c) return;
+      if (action === 'edit') openCustomer(id);
+      else if (action === 'book') openCustomer(id, 'booked');
+      else if (action === 'arrived') openVisit(null, c);
+      else if (action === 'noshow') markNoShow(c);
+      else if (action.startsWith('call:')) openCall(c, action.slice(5));
+    }
+    function openChoose() {
+      const list = customers().filter(c => c.status !== 'booked').sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)));
+      if (!list.length) { notify('Önce müşteri numarası ekleyin.'); return; }
+      $('chooseCustomer').innerHTML = options(list.map(c => [c.id, `${c.name ? c.name + ' · ' : ''}${showPhone(c.phone)} · ${STATUS[c.status]}`]));
+      showOverlay('chooseOverlay');
+    }
+
+    /* ---------- Görüşme, satış, ödeme, fotoğraf ---------- */
+    let visitId = null, visitBefore = null, visitCustomer = null, payments = [], photos = [], photoToken = 0, saving = false;
+    function openVisit(v, c) {
+      visitBefore = v; visitId = v ? v.id : newId(); visitCustomer = c;
+      const x = v || { date: c.appointment && c.appointment.date <= today() ? c.appointment.date : today(), service: c.appointment ? c.appointment.service : '', outcome: 'pending' };
+      if (!v) { const last = visitsOf(c.id)[0]; if (last) ['age', 'gender', 'district', 'neighborhood', 'grade'].forEach(k => { x[k] = last[k]; }); }
+      payments = paymentsOf(x); photos = [];
+      $('visitPhone').innerHTML = phoneHeader(c);
+      $('vDate').value = x.date; $('vStaff').value = x.staff || ''; $('vName').value = c.name || ''; $('vService').value = x.service || '';
+      $('vGrade').value = x.grade || ''; $('vFound').value = c.foundVia || ''; $('vAge').value = x.age || ''; $('vGender').value = x.gender || '';
+      $('vDistrict').value = x.district || ''; $('vHood').value = x.neighborhood || ''; $('vNote').value = x.note || '';
+      $('vPrice').value = moneyInput(x.price); $('vProcDate').value = x.procedureDate || x.date;
+      const uniq = k => [...new Set(visits().map(i => i[k]).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'tr')).map(i => `<option value="${esc(i)}">`).join('');
+      $('districtList').innerHTML = uniq('district'); $('hoodList').innerHTML = uniq('neighborhood');
+      $('deleteVisit').classList.toggle('hidden', !v);
+      resetPayment();
+      choices('visitOutcome', Object.entries(OUTCOMES), x.outcome, o => $('saleFields').classList.toggle('hidden', o !== 'purchased'));
+      renderPayments(); renderPhotos();
+      showOverlay('visitOverlay');
+      const token = ++photoToken;
+      if (v && isSale(v)) {
+        $('photoHelp').textContent = 'Fotoğraflar yükleniyor…';
+        store.photos(v.id).then(list => { if (token === photoToken) { photos = [...list, ...photos]; renderPhotos(); } })
+          .catch(e => { if (token === photoToken) $('photoHelp').textContent = 'Fotoğraflar açılamadı: ' + cloudError(e); });
+      }
+    }
+    function resetPayment() {
+      $('pAmount').value = ''; $('pKind').value = payments.length ? PAY_KINDS[2] : PAY_KINDS[0]; $('pDate').value = today(); $('pMethod').value = ''; $('pTo').value = ''; $('pInst').value = '1';
+      methodFields();
+    }
+    function methodFields() {
+      $('pToField').classList.toggle('hidden', $('pMethod').value !== 'transfer');
+      $('pInstField').classList.toggle('hidden', $('pMethod').value !== 'card');
+    }
+    const payText = p => `${p.kind} · ${METHODS[p.method] || ''}${p.method === 'transfer' ? ' → ' + p.to : ''}${p.method === 'card' ? (p.installments > 1 ? ` · ${p.installments} taksit` : ' · tek çekim') : ''}`;
+    const draftDue = () => round2((parseMoney($('vPrice').value) || 0) - sum(payments, p => p.amount));
+    function renderPayments() {
+      const price = parseMoney($('vPrice').value), due = draftDue(), s = STAFF[$('vStaff').value];
+      $('paySum').innerHTML = `<div>Fiyat<b>${money(price)}</b></div><div>Ödenen<b>${money(sum(payments, p => p.amount))}</b></div><div>${due < 0 ? 'Fazla ödeme' : 'Kalan'}<b class="${due ? 'neg' : 'pos'}">${money(Math.abs(due))}</b></div>`;
+      $('payRows').innerHTML = payments.map(p => `<div class="line-item"><span><b>${money(p.amount)}</b> · ${esc(showDate(p.date))}<br><span class="help">${esc(payText(p))}</span></span><button type="button" class="action red" data-del-pay="${esc(p.id)}">Sil</button></div>`).join('') || '<span class="help">Henüz ödeme eklenmedi.</span>';
+      $('vPremium').textContent = !s ? 'Prim için görüşmeyi yapan kişiyi seçin.' : s.rate ? `${s.name} primi (%${s.rate}): ${money((price || 0) * s.rate / 100)}` : `${s.name} prim almıyor.`;
+    }
+    function addPayment() {
+      const amount = parseMoney($('pAmount').value), method = $('pMethod').value;
+      if (!amount) { notify('Alınan tutarı yazın. Örnek: 12.500', true); return false; }
+      if (!isDateKey($('pDate').value)) { notify('Ödeme tarihini seçin.', true); return false; }
+      if (!method) { notify('Ödeme şeklini seçin.', true); return false; }
+      if (method === 'transfer' && !$('pTo').value) { notify('Havalenin kime yapıldığını seçin.', true); return false; }
+      if (amount > draftDue()) { notify('Ödeme, kalan tutardan fazla olamaz. Satış fiyatını kontrol edin.', true); return false; }
+      const p = { id: newId(), amount, method, kind: $('pKind').value, date: $('pDate').value };
+      if (method === 'transfer') p.to = $('pTo').value;
+      if (method === 'card') p.installments = Number($('pInst').value) || 1;
+      payments.push(p);
+      resetPayment(); renderPayments();
+      return true;
+    }
+    async function saveVisit(event) {
+      event.preventDefault();
+      if (saving) return;
+      const outcome = $('visitOutcome').dataset.value, sale = outcome === 'purchased', age = $('vAge').value.trim();
+      const stop = m => notify(m, true);
+      if (!isDateKey($('vDate').value)) return stop('Görüşme tarihini seçin.');
+      if (outcome !== 'pending' && !$('vStaff').value) return stop('Görüşmeyi yapan kişiyi seçin.');
+      if (age && !(Number.isInteger(Number(age)) && age >= 1 && age <= 110)) return stop('Yaş 1 ile 110 arasında olmalı.');
+      const price = parseMoney($('vPrice').value);
+      if (sale) {
+        if (price == null) return stop('Satış fiyatını yazın. Örnek: 25.000');
+        if (!isDateKey($('vProcDate').value)) return stop('İşlem tarihini seçin.');
+        if ($('pAmount').value.trim() && !addPayment()) return;
+        if (draftDue() < 0) return stop('Ödemeler satış fiyatını geçiyor. Fiyatı veya ödemeleri düzeltin.');
+      } else if (payments.length || photos.length) return stop('Bu kayıtta ödeme veya fotoğraf var. Sonucu değiştirmeden önce onları silin.');
+      const next = {
+        customerId: visitCustomer.id, date: $('vDate').value, outcome, staff: $('vStaff').value, service: tidy($('vService').value), grade: $('vGrade').value,
+        age, gender: $('vGender').value, district: place($('vDistrict').value), neighborhood: place($('vHood').value), note: $('vNote').value.trim(),
+        price: sale ? price : null, procedureDate: sale ? $('vProcDate').value : ''
+      };
+      const patch = changedFields(next, visitBefore), pay = {};
+      const before = new Set(visitBefore ? paymentsOf(visitBefore).map(p => p.id) : []);
+      payments.forEach(({ id, ...p }) => { if (!before.delete(id)) pay[id] = p; });
+      before.forEach(id => { pay[id] = DEL; });
+      if (Object.keys(pay).length) patch.payments = pay;
+      if (!visitBefore) { patch.createdAt = nowIso(); if (visitCustomer.appointment) patch.appointmentDate = visitCustomer.appointment.date; }
+      const customerPatch = changedFields({ name: tidy($('vName').value), foundVia: $('vFound').value }, visitCustomer);
+      if (!visitBefore) Object.assign(customerPatch, { status: 'visited', appointment: null, callbackAt: '' });
+
+      if (Object.keys(patch).length) store.patch('visits', visitId, { ...patch, updatedAt: nowIso() });
+      if (Object.keys(customerPatch).length) store.patch('customers', visitCustomer.id, { ...customerPatch, updatedAt: nowIso() });
+      const fresh = sale ? photos.filter(p => p.isNew) : [];
+      const write = Promise.all(fresh.map(({ isNew, ...p }) => store.addPhoto({ ...p, visitId, customerId: visitCustomer.id })));
+      write.then(() => { if (fresh.length) notify(`${fresh.length} fotoğraf yüklendi.`); }, e => notify('Fotoğraf yüklenemedi: ' + cloudError(e), true));
+      photoToken++;
+      hideOverlay('visitOverlay');
+      if (!visitBefore) { postTab = outcome; setView('post'); }
+      notify(`Kaydedildi: ${OUTCOMES[outcome]}.${fresh.length ? ' Fotoğraflar yükleniyor, sayfayı kapatmayın…' : ''}`);
+    }
+    async function deleteVisit() {
+      if (!(await askConfirm('Bu görüşme; satış, ödeme ve fotoğraflarıyla birlikte silinsin mi? Ciro ve prim hesabı değişir.', 'Görüşmeyi sil'))) return;
+      const cid = visitCustomer.id, id = visitId, rest = visitsOf(cid).length - 1;
+      try { await removeVisitData(id); } catch (e) { notify('Silinemedi: ' + cloudError(e), true); return; }
+      const c = data.customers.get(cid);
+      if (!rest && c && c.status === 'visited') store.patch('customers', cid, { status: 'contacted', updatedAt: nowIso() });
+      photoToken++;
+      hideOverlay('visitOverlay'); hideOverlay('customerOverlay');
+      notify('Görüşme kaydı silindi.');
+    }
+    function renderPhotos() {
+      const safe = p => /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(p.image) ? p.image : '';
+      ['before', 'after'].forEach(kind => {
+        $(kind === 'before' ? 'photosBefore' : 'photosAfter').innerHTML = photos.filter(p => p.kind === kind).map(p => `<div class="photo"><img src="${safe(p)}" alt="${kind === 'before' ? 'İşlem öncesi' : 'İşlem sonrası'}" data-view="${esc(p.id)}"><button type="button" data-del-photo="${esc(p.id)}" aria-label="Fotoğrafı sil">×</button><span>${p.isNew ? 'Kaydedilecek' : esc(showDate(p.date))}</span></div>`).join('');
+      });
+      $('photoHelp').textContent = photos.some(p => p.isNew) ? 'Yeni fotoğraflar “Kaydet”e basınca yüklenir.' : photos.length ? '' : 'Henüz fotoğraf yok.';
+    }
+    /* Fotoğraf cihazda küçültülür; tek kayıt sınırının (1 MB) altında tutulur. */
+    async function shrinkPhoto(file) {
+      const url = URL.createObjectURL(file);
+      try {
+        const img = new Image();
+        img.src = url;
+        await img.decode();
+        for (const [side, quality] of [[1600, .82], [1400, .75], [1200, .7], [1000, .6]]) {
+          const k = Math.min(1, side / Math.max(img.naturalWidth, img.naturalHeight));
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.max(1, Math.round(img.naturalWidth * k)); canvas.height = Math.max(1, Math.round(img.naturalHeight * k));
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          const image = canvas.toDataURL('image/jpeg', quality);
+          if (image.length < 600000) return image;
+        }
+        throw new Error('çok büyük');
+      } finally { URL.revokeObjectURL(url); }
+    }
+    async function addPhotos(input) {
+      const files = [...input.files], kind = input.dataset.photo, token = photoToken;
+      input.value = '';
+      saving = true;
+      try {
+        for (const file of files) {
+          try {
+            const image = await shrinkPhoto(file);
+            if (token !== photoToken) return;
+            photos.push({ id: newId(), kind, date: today(), image, isNew: true });
+            renderPhotos();
+          } catch (_) { notify(`“${file.name}” açılamadı. JPG veya PNG olarak deneyin.`, true); }
+        }
+      } finally { saving = false; }
+    }
+    async function deletePhoto(id) {
+      const p = photos.find(x => x.id === id);
+      if (!p) return;
+      if (!p.isNew) {
+        if (!(await askConfirm('Fotoğraf kalıcı olarak silinsin mi?', 'Fotoğrafı sil'))) return;
+        store.removePhoto(id).catch(e => notify('Fotoğraf silinemedi: ' + cloudError(e), true));
+      }
+      photos = photos.filter(x => x.id !== id);
+      renderPhotos();
+    }
+
+    /* ---------- Giderler ---------- */
+    let expenseId = null;
+    function resetExpense() {
+      expenseId = null;
+      $('expenseForm').reset(); $('eDate').value = today();
+      $('expenseFormTitle').textContent = 'Gider ekle'; $('eSave').textContent = '＋ Gider ekle'; $('eCancel').classList.add('hidden');
+    }
+    function editExpense(id) {
+      const e = data.expenses.get(id);
+      if (!e) return;
+      expenseId = id;
+      $('eDate').value = e.date; $('eCategory').value = e.category; $('eAmount').value = moneyInput(e.amount); $('eNote').value = e.note || '';
+      $('expenseFormTitle').textContent = 'Gideri düzenle'; $('eSave').textContent = 'Kaydet'; $('eCancel').classList.remove('hidden');
+      $('expenseForm').scrollIntoView({ block: 'center' });
+    }
+    function saveExpense(event) {
+      event.preventDefault();
+      const amount = parseMoney($('eAmount').value);
+      if (!amount) { notify('Geçerli bir tutar yazın. Örnek: 12.500', true); return; }
+      const id = expenseId || newId(), date = $('eDate').value;
+      const patch = { date, category: $('eCategory').value, amount, note: $('eNote').value.trim(), updatedAt: nowIso() };
+      if (!expenseId) patch.createdAt = nowIso();
+      store.patch('expenses', id, patch);
+      const hidden = (range.from && date < range.from) || (range.to && date > range.to);
+      resetExpense();
+      notify(hidden ? 'Gider kaydedildi; seçili dönemin dışında olduğu için listede görünmez.' : 'Gider kaydedildi.');
+    }
+    async function deleteExpense(id) {
+      const e = data.expenses.get(id);
+      if (!e || !(await askConfirm(`${e.category}, ${money(e.amount)} gideri silinsin mi?`, 'Gideri sil'))) return;
+      if (expenseId === id) resetExpense();
+      store.remove('expenses', id);
+      notify('Gider silindi.');
+    }
+
+    /* ---------- Yedekleme ---------- */
+    const snapshot = () => ({ app: 'Salvia Beauty CRM', version: 2, exportedAt: nowIso(), customers: customers(), visits: visits(), expenses: [...data.expenses.values()] });
+    function download(content, type, name) {
+      const url = URL.createObjectURL(new Blob([content], { type })), a = document.createElement('a');
+      a.href = url; a.download = name;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 10000);
+    }
+    async function downloadBackup(withPhotos) {
+      if (!store.demo && !sync.ready && !(await askConfirm('Bulutla eşitleme tamamlanmadı; yedek eksik olabilir. Yine de indirilsin mi?', 'İndir'))) return;
+      try {
+        const snap = snapshot();
+        if (withPhotos) { notify('Fotoğraflar hazırlanıyor…'); snap.photos = await store.allPhotos(); }
+        download(JSON.stringify(snap), 'application/json', `salvia-yedek-${today()}${withPhotos ? '-fotografli' : ''}.json`);
+        store.saveMeta({ lastDownload: nowIso() }).catch(() => {});
+        notify('Yedek indirildi. Dosyayı güvenli bir yerde saklayın.');
+      } catch (e) { notify('Yedek indirilemedi: ' + cloudError(e), true); }
+    }
+    let backupTried = '';
+    async function afterSync() {
+      const day = today(), total = data.customers.size + data.expenses.size;
+      if (backupTried === day || !total || !(store.demo || data.metaLoaded)) return;
+      backupTried = day;
+      const days = data.meta.days || {};
+      if (days[day]) return;
+      try {
+        const key = `${day}_${newId().slice(0, 8)}`;
+        await store.writeBackup(key, day, JSON.stringify(snapshot()));
+        const keep = [...Object.keys(days), day].sort().slice(-CLOUD_BACKUP_DAYS), patch = { [day]: { key, at: nowIso(), customers: data.customers.size, visits: data.visits.size, expenses: data.expenses.size } };
+        Object.keys(days).forEach(d => { if (!keep.includes(d)) patch[d] = DEL; });
+        await store.saveMeta({ days: patch });
+        await store.pruneBackups(keep[0]);
+      } catch (e) { console.error(e); notify('Günlük otomatik yedek alınamadı: ' + cloudError(e), true); }
+    }
+    function renderBackupBanner() {
+      const last = data.meta.lastDownload, age = last ? Math.floor((Date.now() - new Date(last)) / 864e5) : null;
+      const show = data.customers.size > 0 && (store && (store.demo || data.metaLoaded)) && (age == null || age >= BACKUP_REMIND_DAYS) && local.get('salvia_backup_snooze') !== today();
+      $('backupBanner').classList.toggle('hidden', !show);
+      $('backupText').textContent = age == null ? 'Henüz cihazınıza yedek indirmediniz.' : `Son yedeği ${age} gün önce indirdiniz.`;
+    }
+    function renderData() {
+      $('lastBackup').textContent = data.meta.lastDownload ? 'Son indirme: ' + showDateTime(data.meta.lastDownload) : 'Henüz yedek indirilmedi.';
+      $('whoAmI2').textContent = who;
+      $('cloudBackups').innerHTML = Object.entries(data.meta.days || {}).sort((a, b) => b[0].localeCompare(a[0])).map(([day, b]) => `<div class="line-item"><span><b>${esc(showDate(day))}</b><br><span class="help">${esc(b.customers)} müşteri · ${esc(b.visits)} görüşme · ${esc(b.expenses)} gider</span></span><button type="button" class="action" data-restore="${esc(b.key)}">Geri yükle</button></div>`).join('') || '<span class="help">Henüz otomatik yedek yok.</span>';
+    }
+    /* Yedekteki kayıtlar yazılır; yedekten sonra eklenenlere dokunulmaz. */
+    async function restore(parsed) {
+      const list = Array.isArray(parsed) ? parsed : parsed && parsed.customers;
+      if (!Array.isArray(list)) throw new Error('Bu dosya bir Salvia yedeği değil.');
+      if (parsed.version !== 2) { await importLegacy(list); return; }
+      const items = [], ok = x => x && typeof x === 'object' && typeof x.id === 'string' && x.id && !x.id.includes('/');
+      list.filter(c => ok(c) && normalizePhone(c.phone)).forEach(c => items.push({ col: 'customers', id: c.id, data: { ...c, status: STATUS[c.status] ? c.status : 'new' } }));
+      (parsed.visits || []).filter(v => ok(v) && isDateKey(v.date) && OUTCOMES[v.outcome]).forEach(v => items.push({ col: 'visits', id: v.id, data: v }));
+      (parsed.expenses || []).filter(e => ok(e) && isDateKey(e.date)).forEach(e => items.push({ col: 'expenses', id: e.id, data: e }));
+      const pics = (parsed.photos || []).filter(p => ok(p) && p.visitId && String(p.image).length < 1000000);
+      if (!items.length) throw new Error('Yedekte kayıt bulunamadı.');
+      if (!(await askConfirm(`Yedekte ${list.length} müşteri, ${(parsed.visits || []).length} görüşme, ${(parsed.expenses || []).length} gider${pics.length ? `, ${pics.length} fotoğraf` : ''} var. Aynı kayıtlar yedekteki haline döner. Devam edilsin mi?`, 'Geri yükle'))) return;
+      notify('Geri yükleniyor…');
+      await store.setMany(items);
+      for (const p of pics) await store.addPhoto(p);
+      notify('Yedek geri yüklendi.');
+    }
+
+    /* ---------- Eski sürümün kayıtları ---------- */
+    function convertLegacy(list) {
+      const out = [];
+      (Array.isArray(list) ? list : []).forEach(o => {
+        const phone = o && normalizePhone(o.phone);
+        if (!phone) return;
+        const id = phoneId(phone), had = data.customers.get(id), v = o.visit && o.visit.arrived ? o.visit : null;
+        const appt = o.appointment && isDateKey(o.appointment.date) && /^\d{2}:\d{2}/.test(o.appointment.time || '') ? { date: o.appointment.date, time: o.appointment.time.slice(0, 5), service: String(o.appointment.service || '') } : null;
+        const count = Number(o.callCount) || (o.everCalled ? 1 : 0), dated = o.lastCallAt && !isNaN(new Date(o.lastCallAt));
+        const status = v ? 'visited' : o.status === 'booked' ? (appt ? (o.noShow ? 'noshow' : 'booked') : 'contacted') : o.status === 'missed' || o.status === 'contacted' ? o.status : o.everCalled ? 'retry' : 'new';
+        const c = {
+          phone, name: String(o.name || ''), note: String(o.note || ''), status, foundVia: '', appointment: status === 'booked' || status === 'noshow' ? appt : null,
+          oldCalls: Math.max(0, count - (dated ? 1 : 0)), createdAt: o.createdAt || nowIso(), updatedAt: o.updatedAt || nowIso()
+        };
+        const calls = dated ? { ['eski-' + new Date(o.lastCallAt).getTime()]: { at: new Date(o.lastCallAt).toISOString(), by: '', result: RESULTS[o.lastCallResult] ? o.lastCallResult : 'contacted', note: '' } } : null;
+        if (!had) out.push({ col: 'customers', id, data: calls ? { ...c, calls } : c });
+        else {
+          /* Başka cihazdan zaten aktarılmış: yalnızca boş alanlar tamamlanır. */
+          const fill = {};
+          if (!had.name && c.name) fill.name = c.name;
+          if (!had.note && c.note) fill.note = c.note;
+          if (had.status === 'new' && status !== 'new') { fill.status = status; fill.appointment = c.appointment; fill.oldCalls = c.oldCalls; }
+          if (calls && !(had.calls && Object.keys(calls)[0] in had.calls)) fill.calls = calls;
+          if (Object.keys(fill).length) out.push({ col: 'customers', id, data: fill, merge: true });
+        }
+        const vid = v && `eski-${id}-${isDateKey(v.date) ? v.date : today()}`;
+        if (v && !visitsOf(id).some(x => x.id === vid || x.date === v.date)) out.push({ col: 'visits', id: vid, data: {
+          customerId: id, date: isDateKey(v.date) ? v.date : today(), outcome: OUTCOMES[v.outcome] ? v.outcome : 'pending', staff: '', grade: '', price: null,
+          procedureDate: v.outcome === 'purchased' && isDateKey(v.date) ? v.date : '', service: String(v.service || (appt && appt.service) || ''), age: String(v.age ?? ''), gender: String(v.gender || ''),
+          district: place(v.district), neighborhood: place(v.neighborhood), note: String(v.note || ''), createdAt: o.updatedAt || nowIso(), updatedAt: nowIso() } });
+      });
+      return out;
+    }
+    async function importLegacy(list) {
+      const items = convertLegacy(list);
+      if (!items.length) { notify('Aktarılacak yeni kayıt yok; hepsi zaten ortak hesapta.'); return true; }
+      if (!(await askConfirm(`${list.length} eski kayıt okundu. Ortak hesaba aktarılsın mı? Zaten olan numaralar iki kez eklenmez.`, 'Aktar'))) return false;
+      await store.setMany(items);
+      notify('Eski kayıtlar aktarıldı.');
+      return true;
+    }
+    async function readOldDevice() {
+      let list = [], savedAt = '';
+      try { list = JSON.parse(local.get('salvia_beauty_customers_v1') || '[]'); savedAt = local.get('salvia_beauty_saved_at_v1') || ''; } catch (_) {}
+      const old = await new Promise(resolve => {
+        try {
+          const req = indexedDB.open('salvia_beauty_offline_v1');
+          req.onupgradeneeded = () => req.transaction.abort();
+          req.onerror = req.onblocked = () => resolve(null);
+          req.onsuccess = () => {
+            const db = req.result;
+            try {
+              const tx = db.transaction(['customers', 'meta']), a = tx.objectStore('customers').getAll(), b = tx.objectStore('meta').get('saved_at');
+              tx.oncomplete = () => { db.close(); resolve({ list: a.result, savedAt: b.result ? b.result.value : '' }); };
+              tx.onerror = tx.onabort = () => { db.close(); resolve(null); };
+            } catch (_) { db.close(); resolve(null); }
+          };
+        } catch (_) { resolve(null); }
+      });
+      return old && old.list.length && (!list.length || old.savedAt > savedAt) ? old.list : list;
+    }
+    let oldRecords = [];
+    async function checkOldDevice() {
+      if (local.get('salvia_migrated_v2')) return;
+      oldRecords = await readOldDevice();
+      $('legacyBanner').classList.toggle('hidden', !oldRecords.length);
+      $('legacyText').textContent = `Bu cihazda eski sürümden ${oldRecords.length} kayıt var.`;
+    }
+    async function migrateOldDevice() {
+      if (!store.demo && !sync.ready) { notify('Önce bulutla eşitlemenin bitmesini bekleyin.', true); return; }
+      $('legacyBtn').disabled = true;
+      try {
+        if (await importLegacy(oldRecords)) { local.set('salvia_migrated_v2', nowIso()); $('legacyBanner').classList.add('hidden'); }
+      } catch (e) { notify('Aktarılamadı, eski kayıtlar bu cihazda duruyor: ' + cloudError(e), true); }
+      $('legacyBtn').disabled = false;
+    }
+
+    /* ---------- CSV ---------- */
+    function toCSV(rows) {
+      return '\uFEFF' + rows.map(r => r.map(x => { let t = String(x ?? ''); if (/^[=+\-@\t\r]/.test(t)) t = "'" + t; return `"${t.replace(/"/g, '""')}"`; }).join(';')).join('\r\n');
+    }
+    const csvNumber = n => n == null ? '' : String(round2(n)).replace('.', ',');
+    function exportCSV() {
+      const head = ['Telefon', 'Ad Soyad', 'Arama Durumu', 'Arama Sayısı', 'Arama Geçmişi', 'Görüşme Notu', 'Bizi Nereden Buldu', 'Randevu Tarihi', 'Randevu Saati', 'Hizmet', 'Görüşmeye Geldi', 'Geliş Tarihi', 'İşlem Sonucu', 'Görüşmeyi Yapan', 'Portföy', 'Cinsiyet', 'Yaş', 'İlçe', 'Mahalle', 'Ziyaret Notu', 'İşlem Tarihi', 'Satış Fiyatı', 'Ödenen', 'Kalan', 'Ödemeler', 'Prim', 'Kayıt Tarihi'];
+      const rows = customers().flatMap(c => {
+        const a = c.appointment || {}, vs = visitsOf(c.id);
+        return (vs.length ? vs : [null]).map(v => [showPhone(c.phone), c.name, STATUS[c.status], callCount(c), callsOf(c).map(x => `${showDateTime(x.at)} ${(RESULTS[x.result] || '').slice(2)} ${CALLERS[x.by] || ''}`.trim()).join(' | '), c.note, c.foundVia, a.date, a.time, v ? v.service : a.service, v ? 'Evet' : 'Hayır',
+          ...(v ? [v.date, OUTCOMES[v.outcome], STAFF[v.staff] ? STAFF[v.staff].name : '', v.grade, v.gender, v.age, v.district, v.neighborhood, v.note, v.procedureDate, csvNumber(v.price), isSale(v) ? csvNumber(paidOf(v)) : '', isSale(v) ? csvNumber(dueOf(v)) : '', paymentsOf(v).map(p => `${p.date} ${csvNumber(p.amount)} ${payText(p)}`).join(' | '), csvNumber(premiumOf(v))] : Array(15).fill('')), c.createdAt]);
+      });
+      if (!rows.length) { notify('Dışa aktarılacak kayıt yok.'); return; }
+      download(toCSV([head, ...rows]), 'text/csv;charset=utf-8', `salvia-musteriler-${today()}.csv`);
+    }
+    function exportExpenses() {
+      if (!data.expenses.size) { notify('Gider kaydı yok.'); return; }
+      download(toCSV([['Tarih', 'Kalem', 'Tutar', 'Açıklama'], ...[...data.expenses.values()].sort((a, b) => a.date.localeCompare(b.date)).map(e => [e.date, e.category, csvNumber(e.amount), e.note])]), 'text/csv;charset=utf-8', `salvia-giderler-${today()}.csv`);
+    }
+    function parseCSV(text) {
+      const src = text.replace(/^\uFEFF/, ''), first = src.split(/\r?\n/, 1)[0], sep = first.split(';').length > first.split(',').length ? ';' : ',';
+      const rows = []; let row = [], field = '', quoted = false;
+      for (let i = 0; i < src.length; i++) {
+        const ch = src[i];
+        if (ch === '"') { if (quoted && src[i + 1] === '"') { field += '"'; i++; } else quoted = !quoted; }
+        else if (ch === sep && !quoted) { row.push(field); field = ''; }
+        else if ((ch === '\n' || ch === '\r') && !quoted) { if (ch === '\r' && src[i + 1] === '\n') i++; row.push(field); rows.push(row); row = []; field = ''; }
+        else field += ch;
+      }
+      row.push(field); rows.push(row);
+      return rows.filter(r => r.some(x => x.trim()));
+    }
+    function csvToLegacy(text) {
+      const rows = parseCSV(text), head = (rows.shift() || []).map(h => lower(h.trim()));
+      const get = (r, name) => { const i = head.indexOf(lower(name)); return i < 0 ? '' : String(r[i] || '').trim().replace(/^'(?=[=+\-@])/, ''); };
+      if (!head.includes('telefon')) throw new Error('CSV dosyasında Telefon sütunu yok.');
+      return rows.map(r => {
+        const s = get(r, 'Arama Durumu'), o = get(r, 'İşlem Sonucu');
+        const status = s.startsWith('Randevu') ? 'booked' : /^(Cevapsız|Ulaşılamadı)/.test(s) ? 'missed' : s.startsWith('Görüş') ? 'contacted' : 'new';
+        return {
+          phone: get(r, 'Telefon'), name: get(r, 'Ad Soyad'), status, note: get(r, 'Görüşme Notu'), noShow: get(r, 'Randevuya Gelmedi') === 'Evet' || s === STATUS.noshow,
+          everCalled: get(r, 'Arandı mı') === 'Evet' || status === 'missed' || status === 'contacted' || s === STATUS.retry, callCount: Number(get(r, 'Arama Sayısı')) || 0, createdAt: get(r, 'Kayıt Tarihi') || nowIso(),
+          appointment: { date: get(r, 'Randevu Tarihi'), time: get(r, 'Randevu Saati'), service: get(r, 'Hizmet') },
+          visit: get(r, 'Görüşmeye Geldi') === 'Evet' ? { arrived: true, date: get(r, 'Geliş Tarihi'), outcome: o.includes('almadı') ? 'not_purchased' : o.includes('aldı') ? 'purchased' : 'pending', gender: get(r, 'Cinsiyet'), age: get(r, 'Yaş'), district: get(r, 'İlçe'), neighborhood: get(r, 'Mahalle'), service: get(r, 'Hizmet'), note: get(r, 'Ziyaret Notu') } : null
+        };
+      });
+    }
+    async function restoreFile(file) {
+      if (!file) return;
+      try {
+        const text = await file.text();
+        if (/\.csv$/i.test(file.name)) await importLegacy(csvToLegacy(text)); else await restore(JSON.parse(text));
+      } catch (e) { notify('Yüklenemedi: ' + (e instanceof SyntaxError ? 'dosya bozuk veya yedek değil.' : cloudError(e)), true); }
+      $('restoreFile').value = '';
+    }
+
+    /* ---------- Olaylar ---------- */
+    $('bulkFound').innerHTML = $('cFound').innerHTML = $('vFound').innerHTML = options(FOUND, 'Belirtilmedi');
+    $('vStaff').innerHTML = options(Object.entries(STAFF).map(([k, s]) => [k, s.name]), 'Seçin');
+    $('postStaff').innerHTML = options(Object.entries(STAFF).map(([k, s]) => [k, s.name]), 'Görüşen: herkes');
+    $('vGrade').innerHTML = options(GRADES, 'Belirtilmedi');
+    $('pKind').innerHTML = options(PAY_KINDS); $('pMethod').innerHTML = options(Object.entries(METHODS), 'Seçin'); $('pTo').innerHTML = options(RECIPIENTS, 'Seçin');
+    $('pInst').innerHTML = options(Array.from({ length: 12 }, (_, i) => [i + 1, i ? `${i + 1} taksit` : 'Tek çekim']));
+    $('eCategory').innerHTML = options(EXPENSES, 'Seçin');
+    resetExpense(); setPreset('month');
+
+    const on = (id, type, fn) => $(id).addEventListener(type, fn);
+    document.querySelectorAll('[data-nav]').forEach(b => b.addEventListener('click', () => setView(b.dataset.nav)));
+    document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => hideOverlay(b.dataset.close)));
+    /* Formlar dışarı dokununca kapanmaz: yarım girilmiş bilgi kaybolmasın. */
+    ['viewerOverlay', 'chooseOverlay'].forEach(id => on(id, 'click', e => { if (e.target === $(id) || id === 'viewerOverlay') hideOverlay(id); }));
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'Escape') return;
+      const top = ['confirmOverlay', 'viewerOverlay', 'visitOverlay', 'customerOverlay', 'callOverlay', 'chooseOverlay'].find(id => !$(id).classList.contains('hidden'));
+      if (top) hideOverlay(top);
+    });
+    document.addEventListener('click', e => {
+      const el = e.target.closest('[data-action],[data-visit],[data-go],[data-month],[data-post],[data-booked],[data-date],[data-edit-exp],[data-del-exp],[data-del-pay],[data-del-photo],[data-view],[data-restore],[data-del-call]');
+      if (!el) return;
+      const d = el.dataset;
+      if (d.action) runAction(d.id, d.action);
+      else if (d.visit) { const v = data.visits.get(d.visit), c = v && data.customers.get(v.customerId); if (c) { hideOverlay('customerOverlay'); openVisit(v, c); } }
+      else if (d.go) { if (d.go === 'debt') { postTab = 'debt'; setView('post'); } else setView(d.go); }
+      else if (d.month) { const [y, m] = d.month.split('-').map(Number); showMonth(y, m - 1); window.scrollTo(0, 0); }
+      else if (d.post) { postTab = d.post; renderPost(); }
+      else if (d.booked) { bookedTab = d.booked; renderCustomers(); }
+      else if (d.date) { selectedDay = selectedDay === d.date ? null : d.date; renderCalendar(); }
+      else if (d.editExp) editExpense(d.editExp);
+      else if (d.delExp) deleteExpense(d.delExp);
+      else if (d.delPay) askConfirm('Bu ödeme kaydı silinsin mi?', 'Ödemeyi sil').then(ok => { if (ok) { payments = payments.filter(p => p.id !== d.delPay); renderPayments(); } });
+      else if (d.delPhoto) deletePhoto(d.delPhoto);
+      else if (d.view) { $('viewerImg').src = el.src; showOverlay('viewerOverlay'); }
+      else if (d.delCall) askConfirm('Bu arama kaydı silinsin mi?', 'Aramayı sil').then(ok => { if (ok) { store.patch('customers', customerId, { calls: { [d.delCall]: DEL }, updatedAt: nowIso() }); setTimeout(renderCustomerExtras, 80); } });
+      else if (d.restore) { notify('Yedek açılıyor…'); store.readBackup(d.restore).then(t => restore(JSON.parse(t))).catch(err => notify('Yedek açılamadı: ' + cloudError(err), true)); }
+    });
+    document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[data-go]')) { e.preventDefault(); e.target.click(); } });
+    on('addBtn', 'click', () => addNumbers($('bulkInput').value, true));
+    on('bulkInput', 'keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); addNumbers($('bulkInput').value, true); } });
+    on('waClipboardBtn', 'click', pasteNumbers);
+    on('searchInput', 'input', renderCustomers); on('postSearch', 'input', renderPost); on('postStaff', 'change', renderPost);
+    on('callForm', 'submit', saveCall); on('customerForm', 'submit', saveCustomer); on('visitForm', 'submit', saveVisit); on('expenseForm', 'submit', saveExpense);
+    on('cStatus', 'change', statusFields); on('deleteCustomer', 'click', deleteCustomer); on('deleteVisit', 'click', deleteVisit);
+    on('newAppointmentBtn', 'click', openChoose);
+    on('chooseConfirm', 'click', () => { hideOverlay('chooseOverlay'); openCustomer($('chooseCustomer').value, 'booked'); });
+    on('confirmOk', 'click', () => finishConfirm(true)); on('confirmCancel', 'click', () => finishConfirm(false));
+    on('vPrice', 'input', renderPayments); on('vStaff', 'change', renderPayments); on('pMethod', 'change', methodFields); on('payAdd', 'click', addPayment);
+    on('payFill', 'click', () => { const due = draftDue(); if (due > 0) $('pAmount').value = moneyInput(due); else notify('Kalan borç yok.'); });
+    document.querySelectorAll('[data-photo]').forEach(i => i.addEventListener('change', () => addPhotos(i)));
+    on('eCancel', 'click', resetExpense);
+    on('prevWeek', 'click', () => { weekStart = addDays(weekStart, -7); renderCalendar(); }); on('nextWeek', 'click', () => { weekStart = addDays(weekStart, 7); renderCalendar(); });
+    on('todayWeek', 'click', () => { weekStart = monday(new Date()); selectedDay = today(); renderCalendar(); });
+    on('rPreset', 'change', () => { setPreset($('rPreset').value); render(); });
+    ['rFrom', 'rTo'].forEach(id => on(id, 'change', () => { range.preset = 'custom'; range.from = $('rFrom').value; range.to = $('rTo').value; if (range.from && range.to && range.from > range.to) [range.from, range.to] = [range.to, range.from]; render(); }));
+    const stepMonth = n => { const d = range.from ? parseKey(range.from) : new Date(); d.setDate(1); d.setMonth(d.getMonth() + n); showMonth(d.getFullYear(), d.getMonth()); };
+    on('rPrev', 'click', () => stepMonth(-1)); on('rNext', 'click', () => stepMonth(1));
+    on('backupBtn', 'click', () => downloadBackup(false)); on('backupNow', 'click', () => downloadBackup(false)); on('backupPhotosBtn', 'click', () => downloadBackup(true));
+    on('backupLater', 'click', () => { local.set('salvia_backup_snooze', today()); renderBackupBanner(); });
+    on('exportBtn', 'click', exportCSV); on('exportExpBtn', 'click', exportExpenses);
+    on('restoreBtn', 'click', () => $('restoreFile').click()); on('restoreFile', 'change', () => restoreFile($('restoreFile').files[0]));
+    on('legacyBtn', 'click', migrateOldDevice);
+    on('logoutBtn', 'click', async () => {
+      if (store.demo) { location.href = location.pathname; return; }
+      if ((sync.pending || !navigator.onLine) && !(await askConfirm('Henüz buluta gönderilmemiş değişiklik olabilir. Şimdi çıkarsanız kaybolur. Yine de çıkılsın mı?', 'Yine de çık'))) return;
+      store.logout().catch(e => notify('Çıkış yapılamadı: ' + cloudError(e), true));
+    });
+    window.addEventListener('online', renderSync); window.addEventListener('offline', renderSync);
+
+    /* ---------- Başlangıç ---------- */
+    function openPanel(label) {
+      who = label;
+      $('whoAmI').textContent = label;
+      $('loginScreen').classList.add('hidden'); $('app').classList.remove('hidden');
+      render();
+    }
+    function demoData() {
+      const day = n => dateKey(addDays(new Date(), n)), at = n => addDays(new Date(), n).toISOString();
+      const add = (n, name, status, more) => { const phone = '+9055500000' + pad(n); store.set('customers', phoneId(phone), { phone, name, status, note: '', foundVia: FOUND[n % 4], createdAt: at(-20 - n), updatedAt: at(-n), ...more }); return phoneId(phone); };
+      add(1, '', 'new'); add(2, '', 'new');
+      add(3, 'Örnek Ayşe', 'missed', { calls: { a: { at: at(-6), by: 'irem', result: 'missed', note: '' }, b: { at: at(-3), by: 'beyza', result: 'missed', note: 'Meşgule attı' }, c: { at: at(-1), by: 'irem', result: 'missed', note: '' } } });
+      add(4, 'Örnek Fatma', 'retry', { callbackAt: day(1), calls: { a: { at: at(-2), by: 'beyza', result: 'retry', note: 'Yarın öğleden sonra aransın' } } });
+      add(5, 'Örnek Zeynep', 'booked', { appointment: { date: day(0), time: '15:30', service: 'Cilt bakımı' }, calls: { a: { at: at(-2), by: 'irem', result: 'contacted', note: '' } } });
+      add(6, 'Örnek Elif', 'noshow', { appointment: { date: day(-4), time: '11:00', service: 'Lazer' } });
+      const visit = (n, name, v) => { const id = add(n, name, 'visited'); store.set('visits', 'v' + n, { customerId: id, procedureDate: v.outcome === 'purchased' ? v.date : '', note: '', gender: 'Kadın', createdAt: at(-n), updatedAt: at(-n), ...v }); };
+      visit(7, 'Örnek Merve', { date: day(-2), outcome: 'purchased', staff: 'irem', grade: 'Çok iyi', age: '32', district: 'Kadıköy', neighborhood: 'Moda', service: 'Cilt bakımı', price: 20000, payments: { a: { date: day(-2), amount: 5000, kind: 'Kapora', method: 'transfer', to: 'Beyza Kaya' } } });
+      visit(8, 'Örnek Selin', { date: day(-3), outcome: 'purchased', staff: 'beyza', grade: 'İyi', age: '41', district: 'Ataşehir', neighborhood: 'Barbaros', service: 'Lazer', price: 12000, payments: { a: { date: day(-3), amount: 12000, kind: 'Tam ödeme', method: 'card', installments: 3 } } });
+      visit(9, 'Örnek Deniz', { date: day(-5), outcome: 'not_purchased', staff: 'sura', grade: 'Orta', age: '27', district: 'Kadıköy', neighborhood: 'Fenerbahçe', service: 'Lazer', price: null });
+      visit(10, 'Örnek Gül', { date: day(-35), outcome: 'purchased', staff: 'sura', grade: 'İyi', age: '36', district: 'Kadıköy', neighborhood: 'Moda', service: 'Cilt bakımı', price: 8000, payments: { a: { date: day(-35), amount: 8000, kind: 'Tam ödeme', method: 'cash' } } });
+      store.set('expenses', 'e1', { date: day(-1), category: 'Reklam', amount: 3500, note: 'Instagram reklamı' });
+      store.set('expenses', 'e2', { date: day(-35), category: 'Kira', amount: 6000, note: '' });
+    }
+    async function start() {
+      if (DEMO) { store = createDemoStore(); demoData(); sync.ready = true; openPanel('Örnek mod'); await afterSync(); return; }
+      if (!FIREBASE_CONFIG.apiKey || !FIREBASE_CONFIG.projectId) {
+        $('loginInfo').textContent = 'Ortak veritabanı henüz bağlanmadı. KURULUM.md dosyasındaki adımları tamamlayın. Eski kayıtlarınız bu cihazda duruyor.';
+        $('demoLink').classList.remove('hidden');
+        return;
+      }
+      try { store = await createCloudStore(); }
+      catch (e) { console.error(e); $('loginInfo').textContent = 'Panele bağlanılamadı. İnternetinizi kontrol edip sayfayı yenileyin.'; return; }
+      const { auth, U } = store;
+      let started = false;
+      U.onAuthStateChanged(auth, user => {
+        if (user && !started) { started = true; store.start(user); openPanel(user.email); checkOldDevice(); }
+        else if (!user && !started) { $('loginInfo').textContent = 'E-posta ve şifrenizle girin.'; $('loginFields').classList.remove('hidden'); }
+        else if (!user && started) location.reload();
+      });
+      const loginMessage = e => {
+        const c = String(e.code || '');
+        return /invalid-credential|wrong-password|user-not-found|invalid-email/.test(c) ? 'E-posta veya şifre hatalı.' : c.includes('too-many') ? 'Çok fazla deneme yapıldı. Biraz sonra tekrar deneyin.' : c.includes('network') ? 'İnternet bağlantısı yok.' : 'Giriş yapılamadı: ' + (c || e.message);
+      };
+      on('loginForm', 'submit', async e => {
+        e.preventDefault();
+        $('loginBtn').disabled = true; $('loginError').textContent = '';
+        try { await U.signInWithEmailAndPassword(auth, $('emailInput').value.trim(), $('passwordInput').value); $('passwordInput').value = ''; }
+        catch (err) { $('loginError').textContent = loginMessage(err); }
+        $('loginBtn').disabled = false;
+      });
+      on('forgotBtn', 'click', async () => {
+        const mail = $('emailInput').value.trim();
+        if (!mail) { $('loginError').textContent = 'Önce e-posta adresinizi yazın.'; return; }
+        try { await U.sendPasswordResetEmail(auth, mail); $('loginError').textContent = 'Şifre yenileme e-postası gönderildi.'; }
+        catch (err) { $('loginError').textContent = loginMessage(err); }
+      });
+    }
+    window.addEventListener('unhandledrejection', e => { console.error(e.reason); notify('Bir işlem tamamlanamadı: ' + cloudError(e.reason), true); });
+    start();
+  })();
   </script>
 </body>
 </html>
